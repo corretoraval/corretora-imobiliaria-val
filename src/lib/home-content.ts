@@ -189,10 +189,7 @@ export function normalizeHomeContent(raw: unknown): HomeContent {
   const services = rawServices
     ? defaultHomeContent.services.map((service, index) => {
         const merged = mergeValue(service, rawServices[index]);
-        if (
-          merged.href === "/imoveis" ||
-          merged.href === "/administracao"
-        ) {
+        if (merged.href === "/imoveis" || merged.href === "/administracao") {
           if (dedicatedServiceHrefs[service.key]) {
             merged.href = dedicatedServiceHrefs[service.key];
           }

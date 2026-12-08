@@ -174,7 +174,8 @@ const pages = [
     eyebrow: "Locação Anual",
     title: "Aluguel Anual em Balneário Camboriú e Camboriú",
     heading: "Contratos seguros e assessoria completa para locação anual.",
-    intro: "Encontre o imóvel ideal para morar no litoral catarinense com contratos transparentes e suporte em cada etapa.",
+    intro:
+      "Encontre o imóvel ideal para morar no litoral catarinense com contratos transparentes e suporte em cada etapa.",
     body: "A Corretora Val oferece gestão completa para proprietários e inquilinos: seleção de inquilinos, contratos, vistorias e repasse pontual.",
     ctaLabel: "Ver imóveis para alugar",
     ctaHref: "/imoveis?finalidade=LOCACAO_ANUAL",
@@ -186,7 +187,8 @@ const pages = [
     eyebrow: "Locação de Temporada",
     title: "Aluguel por Temporada em Balneário Camboriú",
     heading: "Imóveis para férias inesquecíveis no litoral.",
-    intro: "Reserve com segurança e conforto para sua temporada em Balneário Camboriú e Camboriú.",
+    intro:
+      "Reserve com segurança e conforto para sua temporada em Balneário Camboriú e Camboriú.",
     body: "Amplo portfólio de apartamentos e casas para temporada, com check-in facilitado e suporte completo durante a estadia.",
     ctaLabel: "Ver imóveis de temporada",
     ctaHref: "/imoveis?finalidade=TEMPORADA",
@@ -198,7 +200,8 @@ const pages = [
     eyebrow: "Compra e Venda",
     title: "Comprar Imóveis em Balneário Camboriú e Camboriú",
     heading: "Invista com segurança jurídica total.",
-    intro: "Assessoria completa para compra de imóveis no litoral catarinense, do contrato ao registro.",
+    intro:
+      "Assessoria completa para compra de imóveis no litoral catarinense, do contrato ao registro.",
     body: "A Corretora Val acompanha todo o processo de compra: análise jurídica, negociação, financiamento e documentação.",
     ctaLabel: "Ver imóveis à venda",
     ctaHref: "/imoveis?finalidade=VENDA",
@@ -210,7 +213,8 @@ const pages = [
     eyebrow: "Gestão Patrimonial",
     title: "Administração de Imóveis em Balneário Camboriú",
     heading: "Rentabilidade e tranquilidade para proprietários.",
-    intro: "Gestão completa do seu imóvel com total segurança, transparência e repasse pontual.",
+    intro:
+      "Gestão completa do seu imóvel com total segurança, transparência e repasse pontual.",
     body: "Cuidamos de tudo: seleção de inquilinos, vistorias, cobranças, manutenções e segurança jurídica. Você recebe o valor certo, no prazo certo.",
     ctaLabel: "Cadastrar meu imóvel",
     ctaHref: "/contato",

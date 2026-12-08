@@ -54,7 +54,9 @@ describe("PropertyMap component", () => {
       />,
     );
 
-    expect(screen.getByRole("heading", { name: /localização/i })).not.toBeNull();
+    expect(
+      screen.getByRole("heading", { name: /localização/i }),
+    ).not.toBeNull();
     expect(screen.getByText(/localização exata/i)).not.toBeNull();
     expect(
       screen.getByText(/av\. atlântica, 2500 — centro, balneário camboriú/i),
@@ -74,10 +76,14 @@ describe("PropertyMap component", () => {
       />,
     );
 
-    expect(screen.getByRole("heading", { name: /localização/i })).not.toBeNull();
+    expect(
+      screen.getByRole("heading", { name: /localização/i }),
+    ).not.toBeNull();
     expect(screen.getByText(/região aproximada/i)).not.toBeNull();
     expect(
-      screen.getByText(/por motivos de segurança e discrição aos proprietários/i),
+      screen.getByText(
+        /por motivos de segurança e discrição aos proprietários/i,
+      ),
     ).not.toBeNull();
     expect(await screen.findByTestId("mock-map-inner")).not.toBeNull();
   });
@@ -101,7 +107,9 @@ describe("PropertyMap component", () => {
       }),
     ).not.toBeNull();
     expect(
-      screen.getByText(/a 100m da praia, próximo ao pz ecomall e supermercado big\./i),
+      screen.getByText(
+        /a 100m da praia, próximo ao pz ecomall e supermercado big\./i,
+      ),
     ).not.toBeNull();
   });
 });

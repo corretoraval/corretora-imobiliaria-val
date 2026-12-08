@@ -541,7 +541,9 @@ export function ContactFormConfigManager() {
                       key={field.name}
                       className="block text-[11px] font-bold text-[var(--ink)] uppercase"
                     >
-                      <span>{field.label} {field.required && "*"}</span>
+                      <span>
+                        {field.label} {field.required && "*"}
+                      </span>
                       {field.type === "textarea" ? (
                         <textarea
                           disabled
@@ -658,7 +660,9 @@ export function ContactFormConfigManager() {
                 <option value="text">Texto simples (text)</option>
                 <option value="email">E-mail (email)</option>
                 <option value="tel">Telefone (tel)</option>
-                <option value="textarea">Área de texto grande (textarea)</option>
+                <option value="textarea">
+                  Área de texto grande (textarea)
+                </option>
                 <option value="select">Seleção de opções (select)</option>
               </select>
             </label>

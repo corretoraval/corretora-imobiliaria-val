@@ -25,7 +25,8 @@ export function PropertyOwnerForm() {
       propertyType: formData.get("propertyType") as string,
       message: formData.get("message") as string,
       type: "ANUNCIAR",
-      contact_security_token: (formData.get("contact_security_token") as string) || undefined,
+      contact_security_token:
+        (formData.get("contact_security_token") as string) || undefined,
     };
 
     try {

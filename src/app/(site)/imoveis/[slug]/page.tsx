@@ -549,8 +549,12 @@ export default async function PropertyDetailPage({
           <PropertyMap
             address={property.address}
             city={property.city}
-            latitude={property.latitude != null ? Number(property.latitude) : null}
-            longitude={property.longitude != null ? Number(property.longitude) : null}
+            latitude={
+              property.latitude != null ? Number(property.latitude) : null
+            }
+            longitude={
+              property.longitude != null ? Number(property.longitude) : null
+            }
             neighborhood={property.neighborhood}
             pontosReferencia={property.pontosReferencia}
             title={property.title}

@@ -51,11 +51,7 @@ describe("sitemap.ts e robots.ts", () => {
 
     expect(urls).toContain(`${SITE_URL}`);
     expect(urls).toContain(`${SITE_URL}/imoveis`);
-    expect(urls).toContain(
-      `${SITE_URL}/imoveis/apartamento-centro-camboriu`,
-    );
-    expect(urls).toContain(
-      `${SITE_URL}/blog/guia-locacao-balneario-camboriu`,
-    );
+    expect(urls).toContain(`${SITE_URL}/imoveis/apartamento-centro-camboriu`);
+    expect(urls).toContain(`${SITE_URL}/blog/guia-locacao-balneario-camboriu`);
   });
 });

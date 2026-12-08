@@ -1,9 +1,4 @@
-import {
-  ArrowRight,
-  CheckCircle2,
-  Sun,
-  Waves,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Sun, Waves } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PropertyCard } from "@/components/property-card";
@@ -12,10 +7,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { SectionTitle } from "@/components/site/section-title";
 import { prisma } from "@/lib/prisma";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
-import {
-  getTemporadaPageContent,
-  getPageSeo,
-} from "@/lib/site-content";
+import { getTemporadaPageContent, getPageSeo } from "@/lib/site-content";
 
 export const revalidate = 60;
 
@@ -110,10 +102,7 @@ export default async function TemporadaPage() {
       {/* Conteúdo Editorial Otimizado para SEO (>300 palavras) */}
       <section className="py-16 md:py-20 bg-white border-b">
         <div className="shell max-w-4xl space-y-8 text-[var(--ink-soft)] leading-relaxed">
-          <SectionTitle
-            eyebrow={c.sectionEyebrow}
-            title={c.sectionTitle}
-          />
+          <SectionTitle eyebrow={c.sectionEyebrow} title={c.sectionTitle} />
 
           <p className="text-base sm:text-lg">{c.intro}</p>
 

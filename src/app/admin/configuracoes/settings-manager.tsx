@@ -1,6 +1,15 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, LoaderCircle, MessageSquare, Palette, Save, Settings2, Send } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  LoaderCircle,
+  MessageSquare,
+  Palette,
+  Save,
+  Settings2,
+  Send,
+} from "lucide-react";
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { ContactFormConfigManager } from "./contact-form-manager";
 
@@ -136,7 +145,9 @@ export function SettingsManager() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<"identity" | "design" | "form">("identity");
+  const [activeTab, setActiveTab] = useState<"identity" | "design" | "form">(
+    "identity",
+  );
   const [testEmailStatus, setTestEmailStatus] = useState<
     "idle" | "sending" | "ok" | "error"
   >("idle");
@@ -169,7 +180,9 @@ export function SettingsManager() {
 
     // O admin exige o preenchimento de contactEmail para garantir que os formulários recebam retorno
     if (!settings.contactEmail?.trim()) {
-      setMessage("O 'E-mail que recebe as mensagens' é obrigatório para garantir o funcionamento do formulário de contato.");
+      setMessage(
+        "O 'E-mail que recebe as mensagens' é obrigatório para garantir o funcionamento do formulário de contato.",
+      );
       return;
     }
 
@@ -209,7 +222,11 @@ export function SettingsManager() {
     setTestEmailMsg(null);
     try {
       const res = await fetch("/api/admin/email-teste", { method: "POST" });
-      const data = (await res.json()) as { ok: boolean; message?: string; error?: string };
+      const data = (await res.json()) as {
+        ok: boolean;
+        message?: string;
+        error?: string;
+      };
       if (data.ok) {
         setTestEmailStatus("ok");
         setTestEmailMsg(data.message ?? "E-mail de teste enviado!");
@@ -411,7 +428,9 @@ export function SettingsManager() {
                       type="button"
                       id="btn-test-email"
                       onClick={sendTestEmail}
-                      disabled={testEmailStatus === "sending" || !settings.contactEmail}
+                      disabled={
+                        testEmailStatus === "sending" || !settings.contactEmail
+                      }
                       className="interactive mt-3 inline-flex items-center gap-2 rounded-full border border-[var(--plum)] px-4 py-2 text-xs font-bold text-[var(--plum)] hover:bg-[var(--plum)] hover:text-white disabled:opacity-40 transition-colors"
                     >
                       {testEmailStatus === "sending" ? (
@@ -566,9 +585,7 @@ export function SettingsManager() {
             )}
 
             {/* ── ABA FORMULÁRIO DE CONTATO ─────────────────────────────────── */}
-            {activeTab === "form" && (
-              <ContactFormConfigManager />
-            )}
+            {activeTab === "form" && <ContactFormConfigManager />}
 
             {activeTab !== "form" && (
               <button
@@ -576,7 +593,8 @@ export function SettingsManager() {
                 disabled={saving}
                 type="submit"
               >
-                <Save size={17} /> {saving ? "Salvando…" : "Salvar configurações"}
+                <Save size={17} />{" "}
+                {saving ? "Salvando…" : "Salvar configurações"}
               </button>
             )}
           </form>

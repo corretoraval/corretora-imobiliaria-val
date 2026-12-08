@@ -45,4 +45,3 @@ export const blogPostSchema = z.object({
   seoTitle: z.string().trim().max(160).nullable().optional(),
   seoDescription: z.string().trim().max(320).nullable().optional(),
 });
-

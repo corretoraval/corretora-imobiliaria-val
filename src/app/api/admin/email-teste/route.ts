@@ -36,7 +36,10 @@ export async function POST() {
     const result = await sendTestEmail(config.contactEmail);
 
     if (!result.ok) {
-      return NextResponse.json({ ok: false, error: result.error }, { status: 500 });
+      return NextResponse.json(
+        { ok: false, error: result.error },
+        { status: 500 },
+      );
     }
 
     return NextResponse.json({
@@ -45,6 +48,9 @@ export async function POST() {
     });
   } catch (error) {
     console.error("POST /api/admin/email-teste error:", error);
-    return NextResponse.json({ ok: false, error: "Erro interno." }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, error: "Erro interno." },
+      { status: 500 },
+    );
   }
 }

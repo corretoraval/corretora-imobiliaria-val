@@ -154,10 +154,10 @@ export async function getAdministracaoContent() {
         .map((step) =>
           isRecord(step) && typeof step.description === "string"
             ? {
-              number: String(step.number ?? ""),
-              title: String(step.title ?? ""),
-              desc: step.description,
-            }
+                number: String(step.number ?? ""),
+                title: String(step.title ?? ""),
+                desc: step.description,
+              }
             : null,
         )
         .filter(
@@ -176,10 +176,10 @@ export async function getQuemSomosContent() {
     return {
       biography:
         Array.isArray(raw.biographyParagraphs) &&
-          raw.biographyParagraphs.length > 0
+        raw.biographyParagraphs.length > 0
           ? raw.biographyParagraphs.filter(
-            (paragraph): paragraph is string => typeof paragraph === "string",
-          )
+              (paragraph): paragraph is string => typeof paragraph === "string",
+            )
           : content.biography,
       quote: typeof raw.quoteText === "string" ? raw.quoteText : content.quote,
     };
@@ -860,51 +860,51 @@ export interface AdminImoveisLandingPageContent {
 }
 
 export const fallbackAdminImoveisLandingContent: AdminImoveisLandingPageContent =
-{
-  heroEyebrow: "GESTÃO PATRIMONIAL DEDICADA",
-  heroTitle: "Administração de Imóveis em Balneário Camboriú",
-  heroSubtitle:
-    "Deixe a gestão do seu imóvel nas mãos de quem atua no mercado catarinense desde 1990. Rentabilidade justa, inquilinos qualificados e zero dor de cabeça para o proprietário.",
-  sectionEyebrow: "Tranquilidade para Proprietários",
-  sectionTitle: "Por que Confiar a Gestão do seu Imóvel à Corretora Val?",
-  intro:
-    "Possuir um imóvel em Balneário Camboriú ou em Camboriú é um dos investimentos mais rentáveis e seguros do país. No entanto, lidar diretamente com inquilinos, cobranças em atraso, orçamentos abusivos de manutenção, vistorias incompletas e redação de contratos sem assessoria jurídica pode transformar uma fonte de renda em fonte constante de preocupação.",
-  intro2:
-    "A administração de imóveis da Corretora Val foi desenvolvida justamente para proteger o patrimônio da sua família. Com registro profissional CRECI/SC 56372-F, Valdete Gonçalves de Melo une mais de três décadas de experiência no setor imobiliário a uma postura de integridade, acompanhando pessoalmente cada imóvel sob sua gestão.",
-  pillar1Title: "Seleção Criteriosa de Inquilinos",
-  pillar1Desc:
-    "Análise aprofundada de histórico financeiro, capacidade de pagamento, certidões negativas e checagem minuciosa de garantias locatícias.",
-  pillar2Title: "Vistorias Detalhadas com Laudo",
-  pillar2Desc:
-    "Vistoria inicial e final com fotos de alta qualidade e memorial descritivo completo para preservar o patrimônio exatamente como foi entregue.",
-  pillar3Title: "Cobrança Rigorosa e Repasse Pontual",
-  pillar3Desc:
-    "Controle financeiro automatizado, emissão pontual de boletos, gestão de encargos (IPTU, condomínio, taxa de lixo) e repasse sem atrasos.",
-  pillar4Title: "Gestão Ativa de Manutenções",
-  pillar4Desc:
-    "Rede de profissionais parceiros de confiança (elétrica, hidráulica, pintura) para orçamentos justos e reparos rápidos sob aprovação do proprietário.",
-  pillar5Title: "Segurança Jurídica Integral",
-  pillar5Desc:
-    "Contratos personalizados sob a égide da Lei do Inquilinato (Lei nº 8.245/91), garantindo respaldo em eventuais cobranças ou reajustes anuais pelo índice pactuado.",
-  pillar6Title: "Atendimento Direto e Humanizado",
-  pillar6Desc:
-    "Canal direto com a corretora responsável, sem filas ou robôs impessoais. Relatórios transparentes e acompanhamento em tempo real.",
-  flowTitle: "Fluxo Transparente da Administração de Imóveis",
-  flowParagraph1:
-    "Nosso processo é estruturado em etapas claras: realizamos a avaliação mercadológica do valor de locação com base em dados reais de Balneário Camboriú, providenciamos fotos profissionais, anunciamos nos canais de maior relevância e filtramos os interessados com rigor.",
-  flowParagraph2:
-    "Após a aprovação cadastral, redigimos o contrato com todas as cláusulas protetivas, lavramos o laudo de vistoria com dezenas de registros fotográficos e passamos a monitorar os pagamentos e repasses mensais. Quando o contrato se encerra, executamos a conferência minuciosa de saída para que o imóvel seja entregue em perfeito estado de conservação.",
-  formEyebrow: "Cadastre seu Imóvel",
-  formTitle: "Quer que cuidemos do seu imóvel?",
-  formSubtitle:
-    "Preencha os dados abaixo e entraremos em contato diretamente com uma avaliação personalizada.",
-  ctaTitle: "Deseja conversar sobre a administração do seu imóvel?",
-  ctaDescription:
-    "Fale diretamente com a Corretora Val por WhatsApp e receba uma orientação sem compromisso.",
-  ctaPrimaryLabel: "Conversar no WhatsApp",
-  ctaSecondaryLabel: "Conhecer nossa história",
-  ctaSecondaryHref: "/quem-somos",
-};
+  {
+    heroEyebrow: "GESTÃO PATRIMONIAL DEDICADA",
+    heroTitle: "Administração de Imóveis em Balneário Camboriú",
+    heroSubtitle:
+      "Deixe a gestão do seu imóvel nas mãos de quem atua no mercado catarinense desde 1990. Rentabilidade justa, inquilinos qualificados e zero dor de cabeça para o proprietário.",
+    sectionEyebrow: "Tranquilidade para Proprietários",
+    sectionTitle: "Por que Confiar a Gestão do seu Imóvel à Corretora Val?",
+    intro:
+      "Possuir um imóvel em Balneário Camboriú ou em Camboriú é um dos investimentos mais rentáveis e seguros do país. No entanto, lidar diretamente com inquilinos, cobranças em atraso, orçamentos abusivos de manutenção, vistorias incompletas e redação de contratos sem assessoria jurídica pode transformar uma fonte de renda em fonte constante de preocupação.",
+    intro2:
+      "A administração de imóveis da Corretora Val foi desenvolvida justamente para proteger o patrimônio da sua família. Com registro profissional CRECI/SC 56372-F, Valdete Gonçalves de Melo une mais de três décadas de experiência no setor imobiliário a uma postura de integridade, acompanhando pessoalmente cada imóvel sob sua gestão.",
+    pillar1Title: "Seleção Criteriosa de Inquilinos",
+    pillar1Desc:
+      "Análise aprofundada de histórico financeiro, capacidade de pagamento, certidões negativas e checagem minuciosa de garantias locatícias.",
+    pillar2Title: "Vistorias Detalhadas com Laudo",
+    pillar2Desc:
+      "Vistoria inicial e final com fotos de alta qualidade e memorial descritivo completo para preservar o patrimônio exatamente como foi entregue.",
+    pillar3Title: "Cobrança Rigorosa e Repasse Pontual",
+    pillar3Desc:
+      "Controle financeiro automatizado, emissão pontual de boletos, gestão de encargos (IPTU, condomínio, taxa de lixo) e repasse sem atrasos.",
+    pillar4Title: "Gestão Ativa de Manutenções",
+    pillar4Desc:
+      "Rede de profissionais parceiros de confiança (elétrica, hidráulica, pintura) para orçamentos justos e reparos rápidos sob aprovação do proprietário.",
+    pillar5Title: "Segurança Jurídica Integral",
+    pillar5Desc:
+      "Contratos personalizados sob a égide da Lei do Inquilinato (Lei nº 8.245/91), garantindo respaldo em eventuais cobranças ou reajustes anuais pelo índice pactuado.",
+    pillar6Title: "Atendimento Direto e Humanizado",
+    pillar6Desc:
+      "Canal direto com a corretora responsável, sem filas ou robôs impessoais. Relatórios transparentes e acompanhamento em tempo real.",
+    flowTitle: "Fluxo Transparente da Administração de Imóveis",
+    flowParagraph1:
+      "Nosso processo é estruturado em etapas claras: realizamos a avaliação mercadológica do valor de locação com base em dados reais de Balneário Camboriú, providenciamos fotos profissionais, anunciamos nos canais de maior relevância e filtramos os interessados com rigor.",
+    flowParagraph2:
+      "Após a aprovação cadastral, redigimos o contrato com todas as cláusulas protetivas, lavramos o laudo de vistoria com dezenas de registros fotográficos e passamos a monitorar os pagamentos e repasses mensais. Quando o contrato se encerra, executamos a conferência minuciosa de saída para que o imóvel seja entregue em perfeito estado de conservação.",
+    formEyebrow: "Cadastre seu Imóvel",
+    formTitle: "Quer que cuidemos do seu imóvel?",
+    formSubtitle:
+      "Preencha os dados abaixo e entraremos em contato diretamente com uma avaliação personalizada.",
+    ctaTitle: "Deseja conversar sobre a administração do seu imóvel?",
+    ctaDescription:
+      "Fale diretamente com a Corretora Val por WhatsApp e receba uma orientação sem compromisso.",
+    ctaPrimaryLabel: "Conversar no WhatsApp",
+    ctaSecondaryLabel: "Conhecer nossa história",
+    ctaSecondaryHref: "/quem-somos",
+  };
 
 export async function getAdminImoveisLandingPageContent(): Promise<AdminImoveisLandingPageContent> {
   try {

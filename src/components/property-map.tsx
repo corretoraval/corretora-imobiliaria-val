@@ -48,16 +48,23 @@ export function PropertyMap({
   }
 
   const isExact = visibility === "EXATA";
-  const locationLabel = isExact && address
-    ? `${address} — ${neighborhood ? `${neighborhood}, ` : ""}${city}`
-    : `${neighborhood ? `${neighborhood}, ` : ""}${city}`;
+  const locationLabel =
+    isExact && address
+      ? `${address} — ${neighborhood ? `${neighborhood}, ` : ""}${city}`
+      : `${neighborhood ? `${neighborhood}, ` : ""}${city}`;
 
   return (
-    <section aria-labelledby="property-location-heading" className="rounded-3xl border border-[var(--border,#e8e3d9)] bg-[var(--surface,#ffffff)] p-6 sm:p-8 shadow-xs space-y-6">
+    <section
+      aria-labelledby="property-location-heading"
+      className="rounded-3xl border border-[var(--border,#e8e3d9)] bg-[var(--surface,#ffffff)] p-6 sm:p-8 shadow-xs space-y-6"
+    >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <span className="eyebrow text-[var(--gold)]">Onde fica</span>
-          <h2 id="property-location-heading" className="display text-2xl text-[var(--plum)]">
+          <h2
+            id="property-location-heading"
+            className="display text-2xl text-[var(--plum)]"
+          >
             Localização
           </h2>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-[var(--ink-soft)]">
@@ -85,7 +92,9 @@ export function PropertyMap({
         <div className="flex items-start gap-2.5 rounded-xl bg-[var(--surface-muted,#faf8f5)] p-3 text-xs text-[var(--ink-soft)] border border-[var(--border,#f0ede6)]">
           <Info size={16} className="text-[var(--gold)] shrink-0 mt-0.5" />
           <p>
-            Por motivos de segurança e discrição aos proprietários, o mapa exibe a área aproximada do bairro. O endereço completo e visita presencial são fornecidos no contato com a corretora.
+            Por motivos de segurança e discrição aos proprietários, o mapa exibe
+            a área aproximada do bairro. O endereço completo e visita presencial
+            são fornecidos no contato com a corretora.
           </p>
         </div>
       )}

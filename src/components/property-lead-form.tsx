@@ -112,7 +112,8 @@ export function PropertyLeadForm({
             Recebemos sua mensagem!
           </h4>
           <p className="mt-2 text-xs text-emerald-800 leading-relaxed">
-            A Corretora Val entrará em contato em breve. Se preferir atendimento imediato, fale pelo WhatsApp.
+            A Corretora Val entrará em contato em breve. Se preferir atendimento
+            imediato, fale pelo WhatsApp.
           </p>
           <a
             href={whatsappUrl}
