@@ -173,4 +173,140 @@ describe("API /api/admin/conteudo PUT", () => {
     expect(response.status).toBe(200);
     expect(prismaMock.prisma.paginaSite.upsert).toHaveBeenCalled();
   });
+
+  it("validates, persists and revalidates structured Contato content while preserving form keys", async () => {
+    const content = {
+      heroEyebrow: "Canais Diretos",
+      heroTitle: "Fale com a Corretora Val",
+      heroSubtitle: "Atendimento próximo em Balneário Camboriú.",
+      introEyebrow: "Atendimento Humano",
+      introTitle: "Estou à disposição.",
+      introText: "Conte com nosso acompanhamento.",
+      introSignature: "— Valdete Gonçalves de Melo · CRECI/SC 56372-F",
+      whatsappLabel: "WhatsApp",
+      whatsapp: "5547974007391",
+      phoneLabel: "Telefone Comercial",
+      phone: "(47) 97400-7391",
+      emailLabel: "E-mail",
+      email: "contato@corretoraval.com.br",
+      instagramLabel: "Instagram",
+      instagramHandle: "@corretoraval",
+      instagramUrl: "https://www.instagram.com/valdete_goncalvesdemelo/",
+      locationTitle: "Localização",
+      address: "Balneário Camboriú — SC",
+      hoursTitle: "Horário de Atendimento",
+      businessHours: "Segunda a Sexta: 08:30 às 18:00",
+      ctaTitle: "Prefere falar pelo WhatsApp?",
+      ctaDescription: "Clique para conversar.",
+      ctaPrimaryLabel: "Falar pelo WhatsApp",
+      ctaPrimaryHref: "",
+      ctaSecondaryLabel: "Ver imóveis",
+      ctaSecondaryHref: "/imoveis",
+      formTitle: "Envie uma Mensagem",
+      formButtonText: "Enviar Mensagem",
+    };
+
+    prismaMock.prisma.paginaSite.update.mockResolvedValue({
+      slug: "contato",
+      content,
+    });
+
+    const response = await route.PUT(
+      new Request("http://localhost/api/admin/conteudo", {
+        method: "PUT",
+        body: JSON.stringify({
+          type: "page-content",
+          pageContent: { slug: "contato", content },
+        }),
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    const { revalidatePath } = await import("next/cache");
+    expect(response.status).toBe(200);
+    expect(prismaMock.prisma.paginaSite.update).toHaveBeenCalledWith({
+      where: { slug: "contato" },
+      data: { content },
+    });
+    expect(revalidatePath).toHaveBeenCalledWith("/contato", "page");
+  });
+
+  it("rejects invalid Contato structured payload with HTTP 400", async () => {
+    const response = await route.PUT(
+      new Request("http://localhost/api/admin/conteudo", {
+        method: "PUT",
+        body: JSON.stringify({
+          type: "page-content",
+          pageContent: {
+            slug: "contato",
+            content: {
+              heroTitle: "",
+              introTitle: "Ok",
+              email: "email-invalido",
+              ctaTitle: "CTA",
+              ctaPrimaryLabel: "Botão",
+            },
+          },
+        }),
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    expect(response.status).toBe(400);
+    expect(prismaMock.prisma.paginaSite.update).not.toHaveBeenCalled();
+  });
+
+  it("validates, persists and revalidates structured Autoridade content", async () => {
+    const content = {
+      heroEyebrow: "Confiança & Experiência",
+      heroTitle: "Experiência consolidada no mercado local",
+      heroSubtitle: "Atuação desde 1990.",
+      statsEyebrow: "Prova de Autoridade",
+      statsTitle: "Números e credibilidade",
+      statsSubtitle: "Segurança em cada etapa.",
+      stats: [
+        { value: "+35 Anos", label: "Experiência" },
+        { value: "100%", label: "Vistorias" },
+      ],
+      trustBadge: "Credibilidade",
+      trustTitle: "Decisões seguras",
+      trustDescription: "Acompanhamento próximo.",
+      differentials: [
+        { title: "Avaliação Realista", description: "Preço justo." },
+      ],
+      testimonialsEyebrow: "Depoimentos",
+      testimonialsTitle: "Clientes satisfeitos",
+      testimonialsSubtitle: "Relatos autorizados.",
+      ctaTitle: "Converse conosco",
+      ctaDescription: "Atendimento personalizado.",
+      ctaPrimaryLabel: "Falar pelo WhatsApp",
+      ctaPrimaryHref: "https://wa.me/5547974007391",
+      ctaSecondaryLabel: "Conhecer imóveis",
+      ctaSecondaryHref: "/imoveis",
+    };
+
+    prismaMock.prisma.paginaSite.update.mockResolvedValue({
+      slug: "autoridade",
+      content,
+    });
+
+    const response = await route.PUT(
+      new Request("http://localhost/api/admin/conteudo", {
+        method: "PUT",
+        body: JSON.stringify({
+          type: "page-content",
+          pageContent: { slug: "autoridade", content },
+        }),
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    const { revalidatePath } = await import("next/cache");
+    expect(response.status).toBe(200);
+    expect(prismaMock.prisma.paginaSite.update).toHaveBeenCalledWith({
+      where: { slug: "autoridade" },
+      data: { content },
+    });
+    expect(revalidatePath).toHaveBeenCalledWith("/autoridade", "page");
+  });
 });

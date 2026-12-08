@@ -12,7 +12,23 @@ import { CTASection } from "@/components/site/cta-section";
 import { PageHero } from "@/components/site/page-hero";
 import { prisma } from "@/lib/prisma";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
-import { getPageSeo, getSiteSettings } from "@/lib/site-content";
+import {
+  getPageSeo,
+  getSiteSettings,
+  normalizeContatoPageContent,
+} from "@/lib/site-content";
+
+function formatWhatsappDisplay(digits: string) {
+  const local =
+    digits.startsWith("55") && digits.length >= 12 ? digits.slice(2) : digits;
+  if (local.length === 11) {
+    return `(${local.slice(0, 2)}) ${local.slice(2, 7)}-${local.slice(7)}`;
+  }
+  if (local.length === 10) {
+    return `(${local.slice(0, 2)}) ${local.slice(2, 6)}-${local.slice(6)}`;
+  }
+  return digits;
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getPageSeo("contato");
@@ -59,29 +75,43 @@ export default async function ContatoPage() {
   ]);
 
   const pageContent = (contatoPage?.content ?? {}) as Record<string, unknown>;
+  const c = normalizeContatoPageContent(contatoPage?.content);
   const formTexts = {
-    formTitle:
-      (pageContent.formTitle as string) || "Envie uma Mensagem",
+    formTitle: (pageContent.formTitle as string) || "Envie uma Mensagem",
     formSubtitle:
       (pageContent.formSubtitle as string) ??
       "Preencha o formulário abaixo e eu entrarei em contato diretamente com a orientação certa para o que você precisa.",
-    formButtonText:
-      (pageContent.formButtonText as string) || "Enviar Mensagem",
+    formButtonText: (pageContent.formButtonText as string) || "Enviar Mensagem",
     formSuccessMessage:
       (pageContent.formSuccessMessage as string) ||
       "Obrigada pelo contato! Retornarei sua mensagem o mais breve possível.",
   };
 
-  const whatsappUrl = settings.whatsapp
-    ? `https://wa.me/${settings.whatsapp}`
+  const effectivePhone = c.phone || settings.phone || "(47) 97400-7391";
+  const effectivePhoneDigits = effectivePhone.replace(/\D/g, "");
+  const effectiveWhatsappRaw = c.whatsapp || settings.whatsapp || "";
+  const effectiveWhatsappDigits = effectiveWhatsappRaw.replace(/\D/g, "");
+  const whatsappUrl = effectiveWhatsappDigits
+    ? `https://wa.me/${effectiveWhatsappDigits}`
     : "#";
+  const whatsappDisplay = c.whatsapp
+    ? formatWhatsappDisplay(effectiveWhatsappDigits || c.whatsapp)
+    : effectivePhone;
+  const effectiveEmail = c.email || settings.email;
+  const effectiveInstagramUrl = c.instagramUrl || settings.instagramUrl;
+  const effectiveAddress = c.address || settings.address;
+  const ctaPrimaryHref =
+    c.ctaPrimaryHref ||
+    (effectiveWhatsappDigits
+      ? `https://wa.me/${effectiveWhatsappDigits}`
+      : "https://wa.me/5547974007391");
 
   return (
     <main className="min-h-screen">
       <PageHero
-        eyebrow="Canais Diretos"
-        title="Vamos conversar?"
-        subtitle="Encontre a orientação certa para o seu imóvel com quem conhece Balneário Camboriú e Camboriú em cada detalhe."
+        eyebrow={c.heroEyebrow || undefined}
+        title={c.heroTitle}
+        subtitle={c.heroSubtitle || undefined}
       />
 
       <section className="py-16 md:py-24 bg-white">
@@ -90,20 +120,24 @@ export default async function ContatoPage() {
             {/* Contact Info Sidebar */}
             <div className="lg:col-span-5 space-y-8">
               <div>
-                <span className="text-xs font-extrabold tracking-[0.14em] text-[var(--gold)] uppercase block mb-2">
-                  Atendimento Humano & Direto
-                </span>
+                {c.introEyebrow && (
+                  <span className="text-xs font-extrabold tracking-[0.14em] text-[var(--gold)] uppercase block mb-2">
+                    {c.introEyebrow}
+                  </span>
+                )}
                 <h2 className="display text-3xl md:text-4xl text-[var(--plum)] leading-tight">
-                  Estou à disposição para te ouvir.
+                  {c.introTitle}
                 </h2>
-                <p className="mt-4 text-sm text-[var(--ink-soft)] leading-relaxed">
-                  Seja para colocar seu imóvel para administrar, comprar um novo
-                  apartamento ou tirar dúvidas sobre a nossa região, conte com
-                  meu atendimento direto, acolhedor e transparente.
-                </p>
-                <p className="mt-2 text-xs font-bold text-[var(--plum)]">
-                  — Valdete Gonçalves de Melo · CRECI/SC 56372-F
-                </p>
+                {c.introText && (
+                  <p className="mt-4 text-sm text-[var(--ink-soft)] leading-relaxed">
+                    {c.introText}
+                  </p>
+                )}
+                {c.introSignature && (
+                  <p className="mt-2 text-xs font-bold text-[var(--plum)]">
+                    {c.introSignature}
+                  </p>
+                )}
               </div>
 
               {/* Channels Grid */}
@@ -119,16 +153,18 @@ export default async function ContatoPage() {
                   </div>
                   <div>
                     <span className="text-xs font-bold text-[var(--ink-soft)] uppercase block">
-                      WhatsApp
+                      {c.whatsappLabel}
                     </span>
                     <strong className="text-base text-[var(--plum)] font-bold">
-                      {settings.phone || "(47) 97400-7391"}
+                      {whatsappDisplay}
                     </strong>
                   </div>
                 </a>
 
                 <a
-                  href={`tel:${settings.phone?.replace(/\D/g, "")}`}
+                  href={
+                    effectivePhoneDigits ? `tel:${effectivePhoneDigits}` : "#"
+                  }
                   className="interactive flex items-center gap-4 rounded-2xl border p-5 bg-[var(--surface)] hover:border-[var(--gold-light)] hover:bg-white transition-all group"
                 >
                   <div className="flex size-12 items-center justify-center rounded-xl bg-[var(--plum)] text-white shadow-xs group-hover:scale-105 transition-transform">
@@ -136,17 +172,17 @@ export default async function ContatoPage() {
                   </div>
                   <div>
                     <span className="text-xs font-bold text-[var(--ink-soft)] uppercase block">
-                      Telefone Comercial
+                      {c.phoneLabel}
                     </span>
                     <strong className="text-base text-[var(--plum)] font-bold">
-                      {settings.phone || "(47) 97400-7391"}
+                      {effectivePhone}
                     </strong>
                   </div>
                 </a>
 
-                {settings.email ? (
+                {effectiveEmail ? (
                   <a
-                    href={`mailto:${settings.email}`}
+                    href={`mailto:${effectiveEmail}`}
                     className="interactive flex items-center gap-4 rounded-2xl border p-5 bg-[var(--surface)] hover:border-[var(--gold-light)] hover:bg-white transition-all group"
                   >
                     <div className="flex size-12 items-center justify-center rounded-xl bg-amber-500 text-white shadow-xs group-hover:scale-105 transition-transform">
@@ -154,18 +190,18 @@ export default async function ContatoPage() {
                     </div>
                     <div>
                       <span className="text-xs font-bold text-[var(--ink-soft)] uppercase block">
-                        E-mail
+                        {c.emailLabel}
                       </span>
                       <strong className="text-base text-[var(--plum)] font-bold">
-                        {settings.email}
+                        {effectiveEmail}
                       </strong>
                     </div>
                   </a>
                 ) : null}
 
-                {settings.instagramUrl && (
+                {effectiveInstagramUrl && (
                   <a
-                    href={settings.instagramUrl}
+                    href={effectiveInstagramUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="interactive flex items-center gap-4 rounded-2xl border p-5 bg-[var(--surface)] hover:border-[var(--gold-light)] hover:bg-white transition-all group"
@@ -175,10 +211,10 @@ export default async function ContatoPage() {
                     </div>
                     <div>
                       <span className="text-xs font-bold text-[var(--ink-soft)] uppercase block">
-                        Instagram
+                        {c.instagramLabel}
                       </span>
                       <strong className="text-base text-[var(--plum)] font-bold">
-                        @corretoraval
+                        {c.instagramHandle}
                       </strong>
                     </div>
                   </a>
@@ -186,31 +222,45 @@ export default async function ContatoPage() {
               </div>
 
               {/* Hours & Location Box */}
-              <div className="rounded-2xl border bg-[var(--surface-muted)] p-6 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-[var(--plum)] uppercase">
-                  <MapPin size={16} className="text-[var(--gold)]" />{" "}
-                  Localização
-                </div>
-                <p className="text-xs text-[var(--ink-soft)]">
-                  {settings.address}
-                </p>
+              {(effectiveAddress || c.businessHours) && (
+                <div className="rounded-2xl border bg-[var(--surface-muted)] p-6 space-y-3">
+                  {effectiveAddress && (
+                    <>
+                      <div className="flex items-center gap-2 text-xs font-bold text-[var(--plum)] uppercase">
+                        <MapPin size={16} className="text-[var(--gold)]" />{" "}
+                        {c.locationTitle}
+                      </div>
+                      <p className="text-xs text-[var(--ink-soft)]">
+                        {effectiveAddress}
+                      </p>
+                    </>
+                  )}
 
-                <div className="flex items-center gap-2 text-xs font-bold text-[var(--plum)] uppercase pt-2 border-t">
-                  <Clock size={16} className="text-[var(--gold)]" /> Horário de
-                  Atendimento
+                  {c.businessHours && (
+                    <>
+                      <div
+                        className={`flex items-center gap-2 text-xs font-bold text-[var(--plum)] uppercase ${
+                          effectiveAddress ? "pt-2 border-t" : ""
+                        }`}
+                      >
+                        <Clock size={16} className="text-[var(--gold)]" />{" "}
+                        {c.hoursTitle}
+                      </div>
+                      <p className="text-xs text-[var(--ink-soft)]">
+                        {c.businessHours}
+                      </p>
+                    </>
+                  )}
                 </div>
-                <p className="text-xs text-[var(--ink-soft)]">
-                  Segunda a Sexta: 08:30 às 18:00 | Sábado: 09:00 às 13:00
-                </p>
-              </div>
+              )}
             </div>
 
             {/* Form Column */}
             <div className="lg:col-span-7">
               <ContactForm
                 contactEmail={settings.contactEmail}
-                whatsapp={settings.whatsapp}
-                phone={settings.phone}
+                whatsapp={effectiveWhatsappDigits || settings.whatsapp}
+                phone={effectivePhone}
                 initialFields={dbFields}
                 initialTexts={formTexts}
               />
@@ -220,8 +270,12 @@ export default async function ContatoPage() {
       </section>
 
       <CTASection
-        title="Prefere um atendimento imediato via WhatsApp?"
-        description="Clique abaixo e fale diretamente com a Corretora Val sem esperar e-mail."
+        title={c.ctaTitle}
+        description={c.ctaDescription}
+        primaryButtonText={c.ctaPrimaryLabel}
+        primaryButtonHref={ctaPrimaryHref}
+        secondaryButtonText={c.ctaSecondaryLabel}
+        secondaryButtonHref={c.ctaSecondaryHref || "/imoveis"}
       />
     </main>
   );

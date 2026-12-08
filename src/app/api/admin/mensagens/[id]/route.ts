@@ -75,6 +75,9 @@ export async function DELETE(
       return NextResponse.json({ ok: true, message: "Mensagem já excluída." });
     }
     console.error(`DELETE /api/admin/mensagens/${id} error:`, error);
-    return NextResponse.json({ error: "Erro interno ao excluir mensagem." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Erro interno ao excluir mensagem." },
+      { status: 500 },
+    );
   }
 }

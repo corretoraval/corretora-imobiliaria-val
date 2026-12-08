@@ -82,7 +82,8 @@ export function ContactForm({
         if (isMounted) {
           if (data.fields) setFields(data.fields);
           if (data.texts) setTexts(data.texts);
-          if (data.isConfigured !== undefined) setIsConfigured(data.isConfigured);
+          if (data.isConfigured !== undefined)
+            setIsConfigured(data.isConfigured);
         }
       } catch {
         // Fallback silencioso

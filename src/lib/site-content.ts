@@ -552,8 +552,7 @@ export const fallbackAluguelAnualContent: AluguelAnualPageContent = {
   heroSubtitle:
     "Encontre o imóvel ideal para morar ou estabelecer seu negócio no litoral catarinense com contratos estruturados, vistoria fotográfica minuciosa e atendimento dedicado.",
   sectionEyebrow: "Mercado de Locação Local",
-  sectionTitle:
-    "Como Funciona o Aluguel Anual em Balneário Camboriú e Região",
+  sectionTitle: "Como Funciona o Aluguel Anual em Balneário Camboriú e Região",
   intro:
     "Morar em Balneário Camboriú ou em Camboriú é o objetivo de muitas famílias e profissionais atraídos pela excepcional qualidade de vida, segurança pública de ponta, infraestrutura completa e praias deslumbrantes. No entanto, o mercado de aluguel anual na região possui características muito particulares que exigem acompanhamento profissional experiente para garantir negócios tranquilos e juridicamente equilibrados.",
   card1Title: "Garantias Seguras",
@@ -867,8 +866,7 @@ export const fallbackAdminImoveisLandingContent: AdminImoveisLandingPageContent 
     heroSubtitle:
       "Deixe a gestão do seu imóvel nas mãos de quem atua no mercado catarinense desde 1990. Rentabilidade justa, inquilinos qualificados e zero dor de cabeça para o proprietário.",
     sectionEyebrow: "Tranquilidade para Proprietários",
-    sectionTitle:
-      "Por que Confiar a Gestão do seu Imóvel à Corretora Val?",
+    sectionTitle: "Por que Confiar a Gestão do seu Imóvel à Corretora Val?",
     intro:
       "Possuir um imóvel em Balneário Camboriú ou em Camboriú é um dos investimentos mais rentáveis e seguros do país. No entanto, lidar diretamente com inquilinos, cobranças em atraso, orçamentos abusivos de manutenção, vistorias incompletas e redação de contratos sem assessoria jurídica pode transformar uma fonte de renda em fonte constante de preocupação.",
     intro2:
@@ -952,5 +950,311 @@ export async function getAdminImoveisLandingPageContent(): Promise<AdminImoveisL
     };
   } catch {
     return fallbackAdminImoveisLandingContent;
+  }
+}
+
+function pickRequiredText(value: unknown, fallback: string): string {
+  return typeof value === "string" && value.trim().length > 0
+    ? value.trim()
+    : fallback;
+}
+
+function pickOptionalText(value: unknown, fallback: string): string {
+  return typeof value === "string" ? value.trim() : fallback;
+}
+
+// ── 9. CONTATO ───────────────────────────────────────────────────────────────
+export interface ContatoPageContent {
+  heroEyebrow: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  introEyebrow: string;
+  introTitle: string;
+  introText: string;
+  introSignature: string;
+  whatsappLabel: string;
+  whatsapp: string;
+  phoneLabel: string;
+  phone: string;
+  emailLabel: string;
+  email: string;
+  instagramLabel: string;
+  instagramHandle: string;
+  instagramUrl: string;
+  locationTitle: string;
+  address: string;
+  hoursTitle: string;
+  businessHours: string;
+  ctaTitle: string;
+  ctaDescription: string;
+  ctaPrimaryLabel: string;
+  ctaPrimaryHref: string;
+  ctaSecondaryLabel: string;
+  ctaSecondaryHref: string;
+}
+
+export const fallbackContatoContent: ContatoPageContent = {
+  heroEyebrow: "Canais Diretos",
+  heroTitle: "Vamos conversar?",
+  heroSubtitle:
+    "Encontre a orientação certa para o seu imóvel com quem conhece Balneário Camboriú e Camboriú em cada detalhe.",
+  introEyebrow: "Atendimento Humano & Direto",
+  introTitle: "Estou à disposição para te ouvir.",
+  introText:
+    "Seja para colocar seu imóvel para administrar, comprar um novo apartamento ou tirar dúvidas sobre a nossa região, conte com meu atendimento direto, acolhedor e transparente.",
+  introSignature: "— Valdete Gonçalves de Melo · CRECI/SC 56372-F",
+  whatsappLabel: "WhatsApp",
+  whatsapp: "",
+  phoneLabel: "Telefone Comercial",
+  phone: "",
+  emailLabel: "E-mail",
+  email: "",
+  instagramLabel: "Instagram",
+  instagramHandle: "@corretoraval",
+  instagramUrl: "",
+  locationTitle: "Localização",
+  address: "",
+  hoursTitle: "Horário de Atendimento",
+  businessHours: "Segunda a Sexta: 08:30 às 18:00 | Sábado: 09:00 às 13:00",
+  ctaTitle: "Prefere um atendimento imediato via WhatsApp?",
+  ctaDescription:
+    "Clique abaixo e fale diretamente com a Corretora Val sem esperar e-mail.",
+  ctaPrimaryLabel: "Falar pelo WhatsApp",
+  ctaPrimaryHref: "",
+  ctaSecondaryLabel: "Conhecer Nossos Imóveis",
+  ctaSecondaryHref: "/imoveis",
+};
+
+export function normalizeContatoPageContent(raw: unknown): ContatoPageContent {
+  if (!isRecord(raw)) {
+    return fallbackContatoContent;
+  }
+  const f = fallbackContatoContent;
+  return {
+    heroEyebrow: pickOptionalText(raw.heroEyebrow, f.heroEyebrow),
+    heroTitle: pickRequiredText(raw.heroTitle, f.heroTitle),
+    heroSubtitle: pickOptionalText(raw.heroSubtitle, f.heroSubtitle),
+    introEyebrow: pickOptionalText(raw.introEyebrow, f.introEyebrow),
+    introTitle: pickRequiredText(raw.introTitle, f.introTitle),
+    introText: pickOptionalText(raw.introText, f.introText),
+    introSignature: pickOptionalText(raw.introSignature, f.introSignature),
+    whatsappLabel: pickRequiredText(raw.whatsappLabel, f.whatsappLabel),
+    whatsapp: pickOptionalText(raw.whatsapp, f.whatsapp),
+    phoneLabel: pickRequiredText(raw.phoneLabel, f.phoneLabel),
+    phone: pickOptionalText(raw.phone, f.phone),
+    emailLabel: pickRequiredText(raw.emailLabel, f.emailLabel),
+    email: pickOptionalText(raw.email, f.email),
+    instagramLabel: pickRequiredText(raw.instagramLabel, f.instagramLabel),
+    instagramHandle: pickRequiredText(raw.instagramHandle, f.instagramHandle),
+    instagramUrl: pickOptionalText(raw.instagramUrl, f.instagramUrl),
+    locationTitle: pickRequiredText(raw.locationTitle, f.locationTitle),
+    address: pickOptionalText(raw.address, f.address),
+    hoursTitle: pickRequiredText(raw.hoursTitle, f.hoursTitle),
+    businessHours: pickOptionalText(raw.businessHours, f.businessHours),
+    ctaTitle: pickRequiredText(raw.ctaTitle, f.ctaTitle),
+    ctaDescription: pickOptionalText(raw.ctaDescription, f.ctaDescription),
+    ctaPrimaryLabel: pickRequiredText(raw.ctaPrimaryLabel, f.ctaPrimaryLabel),
+    ctaPrimaryHref: pickOptionalText(raw.ctaPrimaryHref, f.ctaPrimaryHref),
+    ctaSecondaryLabel: pickOptionalText(
+      raw.ctaSecondaryLabel,
+      f.ctaSecondaryLabel,
+    ),
+    ctaSecondaryHref: pickRequiredText(
+      raw.ctaSecondaryHref,
+      f.ctaSecondaryHref,
+    ),
+  };
+}
+
+export async function getContatoPageContent(): Promise<ContatoPageContent> {
+  try {
+    const page = await prisma.paginaSite.findUnique({
+      where: { slug: "contato" },
+    });
+    return normalizeContatoPageContent(page?.content);
+  } catch {
+    return fallbackContatoContent;
+  }
+}
+
+// ── 10. AUTORIDADE ───────────────────────────────────────────────────────────
+export interface AuthorityStatItem {
+  value: string;
+  label: string;
+}
+
+export interface AuthorityDifferentialItem {
+  title: string;
+  description: string;
+}
+
+export interface AutoridadePageContent {
+  heroEyebrow: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  statsEyebrow: string;
+  statsTitle: string;
+  statsSubtitle: string;
+  stats: AuthorityStatItem[];
+  trustBadge: string;
+  trustTitle: string;
+  trustDescription: string;
+  differentials: AuthorityDifferentialItem[];
+  testimonialsEyebrow: string;
+  testimonialsTitle: string;
+  testimonialsSubtitle: string;
+  ctaTitle: string;
+  ctaDescription: string;
+  ctaPrimaryLabel: string;
+  ctaPrimaryHref: string;
+  ctaSecondaryLabel: string;
+  ctaSecondaryHref: string;
+}
+
+export const fallbackAutoridadeContent: AutoridadePageContent = {
+  heroEyebrow: "Confiança & Experiência",
+  heroTitle:
+    "Experiência que transforma negócios imobiliários em decisões seguras.",
+  heroSubtitle:
+    "Conhecimento profundo do mercado catarinense amparado por registro profissional, processos estruturados e reputação construída ao longo de décadas.",
+  statsEyebrow: "Prova de Autoridade",
+  statsTitle: "Números e credibilidade no mercado local",
+  statsSubtitle:
+    "Estrutura de atuação pensada para oferecer máxima segurança em compra, venda e locação.",
+  stats: [
+    {
+      value: "+35 Anos",
+      label: "Mais de 35 anos de experiência",
+    },
+    {
+      value: "100%",
+      label: "Vistorias Detalhadas",
+    },
+    {
+      value: "BC & Camboriú",
+      label: "Atuação Especializada",
+    },
+    {
+      value: "CRECI/SC",
+      label: "56372-F",
+    },
+  ],
+  trustBadge: "Credibilidade Comprovada",
+  trustTitle:
+    "Decisões imobiliárias seguras amparadas por quem conhece cada rua.",
+  trustDescription:
+    "Diferente de grandes plataformas impessoais, na Corretora Val cada imóvel é acompanhado de perto por corretores credenciados, garantindo avaliação justa, fotos profissionais e filtragem rigorosa de interessados.",
+  differentials: [
+    {
+      title: "Avaliação de Mercado Realista",
+      description:
+        "Preço alinhado à realidade local de Balneário Camboriú e Camboriú.",
+    },
+    {
+      title: "Análise Rigorosa de Crédito",
+      description:
+        "Garantia locatícia pré-aprovada para proteger seu aluguel mensal.",
+    },
+    {
+      title: "Suporte Jurídico e Documental",
+      description:
+        "Contratos elaborados dentro das normas vigentes e Lei do Inquilinato.",
+    },
+  ],
+  testimonialsEyebrow: "Depoimentos Reais",
+  testimonialsTitle: "O que dizem os nossos clientes",
+  testimonialsSubtitle:
+    "Histórias de proprietários, investidores e inquilinos que confiam no nosso trabalho.",
+  ctaTitle: "Converse com quem entende a fundo o mercado imobiliário local.",
+  ctaDescription:
+    "Fale diretamente comigo, Valdete Gonçalves de Melo (CRECI/SC 56372-F), para orientações seguras e atendimento personalizado.",
+  ctaPrimaryLabel: "Falar pelo WhatsApp",
+  ctaPrimaryHref: "https://wa.me/5547974007391",
+  ctaSecondaryLabel: "Conhecer Nossos Imóveis",
+  ctaSecondaryHref: "/imoveis",
+};
+
+export function normalizeAutoridadePageContent(
+  raw: unknown,
+): AutoridadePageContent {
+  if (!isRecord(raw)) {
+    return fallbackAutoridadeContent;
+  }
+  const f = fallbackAutoridadeContent;
+  const rawStats = Array.isArray(raw.stats) ? raw.stats : [];
+  const stats = f.stats.map((fallbackItem, index) => {
+    const candidate = rawStats[index];
+    if (!isRecord(candidate)) return fallbackItem;
+    return {
+      value: pickRequiredText(candidate.value, fallbackItem.value),
+      label: pickRequiredText(candidate.label, fallbackItem.label),
+    };
+  });
+
+  const rawDifferentials = Array.isArray(raw.differentials)
+    ? raw.differentials
+    : [];
+  const differentials = f.differentials.map((fallbackItem, index) => {
+    const candidate = rawDifferentials[index];
+    if (!isRecord(candidate)) return fallbackItem;
+    return {
+      title: pickRequiredText(candidate.title, fallbackItem.title),
+      description: pickRequiredText(
+        candidate.description,
+        fallbackItem.description,
+      ),
+    };
+  });
+
+  return {
+    heroEyebrow: pickOptionalText(raw.heroEyebrow, f.heroEyebrow),
+    heroTitle: pickRequiredText(raw.heroTitle, f.heroTitle),
+    heroSubtitle: pickOptionalText(raw.heroSubtitle, f.heroSubtitle),
+    statsEyebrow: pickOptionalText(raw.statsEyebrow, f.statsEyebrow),
+    statsTitle: pickRequiredText(raw.statsTitle, f.statsTitle),
+    statsSubtitle: pickOptionalText(raw.statsSubtitle, f.statsSubtitle),
+    stats,
+    trustBadge: pickOptionalText(raw.trustBadge, f.trustBadge),
+    trustTitle: pickRequiredText(raw.trustTitle, f.trustTitle),
+    trustDescription: pickOptionalText(
+      raw.trustDescription,
+      f.trustDescription,
+    ),
+    differentials,
+    testimonialsEyebrow: pickOptionalText(
+      raw.testimonialsEyebrow,
+      f.testimonialsEyebrow,
+    ),
+    testimonialsTitle: pickRequiredText(
+      raw.testimonialsTitle,
+      f.testimonialsTitle,
+    ),
+    testimonialsSubtitle: pickOptionalText(
+      raw.testimonialsSubtitle,
+      f.testimonialsSubtitle,
+    ),
+    ctaTitle: pickRequiredText(raw.ctaTitle, f.ctaTitle),
+    ctaDescription: pickOptionalText(raw.ctaDescription, f.ctaDescription),
+    ctaPrimaryLabel: pickRequiredText(raw.ctaPrimaryLabel, f.ctaPrimaryLabel),
+    ctaPrimaryHref: pickRequiredText(raw.ctaPrimaryHref, f.ctaPrimaryHref),
+    ctaSecondaryLabel: pickOptionalText(
+      raw.ctaSecondaryLabel,
+      f.ctaSecondaryLabel,
+    ),
+    ctaSecondaryHref: pickRequiredText(
+      raw.ctaSecondaryHref,
+      f.ctaSecondaryHref,
+    ),
+  };
+}
+
+export async function getAutoridadePageContent(): Promise<AutoridadePageContent> {
+  try {
+    const page = await prisma.paginaSite.findUnique({
+      where: { slug: "autoridade" },
+    });
+    return normalizeAutoridadePageContent(page?.content);
+  } catch {
+    return fallbackAutoridadeContent;
   }
 }

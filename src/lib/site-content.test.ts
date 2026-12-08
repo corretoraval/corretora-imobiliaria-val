@@ -196,4 +196,97 @@ describe("site-content helpers and fallback behavior", () => {
       expect(items[0].name).toBe("Valdete");
     });
   });
+
+  describe("getContatoPageContent", () => {
+    it("preserves legacy records that only contain form texts and applies defaults", async () => {
+      prismaMock.prisma.paginaSite.findUnique.mockResolvedValue({
+        content: {
+          formTitle: "Fale Conosco",
+          formButtonText: "Enviar agora",
+        },
+      });
+
+      const content = await siteContent.getContatoPageContent();
+
+      expect(content.heroTitle).toBe("Vamos conversar?");
+      expect(content.introTitle).toBe("Estou à disposição para te ouvir.");
+      expect(content.businessHours).toContain("Segunda a Sexta");
+      expect(content.phone).toBe("");
+      expect(content.whatsapp).toBe("");
+    });
+
+    it("returns persisted fields and allows blank optional overrides without breaking", async () => {
+      prismaMock.prisma.paginaSite.findUnique.mockResolvedValue({
+        content: {
+          heroTitle: "Fale diretamente com a Corretora Val",
+          heroSubtitle: "",
+          phone: "(47) 99999-1234",
+          businessHours: "Segunda a Sábado: 09:00 às 18:00",
+          ctaSecondaryLabel: "",
+        },
+      });
+
+      const content = await siteContent.getContatoPageContent();
+
+      expect(content.heroTitle).toBe("Fale diretamente com a Corretora Val");
+      expect(content.heroSubtitle).toBe("");
+      expect(content.phone).toBe("(47) 99999-1234");
+      expect(content.businessHours).toBe("Segunda a Sábado: 09:00 às 18:00");
+      expect(content.ctaSecondaryLabel).toBe("");
+      expect(content.ctaTitle).toBe(
+        "Prefere um atendimento imediato via WhatsApp?",
+      );
+    });
+  });
+
+  describe("getAutoridadePageContent", () => {
+    it("returns defaults when database content is null", async () => {
+      prismaMock.prisma.paginaSite.findUnique.mockResolvedValue({
+        content: null,
+      });
+
+      const content = await siteContent.getAutoridadePageContent();
+
+      expect(content.heroTitle).toBe(
+        "Experiência que transforma negócios imobiliários em decisões seguras.",
+      );
+      expect(content.stats).toHaveLength(4);
+      expect(content.differentials).toHaveLength(3);
+    });
+
+    it("merges partial stats and differentials without losing missing slots", async () => {
+      prismaMock.prisma.paginaSite.findUnique.mockResolvedValue({
+        content: {
+          heroTitle: "Autoridade no Litoral Catarinense",
+          trustBadge: "",
+          stats: [{ value: "+36 Anos", label: "Atuação contínua" }],
+          differentials: [
+            {
+              title: "Laudos Completos",
+              description: "Registro detalhado de entrada e saída.",
+            },
+          ],
+        },
+      });
+
+      const content = await siteContent.getAutoridadePageContent();
+
+      expect(content.heroTitle).toBe("Autoridade no Litoral Catarinense");
+      expect(content.trustBadge).toBe("");
+      expect(content.stats[0]).toEqual({
+        value: "+36 Anos",
+        label: "Atuação contínua",
+      });
+      expect(content.stats[1]).toEqual(
+        siteContent.fallbackAutoridadeContent.stats[1],
+      );
+      expect(content.differentials[0]).toEqual({
+        title: "Laudos Completos",
+        description: "Registro detalhado de entrada e saída.",
+      });
+      expect(content.differentials[1]).toEqual(
+        siteContent.fallbackAutoridadeContent.differentials[1],
+      );
+    });
+  });
 });

@@ -20,8 +20,7 @@ export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getPageSeo("quem-somos");
   const title =
-    seo.title ??
-    "Quem Somos | Corretora Val em Balneário Camboriú e Camboriú";
+    seo.title ?? "Quem Somos | Corretora Val em Balneário Camboriú e Camboriú";
   const description =
     seo.description ??
     "Conheça a história de Valdete Gonçalves de Melo e a trajetória da Corretora Val: trabalho, família e compromisso imobiliário desde 1990 em Balneário Camboriú.";
@@ -61,19 +60,19 @@ export default async function QuemSomosPage() {
   const timelineItems =
     dbMarcos.length > 0
       ? dbMarcos.map((m) => ({
-        year: String(m.year),
-        title: m.title,
-        description: m.description || "",
-        image:
-          String(m.year) === "1989"
-            ? {
-              src: "/images/institutional/valdete-inicio-1989.png",
-              alt: "Valdete no início da carreira na Imobiliária Gonzaga em Curitiba (1989/1990)",
-              caption:
-                "1989 — O convite que abriu a primeira porta, na Imobiliária Gonzaga em Curitiba.",
-            }
-            : undefined,
-      }))
+          year: String(m.year),
+          title: m.title,
+          description: m.description || "",
+          image:
+            String(m.year) === "1989"
+              ? {
+                  src: "/images/institutional/valdete-inicio-1989.png",
+                  alt: "Valdete no início da carreira na Imobiliária Gonzaga em Curitiba (1989/1990)",
+                  caption:
+                    "1989 — O convite que abriu a primeira porta, na Imobiliária Gonzaga em Curitiba.",
+                }
+              : undefined,
+        }))
       : undefined;
   return (
     <main className="min-h-screen">

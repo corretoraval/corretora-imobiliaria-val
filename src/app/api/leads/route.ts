@@ -45,7 +45,9 @@ export async function POST(request: Request) {
     const subject = typeof body.subject === "string" ? body.subject : undefined;
     const message = typeof body.message === "string" ? body.message : undefined;
     const propertyAddress =
-      typeof body.propertyAddress === "string" ? body.propertyAddress : undefined;
+      typeof body.propertyAddress === "string"
+        ? body.propertyAddress
+        : undefined;
     const propertyType =
       typeof body.propertyType === "string" ? body.propertyType : undefined;
 
@@ -59,7 +61,9 @@ export async function POST(request: Request) {
       await prisma.lead.create({
         data: {
           name: name.trim() ? name.trim() : "Spam Bot",
-          email: email.trim() ? email.trim().toLowerCase() : "spam@detected.local",
+          email: email.trim()
+            ? email.trim().toLowerCase()
+            : "spam@detected.local",
           phone: phone.trim() ? phone.trim() : "000000000",
           type: TipoLead.CONTATO,
           subject: subject?.trim() || null,
@@ -76,7 +80,8 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           success: true,
-          message: "Mensagem enviada com sucesso! Entraremos em contato em breve.",
+          message:
+            "Mensagem enviada com sucesso! Entraremos em contato em breve.",
         },
         { status: 201 },
       );
@@ -114,7 +119,12 @@ export async function POST(request: Request) {
 
     const customFields: Record<string, unknown> = {};
     for (const [key, val] of Object.entries(body)) {
-      if (!knownKeys.has(key) && val !== undefined && val !== null && val !== "") {
+      if (
+        !knownKeys.has(key) &&
+        val !== undefined &&
+        val !== null &&
+        val !== ""
+      ) {
         customFields[key] = val;
       }
     }
@@ -133,7 +143,9 @@ export async function POST(request: Request) {
         if (val !== undefined && val !== null && String(val).trim() !== "") {
           if (field.type === "email" && !isValidEmail(val)) {
             return NextResponse.json(
-              { error: `Por favor, insira um e-mail válido no campo '${field.label}'.` },
+              {
+                error: `Por favor, insira um e-mail válido no campo '${field.label}'.`,
+              },
               { status: 400 },
             );
           }
@@ -161,7 +173,10 @@ export async function POST(request: Request) {
     const hasPhone = Boolean(phone && phone.trim().length >= 6);
     if (!hasEmail && !hasPhone) {
       return NextResponse.json(
-        { error: "Informe ao menos um meio de contato válido (e-mail ou telefone)." },
+        {
+          error:
+            "Informe ao menos um meio de contato válido (e-mail ou telefone).",
+        },
         { status: 400 },
       );
     }
@@ -175,7 +190,10 @@ export async function POST(request: Request) {
       });
       if (recentCount >= RATE_LIMIT_MAX) {
         return NextResponse.json(
-          { error: "Muitas mensagens enviadas. Aguarde alguns minutos e tente novamente." },
+          {
+            error:
+              "Muitas mensagens enviadas. Aguarde alguns minutos e tente novamente.",
+          },
           { status: 429 },
         );
       }
@@ -211,7 +229,9 @@ export async function POST(request: Request) {
 
     // ── 7. Se não há contactEmail configurado, retorna com aviso de WhatsApp ──
     if (!contactEmail) {
-      console.warn(`[leads] contactEmail não configurado. Lead ${lead.id} salvo sem e-mail.`);
+      console.warn(
+        `[leads] contactEmail não configurado. Lead ${lead.id} salvo sem e-mail.`,
+      );
       return NextResponse.json(
         {
           success: true,
@@ -253,7 +273,8 @@ export async function POST(request: Request) {
         {
           success: true,
           leadId: lead.id,
-          message: "Mensagem enviada com sucesso! Entraremos em contato em breve.",
+          message:
+            "Mensagem enviada com sucesso! Entraremos em contato em breve.",
         },
         { status: 201 },
       );
@@ -265,7 +286,10 @@ export async function POST(request: Request) {
       where: { id: lead.id },
       data: { emailStatus: "failed", emailError: errorMsg },
     });
-    console.error(`[leads] Falha no envio de e-mail para lead ${lead.id}:`, errorMsg);
+    console.error(
+      `[leads] Falha no envio de e-mail para lead ${lead.id}:`,
+      errorMsg,
+    );
 
     return NextResponse.json(
       {
@@ -282,7 +306,10 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("[leads] Erro interno:", error);
     return NextResponse.json(
-      { error: "Ocorreu um erro interno ao enviar sua mensagem. Tente novamente." },
+      {
+        error:
+          "Ocorreu um erro interno ao enviar sua mensagem. Tente novamente.",
+      },
       { status: 500 },
     );
   }

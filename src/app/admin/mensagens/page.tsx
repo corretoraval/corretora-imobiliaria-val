@@ -19,7 +19,13 @@ import {
 import { useCallback, useEffect, useState } from "react";
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────
-type EmailStatus = "pending" | "sent" | "failed" | "no_config" | "legacy" | "spam";
+type EmailStatus =
+  | "pending"
+  | "sent"
+  | "failed"
+  | "no_config"
+  | "legacy"
+  | "spam";
 type LeadStatus = "NOVO" | "EM_ATENDIMENTO" | "CONCLUIDO" | "ARQUIVADO";
 
 type Lead = {
@@ -57,12 +63,18 @@ const TYPE_LABEL: Record<string, string> = {
 
 const STATUS_LABEL: Record<LeadStatus, { label: string; color: string }> = {
   NOVO: { label: "Novo", color: "bg-blue-100 text-blue-800" },
-  EM_ATENDIMENTO: { label: "Em atendimento", color: "bg-yellow-100 text-yellow-800" },
+  EM_ATENDIMENTO: {
+    label: "Em atendimento",
+    color: "bg-yellow-100 text-yellow-800",
+  },
   CONCLUIDO: { label: "Concluído", color: "bg-emerald-100 text-emerald-800" },
   ARQUIVADO: { label: "Arquivado", color: "bg-gray-100 text-gray-600" },
 };
 
-const EMAIL_BADGE: Record<EmailStatus, { icon: React.ReactNode; label: string; color: string }> = {
+const EMAIL_BADGE: Record<
+  EmailStatus,
+  { icon: React.ReactNode; label: string; color: string }
+> = {
   sent: {
     icon: <CheckCircle2 size={12} />,
     label: "E-mail enviado",
@@ -119,7 +131,10 @@ export default function MensagensPage() {
   const [saving, setSaving] = useState<string | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isDeleting, setIsDeleting] = useState(false);
-  const [feedback, setFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [feedback, setFeedback] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
   const loadLeads = useCallback(
     async (isBackground = false) => {
@@ -162,7 +177,9 @@ export default function MensagensPage() {
       return {
         ...prev,
         leads: prev.leads.map((l) =>
-          l.id === id ? { ...l, isRead, readAt: isRead ? new Date().toISOString() : null } : l,
+          l.id === id
+            ? { ...l, isRead, readAt: isRead ? new Date().toISOString() : null }
+            : l,
         ),
       };
     });
@@ -180,7 +197,9 @@ export default function MensagensPage() {
         if (!prev) return prev;
         return {
           ...prev,
-          leads: prev.leads.map((l) => (l.id === id ? { ...l, isRead: !isRead } : l)),
+          leads: prev.leads.map((l) =>
+            l.id === id ? { ...l, isRead: !isRead } : l,
+          ),
         };
       });
     }
@@ -206,7 +225,10 @@ export default function MensagensPage() {
       if (!res.ok) throw new Error("Falha ao atualizar status.");
     } catch (err) {
       console.error("Erro ao atualizar status:", err);
-      setFeedback({ type: "error", text: "Não foi possível atualizar o status da mensagem." });
+      setFeedback({
+        type: "error",
+        text: "Não foi possível atualizar o status da mensagem.",
+      });
       void loadLeads(true);
     } finally {
       setSaving(null);
@@ -261,7 +283,8 @@ export default function MensagensPage() {
 
       setFeedback({ type: "success", text: "Mensagem excluída com sucesso." });
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Erro ao excluir mensagem.";
+      const msg =
+        err instanceof Error ? err.message : "Erro ao excluir mensagem.";
       setFeedback({ type: "error", text: msg });
     } finally {
       setIsDeleting(false);
@@ -293,7 +316,9 @@ export default function MensagensPage() {
 
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson.error || "Erro ao excluir mensagens selecionadas.");
+        throw new Error(
+          errJson.error || "Erro ao excluir mensagens selecionadas.",
+        );
       }
 
       // Atualiza a lista no estado removendo os itens excluídos
@@ -318,7 +343,10 @@ export default function MensagensPage() {
         text: `${count} ${count === 1 ? "mensagem excluída" : "mensagens excluídas"} com sucesso.`,
       });
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Erro ao excluir mensagens selecionadas.";
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Erro ao excluir mensagens selecionadas.";
       setFeedback({ type: "error", text: msg });
     } finally {
       setIsDeleting(false);
@@ -328,7 +356,8 @@ export default function MensagensPage() {
   // ── Helpers de seleção ───────────────────────────────────────────────────────
   const currentLeads = data?.leads ?? [];
   const allCurrentSelected =
-    currentLeads.length > 0 && currentLeads.every((lead) => selectedIds.has(lead.id));
+    currentLeads.length > 0 &&
+    currentLeads.every((lead) => selectedIds.has(lead.id));
 
   function toggleSelectAll() {
     if (allCurrentSelected) {
@@ -461,7 +490,10 @@ export default function MensagensPage() {
           disabled={refreshing}
           className="interactive ml-auto flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm text-[var(--ink-soft)] hover:text-[var(--plum)] disabled:opacity-50"
         >
-          <RefreshCw size={14} className={refreshing ? "animate-spin text-[var(--plum)]" : ""} />
+          <RefreshCw
+            size={14}
+            className={refreshing ? "animate-spin text-[var(--plum)]" : ""}
+          />
           Atualizar
         </button>
       </div>
@@ -517,7 +549,11 @@ export default function MensagensPage() {
       <div className="mt-4 grid gap-3">
         {loading && !data && (
           <div className="flex items-center justify-center gap-2 py-16 text-sm text-[var(--ink-soft)]">
-            <LoaderCircle size={18} className="animate-spin text-[var(--plum)]" /> Carregando mensagens…
+            <LoaderCircle
+              size={18}
+              className="animate-spin text-[var(--plum)]"
+            />{" "}
+            Carregando mensagens…
           </div>
         )}
 
@@ -537,7 +573,8 @@ export default function MensagensPage() {
           const isExpanded = expandedId === lead.id;
           const isSaving = saving === lead.id;
           const isLeadSelected = selectedIds.has(lead.id);
-          const emailBadge = EMAIL_BADGE[lead.emailStatus] ?? EMAIL_BADGE.pending;
+          const emailBadge =
+            EMAIL_BADGE[lead.emailStatus] ?? EMAIL_BADGE.pending;
           const statusBadge = STATUS_LABEL[lead.status] ?? STATUS_LABEL.NOVO;
 
           return (
@@ -578,12 +615,20 @@ export default function MensagensPage() {
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       {lead.isRead ? (
-                        <MailOpen size={18} className="shrink-0 text-[var(--ink-soft)]/50" />
+                        <MailOpen
+                          size={18}
+                          className="shrink-0 text-[var(--ink-soft)]/50"
+                        />
                       ) : (
-                        <Mail size={18} className="shrink-0 text-[var(--plum)]" />
+                        <Mail
+                          size={18}
+                          className="shrink-0 text-[var(--plum)]"
+                        />
                       )}
                       <div className="min-w-0">
-                        <p className={`text-sm font-bold truncate ${lead.isRead ? "text-[var(--ink-soft)]" : "text-[var(--plum)]"}`}>
+                        <p
+                          className={`text-sm font-bold truncate ${lead.isRead ? "text-[var(--ink-soft)]" : "text-[var(--plum)]"}`}
+                        >
                           {lead.name}
                         </p>
                         <p className="text-xs text-[var(--ink-soft)] truncate">
@@ -592,10 +637,14 @@ export default function MensagensPage() {
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${statusBadge.color}`}>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${statusBadge.color}`}
+                      >
                         {statusBadge.label}
                       </span>
-                      <span className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${emailBadge.color}`}>
+                      <span
+                        className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${emailBadge.color}`}
+                      >
                         {emailBadge.icon}
                         {emailBadge.label}
                       </span>
@@ -650,22 +699,38 @@ export default function MensagensPage() {
                   <dl className="grid gap-1.5 sm:grid-cols-2 text-xs">
                     {lead.propertyAddress && (
                       <>
-                        <dt className="font-bold text-[var(--ink-soft)]">Imóvel</dt>
-                        <dd className="text-[var(--ink)]">{lead.propertyAddress}</dd>
+                        <dt className="font-bold text-[var(--ink-soft)]">
+                          Imóvel
+                        </dt>
+                        <dd className="text-[var(--ink)]">
+                          {lead.propertyAddress}
+                        </dd>
                       </>
                     )}
                     {lead.propertyType && (
                       <>
-                        <dt className="font-bold text-[var(--ink-soft)]">Tipo</dt>
-                        <dd className="text-[var(--ink)]">{lead.propertyType}</dd>
+                        <dt className="font-bold text-[var(--ink-soft)]">
+                          Tipo
+                        </dt>
+                        <dd className="text-[var(--ink)]">
+                          {lead.propertyType}
+                        </dd>
                       </>
                     )}
-                    <dt className="font-bold text-[var(--ink-soft)]">Categoria</dt>
-                    <dd className="text-[var(--ink)]">{TYPE_LABEL[lead.type] ?? lead.type}</dd>
+                    <dt className="font-bold text-[var(--ink-soft)]">
+                      Categoria
+                    </dt>
+                    <dd className="text-[var(--ink)]">
+                      {TYPE_LABEL[lead.type] ?? lead.type}
+                    </dd>
                     {lead.emailError && (
                       <>
-                        <dt className="font-bold text-red-600">Erro de e-mail</dt>
-                        <dd className="text-red-700 col-span-1">{lead.emailError}</dd>
+                        <dt className="font-bold text-red-600">
+                          Erro de e-mail
+                        </dt>
+                        <dd className="text-red-700 col-span-1">
+                          {lead.emailError}
+                        </dd>
                       </>
                     )}
                   </dl>

@@ -43,8 +43,16 @@ async function main() {
   const dbUrl = process.env.DATABASE_URL || "";
   const hostMatch = dbUrl.match(/@([^/]+)\//);
   console.log("\n=== Conectando ao banco ===");
-  console.log("Host:", hostMatch ? hostMatch[1] : "(não foi possível identificar)");
-  console.log("Modo:", CONFIRM ? "⚠️  CONFIRM (vai apagar de verdade)" : "DRY RUN (nada será apagado)");
+  console.log(
+    "Host:",
+    hostMatch ? hostMatch[1] : "(não foi possível identificar)",
+  );
+  console.log(
+    "Modo:",
+    CONFIRM
+      ? "⚠️  CONFIRM (vai apagar de verdade)"
+      : "DRY RUN (nada será apagado)",
+  );
   console.log("");
 
   // ---------- IMÓVEIS ----------
@@ -79,14 +87,20 @@ async function main() {
   for (const p of posts) console.log(`  - [${p.slug}] ${p.title}`);
 
   console.log("\n=== Resumo ===");
-  console.log(`${imoveis.length} imóveis, ${fotos.length} fotos, ${contratos.length} contratos, ${posts.length} posts de blog.`);
+  console.log(
+    `${imoveis.length} imóveis, ${fotos.length} fotos, ${contratos.length} contratos, ${posts.length} posts de blog.`,
+  );
 
   if (!CONFIRM) {
-    console.log("\nNada foi apagado (dry run). Rode com --confirm para executar de verdade.\n");
+    console.log(
+      "\nNada foi apagado (dry run). Rode com --confirm para executar de verdade.\n",
+    );
     return;
   }
 
-  console.log("\n⚠️  Apagando de verdade em 3 segundos... (Ctrl+C para cancelar)");
+  console.log(
+    "\n⚠️  Apagando de verdade em 3 segundos... (Ctrl+C para cancelar)",
+  );
   await new Promise((r) => setTimeout(r, 3000));
 
   // 1. Apaga contratos ligados aos imóveis (evita erro de FK)

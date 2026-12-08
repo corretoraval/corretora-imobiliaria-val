@@ -50,12 +50,8 @@ describe("Home content normalization", () => {
     expect(content.services[0].href).toBe(
       "/comprar-imoveis-balneario-camboriu",
     );
-    expect(content.services[1].href).toBe(
-      "/aluguel-anual-balneario-camboriu",
-    );
-    expect(content.services[2].href).toBe(
-      "/temporada-balneario-camboriu",
-    );
+    expect(content.services[1].href).toBe("/aluguel-anual-balneario-camboriu");
+    expect(content.services[2].href).toBe("/temporada-balneario-camboriu");
     expect(content.services[3].href).toBe(
       "/administracao-imoveis-balneario-camboriu",
     );

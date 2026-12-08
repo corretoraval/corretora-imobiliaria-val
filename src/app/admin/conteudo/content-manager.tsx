@@ -75,7 +75,9 @@ const STRUCTURED_SLUGS = [
   "home",
   "administracao",
   "quem-somos",
+  "autoridade",
   "memoria-viva",
+  "contato",
   "aluguel-anual-balneario-camboriu",
   "temporada-balneario-camboriu",
   "comprar-imoveis-balneario-camboriu",
@@ -93,12 +95,14 @@ function Input({
   onChange,
   type = "text",
   required = false,
+  placeholder,
 }: {
   label: string;
   value: string | number | null;
   onChange: (value: string) => void;
   type?: "text" | "email" | "url" | "number";
   required?: boolean;
+  placeholder?: string;
 }) {
   return (
     <label className="grid gap-1 text-xs font-bold text-[var(--plum)] uppercase tracking-wider">
@@ -106,6 +110,7 @@ function Input({
       <input
         className="rounded-xl border border-[var(--border,#d4cec4)] bg-white px-3.5 py-2.5 text-sm font-normal text-[var(--ink)] focus:border-[var(--plum)] focus:outline-hidden"
         onChange={(event) => onChange(event.target.value)}
+        placeholder={placeholder}
         required={required}
         type={type}
         value={value ?? ""}
@@ -144,7 +149,9 @@ function SeoField({
         rows={rows}
         value={value ?? ""}
       />
-      <span className={`text-right text-[0.7rem] font-normal normal-case tracking-normal ${color}`}>
+      <span
+        className={`text-right text-[0.7rem] font-normal normal-case tracking-normal ${color}`}
+      >
         {len}/{limit} caracteres{over ? " — acima do ideal" : ""}
       </span>
     </label>
@@ -362,8 +369,7 @@ const DEFAULT_ALUGUEL_ANUAL: LandingTriCardState = {
   heroSubtitle:
     "Encontre o imóvel ideal para morar ou estabelecer seu negócio no litoral catarinense com contratos estruturados, vistoria fotográfica minuciosa e atendimento dedicado.",
   sectionEyebrow: "Mercado de Locação Local",
-  sectionTitle:
-    "Como Funciona o Aluguel Anual em Balneário Camboriú e Região",
+  sectionTitle: "Como Funciona o Aluguel Anual em Balneário Camboriú e Região",
   intro:
     "Morar em Balneário Camboriú ou em Camboriú é o objetivo de muitas famílias e profissionais atraídos pela excepcional qualidade de vida, segurança pública de ponta, infraestrutura completa e praias deslumbrantes. No entanto, o mercado de aluguel anual na região possui características muito particulares que exigem acompanhamento profissional experiente para garantir negócios tranquilos e juridicamente equilibrados.",
   card1Title: "Garantias Seguras",
@@ -511,6 +517,170 @@ const DEFAULT_ADMIN_IMOVEIS: AdminImoveisLandingState = {
   ctaSecondaryHref: "/quem-somos",
 };
 
+// ─── Tipos e defaults para Contato e Autoridade ──────────────────────────────
+type ContatoContentState = {
+  heroEyebrow: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  introEyebrow: string;
+  introTitle: string;
+  introText: string;
+  introSignature: string;
+  whatsappLabel: string;
+  whatsapp: string;
+  phoneLabel: string;
+  phone: string;
+  emailLabel: string;
+  email: string;
+  instagramLabel: string;
+  instagramHandle: string;
+  instagramUrl: string;
+  locationTitle: string;
+  address: string;
+  hoursTitle: string;
+  businessHours: string;
+  ctaTitle: string;
+  ctaDescription: string;
+  ctaPrimaryLabel: string;
+  ctaPrimaryHref: string;
+  ctaSecondaryLabel: string;
+  ctaSecondaryHref: string;
+};
+
+const DEFAULT_CONTATO: ContatoContentState = {
+  heroEyebrow: "Canais Diretos",
+  heroTitle: "Vamos conversar?",
+  heroSubtitle:
+    "Encontre a orientação certa para o seu imóvel com quem conhece Balneário Camboriú e Camboriú em cada detalhe.",
+  introEyebrow: "Atendimento Humano & Direto",
+  introTitle: "Estou à disposição para te ouvir.",
+  introText:
+    "Seja para colocar seu imóvel para administrar, comprar um novo apartamento ou tirar dúvidas sobre a nossa região, conte com meu atendimento direto, acolhedor e transparente.",
+  introSignature: "— Valdete Gonçalves de Melo · CRECI/SC 56372-F",
+  whatsappLabel: "WhatsApp",
+  whatsapp: "",
+  phoneLabel: "Telefone Comercial",
+  phone: "",
+  emailLabel: "E-mail",
+  email: "",
+  instagramLabel: "Instagram",
+  instagramHandle: "@corretoraval",
+  instagramUrl: "",
+  locationTitle: "Localização",
+  address: "",
+  hoursTitle: "Horário de Atendimento",
+  businessHours: "Segunda a Sexta: 08:30 às 18:00 | Sábado: 09:00 às 13:00",
+  ctaTitle: "Prefere um atendimento imediato via WhatsApp?",
+  ctaDescription:
+    "Clique abaixo e fale diretamente com a Corretora Val sem esperar e-mail.",
+  ctaPrimaryLabel: "Falar pelo WhatsApp",
+  ctaPrimaryHref: "",
+  ctaSecondaryLabel: "Conhecer Nossos Imóveis",
+  ctaSecondaryHref: "/imoveis",
+};
+
+type AutoridadeContentState = {
+  heroEyebrow: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  statsEyebrow: string;
+  statsTitle: string;
+  statsSubtitle: string;
+  stats: Array<{ value: string; label: string }>;
+  trustBadge: string;
+  trustTitle: string;
+  trustDescription: string;
+  differentials: Array<{ title: string; description: string }>;
+  testimonialsEyebrow: string;
+  testimonialsTitle: string;
+  testimonialsSubtitle: string;
+  ctaTitle: string;
+  ctaDescription: string;
+  ctaPrimaryLabel: string;
+  ctaPrimaryHref: string;
+  ctaSecondaryLabel: string;
+  ctaSecondaryHref: string;
+};
+
+const DEFAULT_AUTORIDADE: AutoridadeContentState = {
+  heroEyebrow: "Confiança & Experiência",
+  heroTitle:
+    "Experiência que transforma negócios imobiliários em decisões seguras.",
+  heroSubtitle:
+    "Conhecimento profundo do mercado catarinense amparado por registro profissional, processos estruturados e reputação construída ao longo de décadas.",
+  statsEyebrow: "Prova de Autoridade",
+  statsTitle: "Números e credibilidade no mercado local",
+  statsSubtitle:
+    "Estrutura de atuação pensada para oferecer máxima segurança em compra, venda e locação.",
+  stats: [
+    {
+      value: "+35 Anos",
+      label: "Mais de 35 anos de experiência",
+    },
+    {
+      value: "100%",
+      label: "Vistorias Detalhadas",
+    },
+    {
+      value: "BC & Camboriú",
+      label: "Atuação Especializada",
+    },
+    {
+      value: "CRECI/SC",
+      label: "56372-F",
+    },
+  ],
+  trustBadge: "Credibilidade Comprovada",
+  trustTitle:
+    "Decisões imobiliárias seguras amparadas por quem conhece cada rua.",
+  trustDescription:
+    "Diferente de grandes plataformas impessoais, na Corretora Val cada imóvel é acompanhado de perto por corretores credenciados, garantindo avaliação justa, fotos profissionais e filtragem rigorosa de interessados.",
+  differentials: [
+    {
+      title: "Avaliação de Mercado Realista",
+      description:
+        "Preço alinhado à realidade local de Balneário Camboriú e Camboriú.",
+    },
+    {
+      title: "Análise Rigorosa de Crédito",
+      description:
+        "Garantia locatícia pré-aprovada para proteger seu aluguel mensal.",
+    },
+    {
+      title: "Suporte Jurídico e Documental",
+      description:
+        "Contratos elaborados dentro das normas vigentes e Lei do Inquilinato.",
+    },
+  ],
+  testimonialsEyebrow: "Depoimentos Reais",
+  testimonialsTitle: "O que dizem os nossos clientes",
+  testimonialsSubtitle:
+    "Histórias de proprietários, investidores e inquilinos que confiam no nosso trabalho.",
+  ctaTitle: "Converse com quem entende a fundo o mercado imobiliário local.",
+  ctaDescription:
+    "Fale diretamente comigo, Valdete Gonçalves de Melo (CRECI/SC 56372-F), para orientações seguras e atendimento personalizado.",
+  ctaPrimaryLabel: "Falar pelo WhatsApp",
+  ctaPrimaryHref: "https://wa.me/5547974007391",
+  ctaSecondaryLabel: "Conhecer Nossos Imóveis",
+  ctaSecondaryHref: "/imoveis",
+};
+
+const CONTATO_KNOWN_KEYS = new Set<string>(Object.keys(DEFAULT_CONTATO));
+const AUTORIDADE_KNOWN_KEYS = new Set<string>(Object.keys(DEFAULT_AUTORIDADE));
+
+function extractExtraKeys(
+  raw: Record<string, unknown>,
+  knownKeys: Set<string>,
+): Record<string, unknown> {
+  const extra: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(raw)) {
+    if (!knownKeys.has(key)) {
+      extra[key] = value;
+    }
+  }
+  return extra;
+}
+
 export function ContentManager() {
   const [pages, setPages] = useState<Page[]>([]);
   const [selectedSlug, setSelectedSlug] = useState("home");
@@ -539,6 +709,16 @@ export function ContentManager() {
     useState<LandingTriCardState>(DEFAULT_COMPRAR);
   const [adminImoveisContent, setAdminImoveisContent] =
     useState<AdminImoveisLandingState>(DEFAULT_ADMIN_IMOVEIS);
+  const [contatoContent, setContatoContent] =
+    useState<ContatoContentState>(DEFAULT_CONTATO);
+  const [contatoPreservedFields, setContatoPreservedFields] = useState<
+    Record<string, unknown>
+  >({});
+  const [autoridadeContent, setAutoridadeContent] =
+    useState<AutoridadeContentState>(DEFAULT_AUTORIDADE);
+  const [autoridadePreservedFields, setAutoridadePreservedFields] = useState<
+    Record<string, unknown>
+  >({});
 
   // ─── Depoimentos State ──────────────────────────────────────────
   const [depoimentos, setDepoimentos] = useState<Depoimento[]>([]);
@@ -668,7 +848,8 @@ export function ContentManager() {
           heroEyebrow: c.heroEyebrow ?? DEFAULT_ALUGUEL_ANUAL.heroEyebrow,
           heroTitle: c.heroTitle ?? DEFAULT_ALUGUEL_ANUAL.heroTitle,
           heroSubtitle: c.heroSubtitle ?? DEFAULT_ALUGUEL_ANUAL.heroSubtitle,
-          sectionEyebrow: c.sectionEyebrow ?? DEFAULT_ALUGUEL_ANUAL.sectionEyebrow,
+          sectionEyebrow:
+            c.sectionEyebrow ?? DEFAULT_ALUGUEL_ANUAL.sectionEyebrow,
           sectionTitle: c.sectionTitle ?? DEFAULT_ALUGUEL_ANUAL.sectionTitle,
           intro: c.intro ?? DEFAULT_ALUGUEL_ANUAL.intro,
           card1Title: c.card1Title ?? DEFAULT_ALUGUEL_ANUAL.card1Title,
@@ -677,17 +858,26 @@ export function ContentManager() {
           card2Text: c.card2Text ?? DEFAULT_ALUGUEL_ANUAL.card2Text,
           card3Title: c.card3Title ?? DEFAULT_ALUGUEL_ANUAL.card3Title,
           card3Text: c.card3Text ?? DEFAULT_ALUGUEL_ANUAL.card3Text,
-          textSectionTitle: c.textSectionTitle ?? DEFAULT_ALUGUEL_ANUAL.textSectionTitle,
-          textParagraph1: c.textParagraph1 ?? DEFAULT_ALUGUEL_ANUAL.textParagraph1,
-          textParagraph2: c.textParagraph2 ?? DEFAULT_ALUGUEL_ANUAL.textParagraph2,
-          textParagraph3: c.textParagraph3 ?? DEFAULT_ALUGUEL_ANUAL.textParagraph3,
-          listingsEyebrow: c.listingsEyebrow ?? DEFAULT_ALUGUEL_ANUAL.listingsEyebrow,
+          textSectionTitle:
+            c.textSectionTitle ?? DEFAULT_ALUGUEL_ANUAL.textSectionTitle,
+          textParagraph1:
+            c.textParagraph1 ?? DEFAULT_ALUGUEL_ANUAL.textParagraph1,
+          textParagraph2:
+            c.textParagraph2 ?? DEFAULT_ALUGUEL_ANUAL.textParagraph2,
+          textParagraph3:
+            c.textParagraph3 ?? DEFAULT_ALUGUEL_ANUAL.textParagraph3,
+          listingsEyebrow:
+            c.listingsEyebrow ?? DEFAULT_ALUGUEL_ANUAL.listingsEyebrow,
           listingsTitle: c.listingsTitle ?? DEFAULT_ALUGUEL_ANUAL.listingsTitle,
-          listingsSubtitle: c.listingsSubtitle ?? DEFAULT_ALUGUEL_ANUAL.listingsSubtitle,
+          listingsSubtitle:
+            c.listingsSubtitle ?? DEFAULT_ALUGUEL_ANUAL.listingsSubtitle,
           ctaTitle: c.ctaTitle ?? DEFAULT_ALUGUEL_ANUAL.ctaTitle,
-          ctaDescription: c.ctaDescription ?? DEFAULT_ALUGUEL_ANUAL.ctaDescription,
-          ctaPrimaryLabel: c.ctaPrimaryLabel ?? DEFAULT_ALUGUEL_ANUAL.ctaPrimaryLabel,
-          ctaSecondaryLabel: c.ctaSecondaryLabel ?? DEFAULT_ALUGUEL_ANUAL.ctaSecondaryLabel,
+          ctaDescription:
+            c.ctaDescription ?? DEFAULT_ALUGUEL_ANUAL.ctaDescription,
+          ctaPrimaryLabel:
+            c.ctaPrimaryLabel ?? DEFAULT_ALUGUEL_ANUAL.ctaPrimaryLabel,
+          ctaSecondaryLabel:
+            c.ctaSecondaryLabel ?? DEFAULT_ALUGUEL_ANUAL.ctaSecondaryLabel,
         });
       } else if (slug === "temporada-balneario-camboriu") {
         setTemporadaContent({
@@ -703,17 +893,22 @@ export function ContentManager() {
           card2Text: c.card2Text ?? DEFAULT_TEMPORADA.card2Text,
           card3Title: c.card3Title ?? DEFAULT_TEMPORADA.card3Title,
           card3Text: c.card3Text ?? DEFAULT_TEMPORADA.card3Text,
-          textSectionTitle: c.textSectionTitle ?? DEFAULT_TEMPORADA.textSectionTitle,
+          textSectionTitle:
+            c.textSectionTitle ?? DEFAULT_TEMPORADA.textSectionTitle,
           textParagraph1: c.textParagraph1 ?? DEFAULT_TEMPORADA.textParagraph1,
           textParagraph2: c.textParagraph2 ?? DEFAULT_TEMPORADA.textParagraph2,
           textParagraph3: c.textParagraph3 ?? DEFAULT_TEMPORADA.textParagraph3,
-          listingsEyebrow: c.listingsEyebrow ?? DEFAULT_TEMPORADA.listingsEyebrow,
+          listingsEyebrow:
+            c.listingsEyebrow ?? DEFAULT_TEMPORADA.listingsEyebrow,
           listingsTitle: c.listingsTitle ?? DEFAULT_TEMPORADA.listingsTitle,
-          listingsSubtitle: c.listingsSubtitle ?? DEFAULT_TEMPORADA.listingsSubtitle,
+          listingsSubtitle:
+            c.listingsSubtitle ?? DEFAULT_TEMPORADA.listingsSubtitle,
           ctaTitle: c.ctaTitle ?? DEFAULT_TEMPORADA.ctaTitle,
           ctaDescription: c.ctaDescription ?? DEFAULT_TEMPORADA.ctaDescription,
-          ctaPrimaryLabel: c.ctaPrimaryLabel ?? DEFAULT_TEMPORADA.ctaPrimaryLabel,
-          ctaSecondaryLabel: c.ctaSecondaryLabel ?? DEFAULT_TEMPORADA.ctaSecondaryLabel,
+          ctaPrimaryLabel:
+            c.ctaPrimaryLabel ?? DEFAULT_TEMPORADA.ctaPrimaryLabel,
+          ctaSecondaryLabel:
+            c.ctaSecondaryLabel ?? DEFAULT_TEMPORADA.ctaSecondaryLabel,
         });
       } else if (slug === "comprar-imoveis-balneario-camboriu") {
         setComprarContent({
@@ -729,24 +924,28 @@ export function ContentManager() {
           card2Text: c.card2Text ?? DEFAULT_COMPRAR.card2Text,
           card3Title: c.card3Title ?? DEFAULT_COMPRAR.card3Title,
           card3Text: c.card3Text ?? DEFAULT_COMPRAR.card3Text,
-          textSectionTitle: c.textSectionTitle ?? DEFAULT_COMPRAR.textSectionTitle,
+          textSectionTitle:
+            c.textSectionTitle ?? DEFAULT_COMPRAR.textSectionTitle,
           textParagraph1: c.textParagraph1 ?? DEFAULT_COMPRAR.textParagraph1,
           textParagraph2: c.textParagraph2 ?? DEFAULT_COMPRAR.textParagraph2,
           textParagraph3: c.textParagraph3 ?? DEFAULT_COMPRAR.textParagraph3,
           listingsEyebrow: c.listingsEyebrow ?? DEFAULT_COMPRAR.listingsEyebrow,
           listingsTitle: c.listingsTitle ?? DEFAULT_COMPRAR.listingsTitle,
-          listingsSubtitle: c.listingsSubtitle ?? DEFAULT_COMPRAR.listingsSubtitle,
+          listingsSubtitle:
+            c.listingsSubtitle ?? DEFAULT_COMPRAR.listingsSubtitle,
           ctaTitle: c.ctaTitle ?? DEFAULT_COMPRAR.ctaTitle,
           ctaDescription: c.ctaDescription ?? DEFAULT_COMPRAR.ctaDescription,
           ctaPrimaryLabel: c.ctaPrimaryLabel ?? DEFAULT_COMPRAR.ctaPrimaryLabel,
-          ctaSecondaryLabel: c.ctaSecondaryLabel ?? DEFAULT_COMPRAR.ctaSecondaryLabel,
+          ctaSecondaryLabel:
+            c.ctaSecondaryLabel ?? DEFAULT_COMPRAR.ctaSecondaryLabel,
         });
       } else if (slug === "administracao-imoveis-balneario-camboriu") {
         setAdminImoveisContent({
           heroEyebrow: c.heroEyebrow ?? DEFAULT_ADMIN_IMOVEIS.heroEyebrow,
           heroTitle: c.heroTitle ?? DEFAULT_ADMIN_IMOVEIS.heroTitle,
           heroSubtitle: c.heroSubtitle ?? DEFAULT_ADMIN_IMOVEIS.heroSubtitle,
-          sectionEyebrow: c.sectionEyebrow ?? DEFAULT_ADMIN_IMOVEIS.sectionEyebrow,
+          sectionEyebrow:
+            c.sectionEyebrow ?? DEFAULT_ADMIN_IMOVEIS.sectionEyebrow,
           sectionTitle: c.sectionTitle ?? DEFAULT_ADMIN_IMOVEIS.sectionTitle,
           intro: c.intro ?? DEFAULT_ADMIN_IMOVEIS.intro,
           intro2: c.intro2 ?? DEFAULT_ADMIN_IMOVEIS.intro2,
@@ -763,16 +962,147 @@ export function ContentManager() {
           pillar6Title: c.pillar6Title ?? DEFAULT_ADMIN_IMOVEIS.pillar6Title,
           pillar6Desc: c.pillar6Desc ?? DEFAULT_ADMIN_IMOVEIS.pillar6Desc,
           flowTitle: c.flowTitle ?? DEFAULT_ADMIN_IMOVEIS.flowTitle,
-          flowParagraph1: c.flowParagraph1 ?? DEFAULT_ADMIN_IMOVEIS.flowParagraph1,
-          flowParagraph2: c.flowParagraph2 ?? DEFAULT_ADMIN_IMOVEIS.flowParagraph2,
+          flowParagraph1:
+            c.flowParagraph1 ?? DEFAULT_ADMIN_IMOVEIS.flowParagraph1,
+          flowParagraph2:
+            c.flowParagraph2 ?? DEFAULT_ADMIN_IMOVEIS.flowParagraph2,
           formEyebrow: c.formEyebrow ?? DEFAULT_ADMIN_IMOVEIS.formEyebrow,
           formTitle: c.formTitle ?? DEFAULT_ADMIN_IMOVEIS.formTitle,
           formSubtitle: c.formSubtitle ?? DEFAULT_ADMIN_IMOVEIS.formSubtitle,
           ctaTitle: c.ctaTitle ?? DEFAULT_ADMIN_IMOVEIS.ctaTitle,
-          ctaDescription: c.ctaDescription ?? DEFAULT_ADMIN_IMOVEIS.ctaDescription,
-          ctaPrimaryLabel: c.ctaPrimaryLabel ?? DEFAULT_ADMIN_IMOVEIS.ctaPrimaryLabel,
-          ctaSecondaryLabel: c.ctaSecondaryLabel ?? DEFAULT_ADMIN_IMOVEIS.ctaSecondaryLabel,
-          ctaSecondaryHref: c.ctaSecondaryHref ?? DEFAULT_ADMIN_IMOVEIS.ctaSecondaryHref,
+          ctaDescription:
+            c.ctaDescription ?? DEFAULT_ADMIN_IMOVEIS.ctaDescription,
+          ctaPrimaryLabel:
+            c.ctaPrimaryLabel ?? DEFAULT_ADMIN_IMOVEIS.ctaPrimaryLabel,
+          ctaSecondaryLabel:
+            c.ctaSecondaryLabel ?? DEFAULT_ADMIN_IMOVEIS.ctaSecondaryLabel,
+          ctaSecondaryHref:
+            c.ctaSecondaryHref ?? DEFAULT_ADMIN_IMOVEIS.ctaSecondaryHref,
+        });
+      } else if (slug === "contato") {
+        const rawRecord =
+          typeof c === "object" && c !== null && !Array.isArray(c)
+            ? (c as Record<string, unknown>)
+            : {};
+        setContatoPreservedFields(
+          extractExtraKeys(rawRecord, CONTATO_KNOWN_KEYS),
+        );
+        const opt = (key: keyof ContatoContentState) =>
+          typeof rawRecord[key] === "string"
+            ? (rawRecord[key] as string)
+            : DEFAULT_CONTATO[key];
+        const req = (key: keyof ContatoContentState) =>
+          typeof rawRecord[key] === "string" &&
+          (rawRecord[key] as string).trim().length > 0
+            ? (rawRecord[key] as string)
+            : DEFAULT_CONTATO[key];
+
+        setContatoContent({
+          heroEyebrow: opt("heroEyebrow"),
+          heroTitle: req("heroTitle"),
+          heroSubtitle: opt("heroSubtitle"),
+          introEyebrow: opt("introEyebrow"),
+          introTitle: req("introTitle"),
+          introText: opt("introText"),
+          introSignature: opt("introSignature"),
+          whatsappLabel: req("whatsappLabel"),
+          whatsapp: opt("whatsapp"),
+          phoneLabel: req("phoneLabel"),
+          phone: opt("phone"),
+          emailLabel: req("emailLabel"),
+          email: opt("email"),
+          instagramLabel: req("instagramLabel"),
+          instagramHandle: req("instagramHandle"),
+          instagramUrl: opt("instagramUrl"),
+          locationTitle: req("locationTitle"),
+          address: opt("address"),
+          hoursTitle: req("hoursTitle"),
+          businessHours: opt("businessHours"),
+          ctaTitle: req("ctaTitle"),
+          ctaDescription: opt("ctaDescription"),
+          ctaPrimaryLabel: req("ctaPrimaryLabel"),
+          ctaPrimaryHref: opt("ctaPrimaryHref"),
+          ctaSecondaryLabel: opt("ctaSecondaryLabel"),
+          ctaSecondaryHref: req("ctaSecondaryHref"),
+        });
+      } else if (slug === "autoridade") {
+        const rawRecord =
+          typeof c === "object" && c !== null && !Array.isArray(c)
+            ? (c as Record<string, unknown>)
+            : {};
+        setAutoridadePreservedFields(
+          extractExtraKeys(rawRecord, AUTORIDADE_KNOWN_KEYS),
+        );
+        const opt = (
+          key: Exclude<keyof AutoridadeContentState, "stats" | "differentials">,
+        ) =>
+          typeof rawRecord[key] === "string"
+            ? (rawRecord[key] as string)
+            : DEFAULT_AUTORIDADE[key];
+        const req = (
+          key: Exclude<keyof AutoridadeContentState, "stats" | "differentials">,
+        ) =>
+          typeof rawRecord[key] === "string" &&
+          (rawRecord[key] as string).trim().length > 0
+            ? (rawRecord[key] as string)
+            : DEFAULT_AUTORIDADE[key];
+
+        const rawStats = Array.isArray(rawRecord.stats) ? rawRecord.stats : [];
+        const stats = DEFAULT_AUTORIDADE.stats.map((fallbackItem, idx) => {
+          const item = rawStats[idx] as Record<string, unknown> | undefined;
+          return {
+            value:
+              typeof item?.value === "string" && item.value.trim().length > 0
+                ? item.value
+                : fallbackItem.value,
+            label:
+              typeof item?.label === "string" && item.label.trim().length > 0
+                ? item.label
+                : fallbackItem.label,
+          };
+        });
+
+        const rawDiffs = Array.isArray(rawRecord.differentials)
+          ? rawRecord.differentials
+          : [];
+        const differentials = DEFAULT_AUTORIDADE.differentials.map(
+          (fallbackItem, idx) => {
+            const item = rawDiffs[idx] as Record<string, unknown> | undefined;
+            return {
+              title:
+                typeof item?.title === "string" && item.title.trim().length > 0
+                  ? item.title
+                  : fallbackItem.title,
+              description:
+                typeof item?.description === "string" &&
+                item.description.trim().length > 0
+                  ? item.description
+                  : fallbackItem.description,
+            };
+          },
+        );
+
+        setAutoridadeContent({
+          heroEyebrow: opt("heroEyebrow"),
+          heroTitle: req("heroTitle"),
+          heroSubtitle: opt("heroSubtitle"),
+          statsEyebrow: opt("statsEyebrow"),
+          statsTitle: req("statsTitle"),
+          statsSubtitle: opt("statsSubtitle"),
+          stats,
+          trustBadge: opt("trustBadge"),
+          trustTitle: req("trustTitle"),
+          trustDescription: opt("trustDescription"),
+          differentials,
+          testimonialsEyebrow: opt("testimonialsEyebrow"),
+          testimonialsTitle: req("testimonialsTitle"),
+          testimonialsSubtitle: opt("testimonialsSubtitle"),
+          ctaTitle: req("ctaTitle"),
+          ctaDescription: opt("ctaDescription"),
+          ctaPrimaryLabel: req("ctaPrimaryLabel"),
+          ctaPrimaryHref: req("ctaPrimaryHref"),
+          ctaSecondaryLabel: opt("ctaSecondaryLabel"),
+          ctaSecondaryHref: req("ctaSecondaryHref"),
         });
       }
     } catch (err) {
@@ -804,7 +1134,18 @@ export function ContentManager() {
           pageContent: { slug, content },
         }),
       });
-      if (!res.ok) throw new Error("Não foi possível salvar o conteúdo.");
+      if (!res.ok) {
+        const errData = (await res.json().catch(() => null)) as {
+          error?: string;
+          details?: Array<{ message?: string }>;
+        } | null;
+        const detailMsg = errData?.details?.[0]?.message;
+        throw new Error(
+          detailMsg
+            ? `${errData?.error ?? "Dados inválidos."} (${detailMsg})`
+            : (errData?.error ?? "Não foi possível salvar o conteúdo."),
+        );
+      }
       await loadStructuredContent(slug);
       setMessage("Conteúdo estruturado salvo com sucesso.");
     } catch (err) {
@@ -869,6 +1210,22 @@ export function ContentManager() {
       "administracao-imoveis-balneario-camboriu",
       adminImoveisContent,
     );
+  }
+
+  function handleSaveContatoContent(e: FormEvent) {
+    e.preventDefault();
+    saveStructuredContent("contato", {
+      ...contatoPreservedFields,
+      ...contatoContent,
+    });
+  }
+
+  function handleSaveAutoridadeContent(e: FormEvent) {
+    e.preventDefault();
+    saveStructuredContent("autoridade", {
+      ...autoridadePreservedFields,
+      ...autoridadeContent,
+    });
   }
 
   // Carrega seções específicas ao mudar o slug ativo
@@ -2581,30 +2938,107 @@ export function ContentManager() {
                         Hero
                       </h4>
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Eyebrow" value={aluguelAnualContent.heroEyebrow} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, heroEyebrow: v }))} />
-                        <Input label="Título (H1)" value={aluguelAnualContent.heroTitle} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, heroTitle: v }))} />
+                        <Input
+                          label="Eyebrow"
+                          value={aluguelAnualContent.heroEyebrow}
+                          onChange={(v) =>
+                            setAluguelAnualContent((p) => ({
+                              ...p,
+                              heroEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título (H1)"
+                          value={aluguelAnualContent.heroTitle}
+                          onChange={(v) =>
+                            setAluguelAnualContent((p) => ({
+                              ...p,
+                              heroTitle: v,
+                            }))
+                          }
+                        />
                       </div>
-                      <Textarea label="Subtítulo" rows={2} value={aluguelAnualContent.heroSubtitle} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, heroSubtitle: v }))} />
+                      <Textarea
+                        label="Subtítulo"
+                        rows={2}
+                        value={aluguelAnualContent.heroSubtitle}
+                        onChange={(v) =>
+                          setAluguelAnualContent((p) => ({
+                            ...p,
+                            heroSubtitle: v,
+                          }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
                       <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
                         Seção Editorial
                       </h4>
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Eyebrow da seção" value={aluguelAnualContent.sectionEyebrow} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, sectionEyebrow: v }))} />
-                        <Input label="Título da seção" value={aluguelAnualContent.sectionTitle} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, sectionTitle: v }))} />
+                        <Input
+                          label="Eyebrow da seção"
+                          value={aluguelAnualContent.sectionEyebrow}
+                          onChange={(v) =>
+                            setAluguelAnualContent((p) => ({
+                              ...p,
+                              sectionEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título da seção"
+                          value={aluguelAnualContent.sectionTitle}
+                          onChange={(v) =>
+                            setAluguelAnualContent((p) => ({
+                              ...p,
+                              sectionTitle: v,
+                            }))
+                          }
+                        />
                       </div>
-                      <Textarea label="Parágrafo de introdução" rows={3} value={aluguelAnualContent.intro} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, intro: v }))} />
+                      <Textarea
+                        label="Parágrafo de introdução"
+                        rows={3}
+                        value={aluguelAnualContent.intro}
+                        onChange={(v) =>
+                          setAluguelAnualContent((p) => ({ ...p, intro: v }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
                       <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
                         Cards de Destaque
                       </h4>
                       {(["card1", "card2", "card3"] as const).map((k, i) => (
-                        <div key={k} className="rounded-2xl border p-4 space-y-3">
-                          <span className="text-xs font-bold text-[var(--gold)] uppercase">Card {i + 1}</span>
-                          <Input label="Título" value={aluguelAnualContent[`${k}Title`]} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, [`${k}Title`]: v }))} />
-                          <Textarea label="Texto" rows={2} value={aluguelAnualContent[`${k}Text`]} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, [`${k}Text`]: v }))} />
+                        <div
+                          key={k}
+                          className="rounded-2xl border p-4 space-y-3"
+                        >
+                          <span className="text-xs font-bold text-[var(--gold)] uppercase">
+                            Card {i + 1}
+                          </span>
+                          <Input
+                            label="Título"
+                            value={aluguelAnualContent[`${k}Title`]}
+                            onChange={(v) =>
+                              setAluguelAnualContent((p) => ({
+                                ...p,
+                                [`${k}Title`]: v,
+                              }))
+                            }
+                          />
+                          <Textarea
+                            label="Texto"
+                            rows={2}
+                            value={aluguelAnualContent[`${k}Text`]}
+                            onChange={(v) =>
+                              setAluguelAnualContent((p) => ({
+                                ...p,
+                                [`${k}Text`]: v,
+                              }))
+                            }
+                          />
                         </div>
                       ))}
                     </div>
@@ -2612,35 +3046,141 @@ export function ContentManager() {
                       <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
                         Bloco de Texto
                       </h4>
-                      <Input label="Título da seção" value={aluguelAnualContent.textSectionTitle} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, textSectionTitle: v }))} />
-                      <Textarea label="Parágrafo 1" rows={3} value={aluguelAnualContent.textParagraph1} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, textParagraph1: v }))} />
-                      <Textarea label="Parágrafo 2" rows={3} value={aluguelAnualContent.textParagraph2} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, textParagraph2: v }))} />
-                      <Textarea label="Parágrafo 3" rows={3} value={aluguelAnualContent.textParagraph3} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, textParagraph3: v }))} />
+                      <Input
+                        label="Título da seção"
+                        value={aluguelAnualContent.textSectionTitle}
+                        onChange={(v) =>
+                          setAluguelAnualContent((p) => ({
+                            ...p,
+                            textSectionTitle: v,
+                          }))
+                        }
+                      />
+                      <Textarea
+                        label="Parágrafo 1"
+                        rows={3}
+                        value={aluguelAnualContent.textParagraph1}
+                        onChange={(v) =>
+                          setAluguelAnualContent((p) => ({
+                            ...p,
+                            textParagraph1: v,
+                          }))
+                        }
+                      />
+                      <Textarea
+                        label="Parágrafo 2"
+                        rows={3}
+                        value={aluguelAnualContent.textParagraph2}
+                        onChange={(v) =>
+                          setAluguelAnualContent((p) => ({
+                            ...p,
+                            textParagraph2: v,
+                          }))
+                        }
+                      />
+                      <Textarea
+                        label="Parágrafo 3"
+                        rows={3}
+                        value={aluguelAnualContent.textParagraph3}
+                        onChange={(v) =>
+                          setAluguelAnualContent((p) => ({
+                            ...p,
+                            textParagraph3: v,
+                          }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
                       <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
                         Grade de Imóveis
                       </h4>
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Eyebrow" value={aluguelAnualContent.listingsEyebrow} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, listingsEyebrow: v }))} />
-                        <Input label="Título" value={aluguelAnualContent.listingsTitle} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, listingsTitle: v }))} />
+                        <Input
+                          label="Eyebrow"
+                          value={aluguelAnualContent.listingsEyebrow}
+                          onChange={(v) =>
+                            setAluguelAnualContent((p) => ({
+                              ...p,
+                              listingsEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título"
+                          value={aluguelAnualContent.listingsTitle}
+                          onChange={(v) =>
+                            setAluguelAnualContent((p) => ({
+                              ...p,
+                              listingsTitle: v,
+                            }))
+                          }
+                        />
                       </div>
-                      <Textarea label="Subtítulo" rows={2} value={aluguelAnualContent.listingsSubtitle} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, listingsSubtitle: v }))} />
+                      <Textarea
+                        label="Subtítulo"
+                        rows={2}
+                        value={aluguelAnualContent.listingsSubtitle}
+                        onChange={(v) =>
+                          setAluguelAnualContent((p) => ({
+                            ...p,
+                            listingsSubtitle: v,
+                          }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
                       <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
                         CTA Final
                       </h4>
-                      <Input label="Título" value={aluguelAnualContent.ctaTitle} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, ctaTitle: v }))} />
-                      <Textarea label="Descrição" rows={2} value={aluguelAnualContent.ctaDescription} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, ctaDescription: v }))} />
+                      <Input
+                        label="Título"
+                        value={aluguelAnualContent.ctaTitle}
+                        onChange={(v) =>
+                          setAluguelAnualContent((p) => ({ ...p, ctaTitle: v }))
+                        }
+                      />
+                      <Textarea
+                        label="Descrição"
+                        rows={2}
+                        value={aluguelAnualContent.ctaDescription}
+                        onChange={(v) =>
+                          setAluguelAnualContent((p) => ({
+                            ...p,
+                            ctaDescription: v,
+                          }))
+                        }
+                      />
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Botão principal" value={aluguelAnualContent.ctaPrimaryLabel} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, ctaPrimaryLabel: v }))} />
-                        <Input label="Botão secundário" value={aluguelAnualContent.ctaSecondaryLabel} onChange={(v) => setAluguelAnualContent((p) => ({ ...p, ctaSecondaryLabel: v }))} />
+                        <Input
+                          label="Botão principal"
+                          value={aluguelAnualContent.ctaPrimaryLabel}
+                          onChange={(v) =>
+                            setAluguelAnualContent((p) => ({
+                              ...p,
+                              ctaPrimaryLabel: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Botão secundário"
+                          value={aluguelAnualContent.ctaSecondaryLabel}
+                          onChange={(v) =>
+                            setAluguelAnualContent((p) => ({
+                              ...p,
+                              ctaSecondaryLabel: v,
+                            }))
+                          }
+                        />
                       </div>
                     </div>
                     <div className="flex justify-end">
-                      <button type="submit" disabled={savingContent} className="interactive inline-flex items-center gap-2 rounded-full bg-[var(--plum)] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[var(--plum-bright)] disabled:opacity-60 cursor-pointer">
-                        <Save size={16} /> {savingContent ? "Salvando…" : "Salvar Aluguel Anual"}
+                      <button
+                        type="submit"
+                        disabled={savingContent}
+                        className="interactive inline-flex items-center gap-2 rounded-full bg-[var(--plum)] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[var(--plum-bright)] disabled:opacity-60 cursor-pointer"
+                      >
+                        <Save size={16} />{" "}
+                        {savingContent ? "Salvando…" : "Salvar Aluguel Anual"}
                       </button>
                     </div>
                   </form>
@@ -2661,58 +3201,250 @@ export function ContentManager() {
                     }
                   >
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Hero</h4>
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Hero
+                      </h4>
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Eyebrow" value={temporadaContent.heroEyebrow} onChange={(v) => setTemporadaContent((p) => ({ ...p, heroEyebrow: v }))} />
-                        <Input label="Título (H1)" value={temporadaContent.heroTitle} onChange={(v) => setTemporadaContent((p) => ({ ...p, heroTitle: v }))} />
+                        <Input
+                          label="Eyebrow"
+                          value={temporadaContent.heroEyebrow}
+                          onChange={(v) =>
+                            setTemporadaContent((p) => ({
+                              ...p,
+                              heroEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título (H1)"
+                          value={temporadaContent.heroTitle}
+                          onChange={(v) =>
+                            setTemporadaContent((p) => ({ ...p, heroTitle: v }))
+                          }
+                        />
                       </div>
-                      <Textarea label="Subtítulo" rows={2} value={temporadaContent.heroSubtitle} onChange={(v) => setTemporadaContent((p) => ({ ...p, heroSubtitle: v }))} />
+                      <Textarea
+                        label="Subtítulo"
+                        rows={2}
+                        value={temporadaContent.heroSubtitle}
+                        onChange={(v) =>
+                          setTemporadaContent((p) => ({
+                            ...p,
+                            heroSubtitle: v,
+                          }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Seção Editorial</h4>
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Seção Editorial
+                      </h4>
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Eyebrow" value={temporadaContent.sectionEyebrow} onChange={(v) => setTemporadaContent((p) => ({ ...p, sectionEyebrow: v }))} />
-                        <Input label="Título" value={temporadaContent.sectionTitle} onChange={(v) => setTemporadaContent((p) => ({ ...p, sectionTitle: v }))} />
+                        <Input
+                          label="Eyebrow"
+                          value={temporadaContent.sectionEyebrow}
+                          onChange={(v) =>
+                            setTemporadaContent((p) => ({
+                              ...p,
+                              sectionEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título"
+                          value={temporadaContent.sectionTitle}
+                          onChange={(v) =>
+                            setTemporadaContent((p) => ({
+                              ...p,
+                              sectionTitle: v,
+                            }))
+                          }
+                        />
                       </div>
-                      <Textarea label="Parágrafo de introdução" rows={3} value={temporadaContent.intro} onChange={(v) => setTemporadaContent((p) => ({ ...p, intro: v }))} />
+                      <Textarea
+                        label="Parágrafo de introdução"
+                        rows={3}
+                        value={temporadaContent.intro}
+                        onChange={(v) =>
+                          setTemporadaContent((p) => ({ ...p, intro: v }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Cards de Destaque</h4>
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Cards de Destaque
+                      </h4>
                       {(["card1", "card2", "card3"] as const).map((k, i) => (
-                        <div key={k} className="rounded-2xl border p-4 space-y-3">
-                          <span className="text-xs font-bold text-[var(--gold)] uppercase">Card {i + 1}</span>
-                          <Input label="Título" value={temporadaContent[`${k}Title`]} onChange={(v) => setTemporadaContent((p) => ({ ...p, [`${k}Title`]: v }))} />
-                          <Textarea label="Texto" rows={2} value={temporadaContent[`${k}Text`]} onChange={(v) => setTemporadaContent((p) => ({ ...p, [`${k}Text`]: v }))} />
+                        <div
+                          key={k}
+                          className="rounded-2xl border p-4 space-y-3"
+                        >
+                          <span className="text-xs font-bold text-[var(--gold)] uppercase">
+                            Card {i + 1}
+                          </span>
+                          <Input
+                            label="Título"
+                            value={temporadaContent[`${k}Title`]}
+                            onChange={(v) =>
+                              setTemporadaContent((p) => ({
+                                ...p,
+                                [`${k}Title`]: v,
+                              }))
+                            }
+                          />
+                          <Textarea
+                            label="Texto"
+                            rows={2}
+                            value={temporadaContent[`${k}Text`]}
+                            onChange={(v) =>
+                              setTemporadaContent((p) => ({
+                                ...p,
+                                [`${k}Text`]: v,
+                              }))
+                            }
+                          />
                         </div>
                       ))}
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Bloco de Texto</h4>
-                      <Input label="Título da seção" value={temporadaContent.textSectionTitle} onChange={(v) => setTemporadaContent((p) => ({ ...p, textSectionTitle: v }))} />
-                      <Textarea label="Parágrafo 1" rows={3} value={temporadaContent.textParagraph1} onChange={(v) => setTemporadaContent((p) => ({ ...p, textParagraph1: v }))} />
-                      <Textarea label="Parágrafo 2" rows={3} value={temporadaContent.textParagraph2} onChange={(v) => setTemporadaContent((p) => ({ ...p, textParagraph2: v }))} />
-                      <Textarea label="Parágrafo 3" rows={3} value={temporadaContent.textParagraph3} onChange={(v) => setTemporadaContent((p) => ({ ...p, textParagraph3: v }))} />
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Bloco de Texto
+                      </h4>
+                      <Input
+                        label="Título da seção"
+                        value={temporadaContent.textSectionTitle}
+                        onChange={(v) =>
+                          setTemporadaContent((p) => ({
+                            ...p,
+                            textSectionTitle: v,
+                          }))
+                        }
+                      />
+                      <Textarea
+                        label="Parágrafo 1"
+                        rows={3}
+                        value={temporadaContent.textParagraph1}
+                        onChange={(v) =>
+                          setTemporadaContent((p) => ({
+                            ...p,
+                            textParagraph1: v,
+                          }))
+                        }
+                      />
+                      <Textarea
+                        label="Parágrafo 2"
+                        rows={3}
+                        value={temporadaContent.textParagraph2}
+                        onChange={(v) =>
+                          setTemporadaContent((p) => ({
+                            ...p,
+                            textParagraph2: v,
+                          }))
+                        }
+                      />
+                      <Textarea
+                        label="Parágrafo 3"
+                        rows={3}
+                        value={temporadaContent.textParagraph3}
+                        onChange={(v) =>
+                          setTemporadaContent((p) => ({
+                            ...p,
+                            textParagraph3: v,
+                          }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Grade de Imóveis</h4>
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Grade de Imóveis
+                      </h4>
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Eyebrow" value={temporadaContent.listingsEyebrow} onChange={(v) => setTemporadaContent((p) => ({ ...p, listingsEyebrow: v }))} />
-                        <Input label="Título" value={temporadaContent.listingsTitle} onChange={(v) => setTemporadaContent((p) => ({ ...p, listingsTitle: v }))} />
+                        <Input
+                          label="Eyebrow"
+                          value={temporadaContent.listingsEyebrow}
+                          onChange={(v) =>
+                            setTemporadaContent((p) => ({
+                              ...p,
+                              listingsEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título"
+                          value={temporadaContent.listingsTitle}
+                          onChange={(v) =>
+                            setTemporadaContent((p) => ({
+                              ...p,
+                              listingsTitle: v,
+                            }))
+                          }
+                        />
                       </div>
-                      <Textarea label="Subtítulo" rows={2} value={temporadaContent.listingsSubtitle} onChange={(v) => setTemporadaContent((p) => ({ ...p, listingsSubtitle: v }))} />
+                      <Textarea
+                        label="Subtítulo"
+                        rows={2}
+                        value={temporadaContent.listingsSubtitle}
+                        onChange={(v) =>
+                          setTemporadaContent((p) => ({
+                            ...p,
+                            listingsSubtitle: v,
+                          }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">CTA Final</h4>
-                      <Input label="Título" value={temporadaContent.ctaTitle} onChange={(v) => setTemporadaContent((p) => ({ ...p, ctaTitle: v }))} />
-                      <Textarea label="Descrição" rows={2} value={temporadaContent.ctaDescription} onChange={(v) => setTemporadaContent((p) => ({ ...p, ctaDescription: v }))} />
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        CTA Final
+                      </h4>
+                      <Input
+                        label="Título"
+                        value={temporadaContent.ctaTitle}
+                        onChange={(v) =>
+                          setTemporadaContent((p) => ({ ...p, ctaTitle: v }))
+                        }
+                      />
+                      <Textarea
+                        label="Descrição"
+                        rows={2}
+                        value={temporadaContent.ctaDescription}
+                        onChange={(v) =>
+                          setTemporadaContent((p) => ({
+                            ...p,
+                            ctaDescription: v,
+                          }))
+                        }
+                      />
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Botão principal" value={temporadaContent.ctaPrimaryLabel} onChange={(v) => setTemporadaContent((p) => ({ ...p, ctaPrimaryLabel: v }))} />
-                        <Input label="Botão secundário" value={temporadaContent.ctaSecondaryLabel} onChange={(v) => setTemporadaContent((p) => ({ ...p, ctaSecondaryLabel: v }))} />
+                        <Input
+                          label="Botão principal"
+                          value={temporadaContent.ctaPrimaryLabel}
+                          onChange={(v) =>
+                            setTemporadaContent((p) => ({
+                              ...p,
+                              ctaPrimaryLabel: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Botão secundário"
+                          value={temporadaContent.ctaSecondaryLabel}
+                          onChange={(v) =>
+                            setTemporadaContent((p) => ({
+                              ...p,
+                              ctaSecondaryLabel: v,
+                            }))
+                          }
+                        />
                       </div>
                     </div>
                     <div className="flex justify-end">
-                      <button type="submit" disabled={savingContent} className="interactive inline-flex items-center gap-2 rounded-full bg-[var(--plum)] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[var(--plum-bright)] disabled:opacity-60 cursor-pointer">
-                        <Save size={16} /> {savingContent ? "Salvando…" : "Salvar Temporada"}
+                      <button
+                        type="submit"
+                        disabled={savingContent}
+                        className="interactive inline-flex items-center gap-2 rounded-full bg-[var(--plum)] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[var(--plum-bright)] disabled:opacity-60 cursor-pointer"
+                      >
+                        <Save size={16} />{" "}
+                        {savingContent ? "Salvando…" : "Salvar Temporada"}
                       </button>
                     </div>
                   </form>
@@ -2733,57 +3465,233 @@ export function ContentManager() {
                     }
                   >
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Hero</h4>
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Hero
+                      </h4>
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Eyebrow" value={comprarContent.heroEyebrow} onChange={(v) => setComprarContent((p) => ({ ...p, heroEyebrow: v }))} />
-                        <Input label="Título (H1)" value={comprarContent.heroTitle} onChange={(v) => setComprarContent((p) => ({ ...p, heroTitle: v }))} />
+                        <Input
+                          label="Eyebrow"
+                          value={comprarContent.heroEyebrow}
+                          onChange={(v) =>
+                            setComprarContent((p) => ({ ...p, heroEyebrow: v }))
+                          }
+                        />
+                        <Input
+                          label="Título (H1)"
+                          value={comprarContent.heroTitle}
+                          onChange={(v) =>
+                            setComprarContent((p) => ({ ...p, heroTitle: v }))
+                          }
+                        />
                       </div>
-                      <Textarea label="Subtítulo" rows={2} value={comprarContent.heroSubtitle} onChange={(v) => setComprarContent((p) => ({ ...p, heroSubtitle: v }))} />
+                      <Textarea
+                        label="Subtítulo"
+                        rows={2}
+                        value={comprarContent.heroSubtitle}
+                        onChange={(v) =>
+                          setComprarContent((p) => ({ ...p, heroSubtitle: v }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Seção Editorial</h4>
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Seção Editorial
+                      </h4>
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Eyebrow" value={comprarContent.sectionEyebrow} onChange={(v) => setComprarContent((p) => ({ ...p, sectionEyebrow: v }))} />
-                        <Input label="Título" value={comprarContent.sectionTitle} onChange={(v) => setComprarContent((p) => ({ ...p, sectionTitle: v }))} />
+                        <Input
+                          label="Eyebrow"
+                          value={comprarContent.sectionEyebrow}
+                          onChange={(v) =>
+                            setComprarContent((p) => ({
+                              ...p,
+                              sectionEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título"
+                          value={comprarContent.sectionTitle}
+                          onChange={(v) =>
+                            setComprarContent((p) => ({
+                              ...p,
+                              sectionTitle: v,
+                            }))
+                          }
+                        />
                       </div>
-                      <Textarea label="Parágrafo de introdução" rows={3} value={comprarContent.intro} onChange={(v) => setComprarContent((p) => ({ ...p, intro: v }))} />
+                      <Textarea
+                        label="Parágrafo de introdução"
+                        rows={3}
+                        value={comprarContent.intro}
+                        onChange={(v) =>
+                          setComprarContent((p) => ({ ...p, intro: v }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Cards de Destaque</h4>
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Cards de Destaque
+                      </h4>
                       {(["card1", "card2", "card3"] as const).map((k, i) => (
-                        <div key={k} className="rounded-2xl border p-4 space-y-3">
-                          <span className="text-xs font-bold text-[var(--gold)] uppercase">Card {i + 1}</span>
-                          <Input label="Título" value={comprarContent[`${k}Title`]} onChange={(v) => setComprarContent((p) => ({ ...p, [`${k}Title`]: v }))} />
-                          <Textarea label="Texto" rows={2} value={comprarContent[`${k}Text`]} onChange={(v) => setComprarContent((p) => ({ ...p, [`${k}Text`]: v }))} />
+                        <div
+                          key={k}
+                          className="rounded-2xl border p-4 space-y-3"
+                        >
+                          <span className="text-xs font-bold text-[var(--gold)] uppercase">
+                            Card {i + 1}
+                          </span>
+                          <Input
+                            label="Título"
+                            value={comprarContent[`${k}Title`]}
+                            onChange={(v) =>
+                              setComprarContent((p) => ({
+                                ...p,
+                                [`${k}Title`]: v,
+                              }))
+                            }
+                          />
+                          <Textarea
+                            label="Texto"
+                            rows={2}
+                            value={comprarContent[`${k}Text`]}
+                            onChange={(v) =>
+                              setComprarContent((p) => ({
+                                ...p,
+                                [`${k}Text`]: v,
+                              }))
+                            }
+                          />
                         </div>
                       ))}
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Bloco de Texto</h4>
-                      <Input label="Título da seção" value={comprarContent.textSectionTitle} onChange={(v) => setComprarContent((p) => ({ ...p, textSectionTitle: v }))} />
-                      <Textarea label="Parágrafo 1" rows={3} value={comprarContent.textParagraph1} onChange={(v) => setComprarContent((p) => ({ ...p, textParagraph1: v }))} />
-                      <Textarea label="Parágrafo 2" rows={3} value={comprarContent.textParagraph2} onChange={(v) => setComprarContent((p) => ({ ...p, textParagraph2: v }))} />
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Bloco de Texto
+                      </h4>
+                      <Input
+                        label="Título da seção"
+                        value={comprarContent.textSectionTitle}
+                        onChange={(v) =>
+                          setComprarContent((p) => ({
+                            ...p,
+                            textSectionTitle: v,
+                          }))
+                        }
+                      />
+                      <Textarea
+                        label="Parágrafo 1"
+                        rows={3}
+                        value={comprarContent.textParagraph1}
+                        onChange={(v) =>
+                          setComprarContent((p) => ({
+                            ...p,
+                            textParagraph1: v,
+                          }))
+                        }
+                      />
+                      <Textarea
+                        label="Parágrafo 2"
+                        rows={3}
+                        value={comprarContent.textParagraph2}
+                        onChange={(v) =>
+                          setComprarContent((p) => ({
+                            ...p,
+                            textParagraph2: v,
+                          }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Grade de Imóveis</h4>
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Grade de Imóveis
+                      </h4>
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Eyebrow" value={comprarContent.listingsEyebrow} onChange={(v) => setComprarContent((p) => ({ ...p, listingsEyebrow: v }))} />
-                        <Input label="Título" value={comprarContent.listingsTitle} onChange={(v) => setComprarContent((p) => ({ ...p, listingsTitle: v }))} />
+                        <Input
+                          label="Eyebrow"
+                          value={comprarContent.listingsEyebrow}
+                          onChange={(v) =>
+                            setComprarContent((p) => ({
+                              ...p,
+                              listingsEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título"
+                          value={comprarContent.listingsTitle}
+                          onChange={(v) =>
+                            setComprarContent((p) => ({
+                              ...p,
+                              listingsTitle: v,
+                            }))
+                          }
+                        />
                       </div>
-                      <Textarea label="Subtítulo" rows={2} value={comprarContent.listingsSubtitle} onChange={(v) => setComprarContent((p) => ({ ...p, listingsSubtitle: v }))} />
+                      <Textarea
+                        label="Subtítulo"
+                        rows={2}
+                        value={comprarContent.listingsSubtitle}
+                        onChange={(v) =>
+                          setComprarContent((p) => ({
+                            ...p,
+                            listingsSubtitle: v,
+                          }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">CTA Final</h4>
-                      <Input label="Título" value={comprarContent.ctaTitle} onChange={(v) => setComprarContent((p) => ({ ...p, ctaTitle: v }))} />
-                      <Textarea label="Descrição" rows={2} value={comprarContent.ctaDescription} onChange={(v) => setComprarContent((p) => ({ ...p, ctaDescription: v }))} />
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        CTA Final
+                      </h4>
+                      <Input
+                        label="Título"
+                        value={comprarContent.ctaTitle}
+                        onChange={(v) =>
+                          setComprarContent((p) => ({ ...p, ctaTitle: v }))
+                        }
+                      />
+                      <Textarea
+                        label="Descrição"
+                        rows={2}
+                        value={comprarContent.ctaDescription}
+                        onChange={(v) =>
+                          setComprarContent((p) => ({
+                            ...p,
+                            ctaDescription: v,
+                          }))
+                        }
+                      />
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Botão principal" value={comprarContent.ctaPrimaryLabel} onChange={(v) => setComprarContent((p) => ({ ...p, ctaPrimaryLabel: v }))} />
-                        <Input label="Botão secundário" value={comprarContent.ctaSecondaryLabel} onChange={(v) => setComprarContent((p) => ({ ...p, ctaSecondaryLabel: v }))} />
+                        <Input
+                          label="Botão principal"
+                          value={comprarContent.ctaPrimaryLabel}
+                          onChange={(v) =>
+                            setComprarContent((p) => ({
+                              ...p,
+                              ctaPrimaryLabel: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Botão secundário"
+                          value={comprarContent.ctaSecondaryLabel}
+                          onChange={(v) =>
+                            setComprarContent((p) => ({
+                              ...p,
+                              ctaSecondaryLabel: v,
+                            }))
+                          }
+                        />
                       </div>
                     </div>
                     <div className="flex justify-end">
-                      <button type="submit" disabled={savingContent} className="interactive inline-flex items-center gap-2 rounded-full bg-[var(--plum)] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[var(--plum-bright)] disabled:opacity-60 cursor-pointer">
-                        <Save size={16} /> {savingContent ? "Salvando…" : "Salvar Comprar Imóveis"}
+                      <button
+                        type="submit"
+                        disabled={savingContent}
+                        className="interactive inline-flex items-center gap-2 rounded-full bg-[var(--plum)] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[var(--plum-bright)] disabled:opacity-60 cursor-pointer"
+                      >
+                        <Save size={16} />{" "}
+                        {savingContent ? "Salvando…" : "Salvar Comprar Imóveis"}
                       </button>
                     </div>
                   </form>
@@ -2793,70 +3701,967 @@ export function ContentManager() {
               {contentExpanded &&
                 !loadingContent &&
                 selectedSlug === "administracao-imoveis-balneario-camboriu" && (
-                  <form className="space-y-6" onSubmit={handleSaveAdminImoveisLanding}>
+                  <form
+                    className="space-y-6"
+                    onSubmit={handleSaveAdminImoveisLanding}
+                  >
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Hero</h4>
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Hero
+                      </h4>
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Eyebrow" value={adminImoveisContent.heroEyebrow} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, heroEyebrow: v }))} />
-                        <Input label="Título (H1)" value={adminImoveisContent.heroTitle} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, heroTitle: v }))} />
+                        <Input
+                          label="Eyebrow"
+                          value={adminImoveisContent.heroEyebrow}
+                          onChange={(v) =>
+                            setAdminImoveisContent((p) => ({
+                              ...p,
+                              heroEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título (H1)"
+                          value={adminImoveisContent.heroTitle}
+                          onChange={(v) =>
+                            setAdminImoveisContent((p) => ({
+                              ...p,
+                              heroTitle: v,
+                            }))
+                          }
+                        />
                       </div>
-                      <Textarea label="Subtítulo" rows={2} value={adminImoveisContent.heroSubtitle} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, heroSubtitle: v }))} />
+                      <Textarea
+                        label="Subtítulo"
+                        rows={2}
+                        value={adminImoveisContent.heroSubtitle}
+                        onChange={(v) =>
+                          setAdminImoveisContent((p) => ({
+                            ...p,
+                            heroSubtitle: v,
+                          }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Seção Editorial</h4>
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Seção Editorial
+                      </h4>
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Eyebrow" value={adminImoveisContent.sectionEyebrow} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, sectionEyebrow: v }))} />
-                        <Input label="Título" value={adminImoveisContent.sectionTitle} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, sectionTitle: v }))} />
+                        <Input
+                          label="Eyebrow"
+                          value={adminImoveisContent.sectionEyebrow}
+                          onChange={(v) =>
+                            setAdminImoveisContent((p) => ({
+                              ...p,
+                              sectionEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título"
+                          value={adminImoveisContent.sectionTitle}
+                          onChange={(v) =>
+                            setAdminImoveisContent((p) => ({
+                              ...p,
+                              sectionTitle: v,
+                            }))
+                          }
+                        />
                       </div>
-                      <Textarea label="Parágrafo 1" rows={3} value={adminImoveisContent.intro} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, intro: v }))} />
-                      <Textarea label="Parágrafo 2 (CRECI / credencial)" rows={3} value={adminImoveisContent.intro2} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, intro2: v }))} />
+                      <Textarea
+                        label="Parágrafo 1"
+                        rows={3}
+                        value={adminImoveisContent.intro}
+                        onChange={(v) =>
+                          setAdminImoveisContent((p) => ({ ...p, intro: v }))
+                        }
+                      />
+                      <Textarea
+                        label="Parágrafo 2 (CRECI / credencial)"
+                        rows={3}
+                        value={adminImoveisContent.intro2}
+                        onChange={(v) =>
+                          setAdminImoveisContent((p) => ({ ...p, intro2: v }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Pilares do Serviço</h4>
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Pilares do Serviço
+                      </h4>
                       {(
                         [
-                          { n: 1, titleKey: "pillar1Title" as const, descKey: "pillar1Desc" as const },
-                          { n: 2, titleKey: "pillar2Title" as const, descKey: "pillar2Desc" as const },
-                          { n: 3, titleKey: "pillar3Title" as const, descKey: "pillar3Desc" as const },
-                          { n: 4, titleKey: "pillar4Title" as const, descKey: "pillar4Desc" as const },
-                          { n: 5, titleKey: "pillar5Title" as const, descKey: "pillar5Desc" as const },
-                          { n: 6, titleKey: "pillar6Title" as const, descKey: "pillar6Desc" as const },
+                          {
+                            n: 1,
+                            titleKey: "pillar1Title" as const,
+                            descKey: "pillar1Desc" as const,
+                          },
+                          {
+                            n: 2,
+                            titleKey: "pillar2Title" as const,
+                            descKey: "pillar2Desc" as const,
+                          },
+                          {
+                            n: 3,
+                            titleKey: "pillar3Title" as const,
+                            descKey: "pillar3Desc" as const,
+                          },
+                          {
+                            n: 4,
+                            titleKey: "pillar4Title" as const,
+                            descKey: "pillar4Desc" as const,
+                          },
+                          {
+                            n: 5,
+                            titleKey: "pillar5Title" as const,
+                            descKey: "pillar5Desc" as const,
+                          },
+                          {
+                            n: 6,
+                            titleKey: "pillar6Title" as const,
+                            descKey: "pillar6Desc" as const,
+                          },
                         ] as const
                       ).map(({ n, titleKey, descKey }) => (
-                        <div key={n} className="rounded-2xl border p-4 space-y-3">
-                          <span className="text-xs font-bold text-[var(--gold)] uppercase">Pilar {n}</span>
-                          <Input label="Título" value={adminImoveisContent[titleKey]} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, [titleKey]: v }))} />
-                          <Textarea label="Descrição" rows={2} value={adminImoveisContent[descKey]} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, [descKey]: v }))} />
+                        <div
+                          key={n}
+                          className="rounded-2xl border p-4 space-y-3"
+                        >
+                          <span className="text-xs font-bold text-[var(--gold)] uppercase">
+                            Pilar {n}
+                          </span>
+                          <Input
+                            label="Título"
+                            value={adminImoveisContent[titleKey]}
+                            onChange={(v) =>
+                              setAdminImoveisContent((p) => ({
+                                ...p,
+                                [titleKey]: v,
+                              }))
+                            }
+                          />
+                          <Textarea
+                            label="Descrição"
+                            rows={2}
+                            value={adminImoveisContent[descKey]}
+                            onChange={(v) =>
+                              setAdminImoveisContent((p) => ({
+                                ...p,
+                                [descKey]: v,
+                              }))
+                            }
+                          />
                         </div>
                       ))}
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Fluxo da Administração</h4>
-                      <Input label="Título" value={adminImoveisContent.flowTitle} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, flowTitle: v }))} />
-                      <Textarea label="Parágrafo 1" rows={3} value={adminImoveisContent.flowParagraph1} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, flowParagraph1: v }))} />
-                      <Textarea label="Parágrafo 2" rows={3} value={adminImoveisContent.flowParagraph2} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, flowParagraph2: v }))} />
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Fluxo da Administração
+                      </h4>
+                      <Input
+                        label="Título"
+                        value={adminImoveisContent.flowTitle}
+                        onChange={(v) =>
+                          setAdminImoveisContent((p) => ({
+                            ...p,
+                            flowTitle: v,
+                          }))
+                        }
+                      />
+                      <Textarea
+                        label="Parágrafo 1"
+                        rows={3}
+                        value={adminImoveisContent.flowParagraph1}
+                        onChange={(v) =>
+                          setAdminImoveisContent((p) => ({
+                            ...p,
+                            flowParagraph1: v,
+                          }))
+                        }
+                      />
+                      <Textarea
+                        label="Parágrafo 2"
+                        rows={3}
+                        value={adminImoveisContent.flowParagraph2}
+                        onChange={(v) =>
+                          setAdminImoveisContent((p) => ({
+                            ...p,
+                            flowParagraph2: v,
+                          }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">Formulário de Cadastro</h4>
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Formulário de Cadastro
+                      </h4>
                       <div className="grid gap-4 md:grid-cols-2">
-                        <Input label="Eyebrow" value={adminImoveisContent.formEyebrow} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, formEyebrow: v }))} />
-                        <Input label="Título" value={adminImoveisContent.formTitle} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, formTitle: v }))} />
+                        <Input
+                          label="Eyebrow"
+                          value={adminImoveisContent.formEyebrow}
+                          onChange={(v) =>
+                            setAdminImoveisContent((p) => ({
+                              ...p,
+                              formEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título"
+                          value={adminImoveisContent.formTitle}
+                          onChange={(v) =>
+                            setAdminImoveisContent((p) => ({
+                              ...p,
+                              formTitle: v,
+                            }))
+                          }
+                        />
                       </div>
-                      <Textarea label="Subtítulo" rows={2} value={adminImoveisContent.formSubtitle} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, formSubtitle: v }))} />
+                      <Textarea
+                        label="Subtítulo"
+                        rows={2}
+                        value={adminImoveisContent.formSubtitle}
+                        onChange={(v) =>
+                          setAdminImoveisContent((p) => ({
+                            ...p,
+                            formSubtitle: v,
+                          }))
+                        }
+                      />
                     </div>
                     <div className="space-y-3">
-                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">CTA Final</h4>
-                      <Input label="Título" value={adminImoveisContent.ctaTitle} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, ctaTitle: v }))} />
-                      <Textarea label="Descrição" rows={2} value={adminImoveisContent.ctaDescription} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, ctaDescription: v }))} />
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        CTA Final
+                      </h4>
+                      <Input
+                        label="Título"
+                        value={adminImoveisContent.ctaTitle}
+                        onChange={(v) =>
+                          setAdminImoveisContent((p) => ({ ...p, ctaTitle: v }))
+                        }
+                      />
+                      <Textarea
+                        label="Descrição"
+                        rows={2}
+                        value={adminImoveisContent.ctaDescription}
+                        onChange={(v) =>
+                          setAdminImoveisContent((p) => ({
+                            ...p,
+                            ctaDescription: v,
+                          }))
+                        }
+                      />
                       <div className="grid gap-4 md:grid-cols-3">
-                        <Input label="Botão principal" value={adminImoveisContent.ctaPrimaryLabel} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, ctaPrimaryLabel: v }))} />
-                        <Input label="Botão secundário" value={adminImoveisContent.ctaSecondaryLabel} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, ctaSecondaryLabel: v }))} />
-                        <Input label="URL do botão secundário" value={adminImoveisContent.ctaSecondaryHref} onChange={(v) => setAdminImoveisContent((p) => ({ ...p, ctaSecondaryHref: v }))} />
+                        <Input
+                          label="Botão principal"
+                          value={adminImoveisContent.ctaPrimaryLabel}
+                          onChange={(v) =>
+                            setAdminImoveisContent((p) => ({
+                              ...p,
+                              ctaPrimaryLabel: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Botão secundário"
+                          value={adminImoveisContent.ctaSecondaryLabel}
+                          onChange={(v) =>
+                            setAdminImoveisContent((p) => ({
+                              ...p,
+                              ctaSecondaryLabel: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="URL do botão secundário"
+                          value={adminImoveisContent.ctaSecondaryHref}
+                          onChange={(v) =>
+                            setAdminImoveisContent((p) => ({
+                              ...p,
+                              ctaSecondaryHref: v,
+                            }))
+                          }
+                        />
                       </div>
                     </div>
                     <div className="flex justify-end">
-                      <button type="submit" disabled={savingContent} className="interactive inline-flex items-center gap-2 rounded-full bg-[var(--plum)] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[var(--plum-bright)] disabled:opacity-60 cursor-pointer">
-                        <Save size={16} /> {savingContent ? "Salvando…" : "Salvar Administração de Imóveis"}
+                      <button
+                        type="submit"
+                        disabled={savingContent}
+                        className="interactive inline-flex items-center gap-2 rounded-full bg-[var(--plum)] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[var(--plum-bright)] disabled:opacity-60 cursor-pointer"
+                      >
+                        <Save size={16} />{" "}
+                        {savingContent
+                          ? "Salvando…"
+                          : "Salvar Administração de Imóveis"}
+                      </button>
+                    </div>
+                  </form>
+                )}
+
+              {/* ── CONTATO ── */}
+              {contentExpanded &&
+                !loadingContent &&
+                selectedSlug === "contato" && (
+                  <form
+                    className="space-y-6"
+                    onSubmit={handleSaveContatoContent}
+                  >
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Hero
+                      </h4>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        <Input
+                          label="Eyebrow"
+                          value={contatoContent.heroEyebrow}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({ ...p, heroEyebrow: v }))
+                          }
+                        />
+                        <Input
+                          label="Título (H1)"
+                          required
+                          value={contatoContent.heroTitle}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({ ...p, heroTitle: v }))
+                          }
+                        />
+                      </div>
+                      <Textarea
+                        label="Subtítulo"
+                        rows={2}
+                        value={contatoContent.heroSubtitle}
+                        onChange={(v) =>
+                          setContatoContent((p) => ({ ...p, heroSubtitle: v }))
+                        }
+                      />
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Apresentação de Atendimento
+                      </h4>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        <Input
+                          label="Eyebrow"
+                          value={contatoContent.introEyebrow}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({
+                              ...p,
+                              introEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título"
+                          required
+                          value={contatoContent.introTitle}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({ ...p, introTitle: v }))
+                          }
+                        />
+                      </div>
+                      <Textarea
+                        label="Texto de apresentação"
+                        rows={3}
+                        value={contatoContent.introText}
+                        onChange={(v) =>
+                          setContatoContent((p) => ({ ...p, introText: v }))
+                        }
+                      />
+                      <Input
+                        label="Assinatura / Registro profissional"
+                        value={contatoContent.introSignature}
+                        onChange={(v) =>
+                          setContatoContent((p) => ({
+                            ...p,
+                            introSignature: v,
+                          }))
+                        }
+                      />
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="border-b pb-2">
+                        <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider">
+                          Canais de Contato
+                        </h4>
+                        <p className="mt-1 text-xs text-[var(--ink-soft)]">
+                          Os campos de número, e-mail e URLs são opcionais: se
+                          deixados em branco, utilizam automaticamente os dados
+                          de Configurações Gerais.
+                        </p>
+                      </div>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        <Input
+                          label="Rótulo do WhatsApp"
+                          required
+                          value={contatoContent.whatsappLabel}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({
+                              ...p,
+                              whatsappLabel: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="WhatsApp (DDI+DDD+Número, opcional)"
+                          placeholder="Herda de Configurações Gerais (ex: 5547974007391)"
+                          value={contatoContent.whatsapp}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({ ...p, whatsapp: v }))
+                          }
+                        />
+                        <Input
+                          label="Rótulo do Telefone"
+                          required
+                          value={contatoContent.phoneLabel}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({ ...p, phoneLabel: v }))
+                          }
+                        />
+                        <Input
+                          label="Telefone de exibição (opcional)"
+                          placeholder="Herda de Configurações Gerais (ex: (47) 97400-7391)"
+                          value={contatoContent.phone}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({ ...p, phone: v }))
+                          }
+                        />
+                        <Input
+                          label="Rótulo do E-mail"
+                          required
+                          value={contatoContent.emailLabel}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({ ...p, emailLabel: v }))
+                          }
+                        />
+                        <Input
+                          label="E-mail público (opcional)"
+                          type="email"
+                          placeholder="Herda de Configurações Gerais"
+                          value={contatoContent.email}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({ ...p, email: v }))
+                          }
+                        />
+                        <Input
+                          label="Rótulo do Instagram"
+                          required
+                          value={contatoContent.instagramLabel}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({
+                              ...p,
+                              instagramLabel: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Usuário exibido no Instagram"
+                          required
+                          value={contatoContent.instagramHandle}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({
+                              ...p,
+                              instagramHandle: v,
+                            }))
+                          }
+                        />
+                      </div>
+                      <Input
+                        label="URL do Instagram (opcional)"
+                        type="url"
+                        placeholder="Herda de Configurações Gerais"
+                        value={contatoContent.instagramUrl}
+                        onChange={(v) =>
+                          setContatoContent((p) => ({ ...p, instagramUrl: v }))
+                        }
+                      />
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Localização e Horários de Atendimento
+                      </h4>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        <Input
+                          label="Título da Localização"
+                          required
+                          value={contatoContent.locationTitle}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({
+                              ...p,
+                              locationTitle: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Endereço (opcional)"
+                          placeholder="Herda de Configurações Gerais"
+                          value={contatoContent.address}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({ ...p, address: v }))
+                          }
+                        />
+                        <Input
+                          label="Título dos Horários"
+                          required
+                          value={contatoContent.hoursTitle}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({ ...p, hoursTitle: v }))
+                          }
+                        />
+                        <Input
+                          label="Horários de atendimento"
+                          value={contatoContent.businessHours}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({
+                              ...p,
+                              businessHours: v,
+                            }))
+                          }
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        CTA Final
+                      </h4>
+                      <Input
+                        label="Título"
+                        required
+                        value={contatoContent.ctaTitle}
+                        onChange={(v) =>
+                          setContatoContent((p) => ({ ...p, ctaTitle: v }))
+                        }
+                      />
+                      <Textarea
+                        label="Descrição"
+                        rows={2}
+                        value={contatoContent.ctaDescription}
+                        onChange={(v) =>
+                          setContatoContent((p) => ({
+                            ...p,
+                            ctaDescription: v,
+                          }))
+                        }
+                      />
+                      <div className="grid gap-4 md:grid-cols-2">
+                        <Input
+                          label="Botão principal — texto"
+                          required
+                          value={contatoContent.ctaPrimaryLabel}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({
+                              ...p,
+                              ctaPrimaryLabel: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Botão principal — URL (opcional)"
+                          placeholder="Se vazio, usa link direto do WhatsApp"
+                          value={contatoContent.ctaPrimaryHref}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({
+                              ...p,
+                              ctaPrimaryHref: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Botão secundário — texto"
+                          value={contatoContent.ctaSecondaryLabel}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({
+                              ...p,
+                              ctaSecondaryLabel: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Botão secundário — URL"
+                          value={contatoContent.ctaSecondaryHref}
+                          onChange={(v) =>
+                            setContatoContent((p) => ({
+                              ...p,
+                              ctaSecondaryHref: v,
+                            }))
+                          }
+                        />
+                      </div>
+                      <p className="text-xs text-[var(--ink-soft)]">
+                        Os campos e mensagens do formulário de contato são
+                        configurados em Configurações &gt; Formulário de Contato
+                        e são preservados automaticamente.
+                      </p>
+                    </div>
+
+                    <div className="flex justify-end">
+                      <button
+                        type="submit"
+                        disabled={savingContent}
+                        className="interactive inline-flex items-center gap-2 rounded-full bg-[var(--plum)] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[var(--plum-bright)] disabled:opacity-60 cursor-pointer"
+                      >
+                        <Save size={16} />{" "}
+                        {savingContent
+                          ? "Salvando…"
+                          : "Salvar Conteúdo de Contato"}
+                      </button>
+                    </div>
+                  </form>
+                )}
+
+              {/* ── AUTORIDADE ── */}
+              {contentExpanded &&
+                !loadingContent &&
+                selectedSlug === "autoridade" && (
+                  <form
+                    className="space-y-6"
+                    onSubmit={handleSaveAutoridadeContent}
+                  >
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Hero
+                      </h4>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        <Input
+                          label="Eyebrow"
+                          value={autoridadeContent.heroEyebrow}
+                          onChange={(v) =>
+                            setAutoridadeContent((p) => ({
+                              ...p,
+                              heroEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título (H1)"
+                          required
+                          value={autoridadeContent.heroTitle}
+                          onChange={(v) =>
+                            setAutoridadeContent((p) => ({
+                              ...p,
+                              heroTitle: v,
+                            }))
+                          }
+                        />
+                      </div>
+                      <Textarea
+                        label="Subtítulo"
+                        rows={2}
+                        value={autoridadeContent.heroSubtitle}
+                        onChange={(v) =>
+                          setAutoridadeContent((p) => ({
+                            ...p,
+                            heroSubtitle: v,
+                          }))
+                        }
+                      />
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Seção Números e Credibilidade
+                      </h4>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        <Input
+                          label="Eyebrow da seção"
+                          value={autoridadeContent.statsEyebrow}
+                          onChange={(v) =>
+                            setAutoridadeContent((p) => ({
+                              ...p,
+                              statsEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título da seção"
+                          required
+                          value={autoridadeContent.statsTitle}
+                          onChange={(v) =>
+                            setAutoridadeContent((p) => ({
+                              ...p,
+                              statsTitle: v,
+                            }))
+                          }
+                        />
+                      </div>
+                      <Textarea
+                        label="Subtítulo da seção"
+                        rows={2}
+                        value={autoridadeContent.statsSubtitle}
+                        onChange={(v) =>
+                          setAutoridadeContent((p) => ({
+                            ...p,
+                            statsSubtitle: v,
+                          }))
+                        }
+                      />
+                      <div className="grid gap-4 md:grid-cols-2 pt-2">
+                        {(
+                          [
+                            { idx: 0, slot: "stat-1" },
+                            { idx: 1, slot: "stat-2" },
+                            { idx: 2, slot: "stat-3" },
+                            { idx: 3, slot: "stat-4" },
+                          ] as const
+                        ).map(({ idx, slot }) => {
+                          const stat = autoridadeContent.stats[idx];
+                          if (!stat) return null;
+                          return (
+                            <div
+                              key={slot}
+                              className="rounded-2xl border p-4 space-y-3"
+                            >
+                              <span className="text-xs font-bold text-[var(--gold)] uppercase">
+                                Indicador {idx + 1}
+                              </span>
+                              <Input
+                                label="Número / Valor"
+                                required
+                                value={stat.value}
+                                onChange={(v) =>
+                                  setAutoridadeContent((p) => ({
+                                    ...p,
+                                    stats: p.stats.map((item, i) =>
+                                      i === idx ? { ...item, value: v } : item,
+                                    ),
+                                  }))
+                                }
+                              />
+                              <Input
+                                label="Rótulo / Descrição"
+                                required
+                                value={stat.label}
+                                onChange={(v) =>
+                                  setAutoridadeContent((p) => ({
+                                    ...p,
+                                    stats: p.stats.map((item, i) =>
+                                      i === idx ? { ...item, label: v } : item,
+                                    ),
+                                  }))
+                                }
+                              />
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Bloco Credibilidade e Diferenciais
+                      </h4>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        <Input
+                          label="Selo / Badge"
+                          value={autoridadeContent.trustBadge}
+                          onChange={(v) =>
+                            setAutoridadeContent((p) => ({
+                              ...p,
+                              trustBadge: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título do bloco"
+                          required
+                          value={autoridadeContent.trustTitle}
+                          onChange={(v) =>
+                            setAutoridadeContent((p) => ({
+                              ...p,
+                              trustTitle: v,
+                            }))
+                          }
+                        />
+                      </div>
+                      <Textarea
+                        label="Texto institucional"
+                        rows={3}
+                        value={autoridadeContent.trustDescription}
+                        onChange={(v) =>
+                          setAutoridadeContent((p) => ({
+                            ...p,
+                            trustDescription: v,
+                          }))
+                        }
+                      />
+                      {(
+                        [
+                          { idx: 0, slot: "diff-1" },
+                          { idx: 1, slot: "diff-2" },
+                          { idx: 2, slot: "diff-3" },
+                        ] as const
+                      ).map(({ idx, slot }) => {
+                        const diff = autoridadeContent.differentials[idx];
+                        if (!diff) return null;
+                        return (
+                          <div
+                            key={slot}
+                            className="rounded-2xl border p-4 space-y-3"
+                          >
+                            <span className="text-xs font-bold text-[var(--gold)] uppercase">
+                              Diferencial {idx + 1}
+                            </span>
+                            <Input
+                              label="Título"
+                              required
+                              value={diff.title}
+                              onChange={(v) =>
+                                setAutoridadeContent((p) => ({
+                                  ...p,
+                                  differentials: p.differentials.map(
+                                    (item, i) =>
+                                      i === idx ? { ...item, title: v } : item,
+                                  ),
+                                }))
+                              }
+                            />
+                            <Textarea
+                              label="Descrição"
+                              rows={2}
+                              required
+                              value={diff.description}
+                              onChange={(v) =>
+                                setAutoridadeContent((p) => ({
+                                  ...p,
+                                  differentials: p.differentials.map(
+                                    (item, i) =>
+                                      i === idx
+                                        ? { ...item, description: v }
+                                        : item,
+                                  ),
+                                }))
+                              }
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        Cabeçalho da Seção de Depoimentos
+                      </h4>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        <Input
+                          label="Eyebrow"
+                          value={autoridadeContent.testimonialsEyebrow}
+                          onChange={(v) =>
+                            setAutoridadeContent((p) => ({
+                              ...p,
+                              testimonialsEyebrow: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Título"
+                          required
+                          value={autoridadeContent.testimonialsTitle}
+                          onChange={(v) =>
+                            setAutoridadeContent((p) => ({
+                              ...p,
+                              testimonialsTitle: v,
+                            }))
+                          }
+                        />
+                      </div>
+                      <Textarea
+                        label="Subtítulo"
+                        rows={2}
+                        value={autoridadeContent.testimonialsSubtitle}
+                        onChange={(v) =>
+                          setAutoridadeContent((p) => ({
+                            ...p,
+                            testimonialsSubtitle: v,
+                          }))
+                        }
+                      />
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="text-sm font-extrabold text-[var(--plum)] uppercase tracking-wider border-b pb-2">
+                        CTA Final
+                      </h4>
+                      <Input
+                        label="Título"
+                        required
+                        value={autoridadeContent.ctaTitle}
+                        onChange={(v) =>
+                          setAutoridadeContent((p) => ({ ...p, ctaTitle: v }))
+                        }
+                      />
+                      <Textarea
+                        label="Descrição"
+                        rows={2}
+                        value={autoridadeContent.ctaDescription}
+                        onChange={(v) =>
+                          setAutoridadeContent((p) => ({
+                            ...p,
+                            ctaDescription: v,
+                          }))
+                        }
+                      />
+                      <div className="grid gap-4 md:grid-cols-2">
+                        <Input
+                          label="Botão principal — texto"
+                          required
+                          value={autoridadeContent.ctaPrimaryLabel}
+                          onChange={(v) =>
+                            setAutoridadeContent((p) => ({
+                              ...p,
+                              ctaPrimaryLabel: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Botão principal — URL"
+                          required
+                          value={autoridadeContent.ctaPrimaryHref}
+                          onChange={(v) =>
+                            setAutoridadeContent((p) => ({
+                              ...p,
+                              ctaPrimaryHref: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Botão secundário — texto"
+                          value={autoridadeContent.ctaSecondaryLabel}
+                          onChange={(v) =>
+                            setAutoridadeContent((p) => ({
+                              ...p,
+                              ctaSecondaryLabel: v,
+                            }))
+                          }
+                        />
+                        <Input
+                          label="Botão secundário — URL"
+                          value={autoridadeContent.ctaSecondaryHref}
+                          onChange={(v) =>
+                            setAutoridadeContent((p) => ({
+                              ...p,
+                              ctaSecondaryHref: v,
+                            }))
+                          }
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex justify-end">
+                      <button
+                        type="submit"
+                        disabled={savingContent}
+                        className="interactive inline-flex items-center gap-2 rounded-full bg-[var(--plum)] px-6 py-3 text-sm font-extrabold text-white shadow-md hover:bg-[var(--plum-bright)] disabled:opacity-60 cursor-pointer"
+                      >
+                        <Save size={16} />{" "}
+                        {savingContent
+                          ? "Salvando…"
+                          : "Salvar Conteúdo de Autoridade"}
                       </button>
                     </div>
                   </form>

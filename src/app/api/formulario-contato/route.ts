@@ -96,13 +96,15 @@ export async function GET() {
     const pageContent = (contatoPage?.content ?? {}) as Record<string, unknown>;
 
     const texts = {
-      formTitle: (pageContent.formTitle as string) || defaultFormTexts.formTitle,
+      formTitle:
+        (pageContent.formTitle as string) || defaultFormTexts.formTitle,
       formSubtitle:
         pageContent.formSubtitle !== undefined
           ? (pageContent.formSubtitle as string)
           : defaultFormTexts.formSubtitle,
       formButtonText:
-        (pageContent.formButtonText as string) || defaultFormTexts.formButtonText,
+        (pageContent.formButtonText as string) ||
+        defaultFormTexts.formButtonText,
       formSuccessMessage:
         (pageContent.formSuccessMessage as string) ||
         defaultFormTexts.formSuccessMessage,

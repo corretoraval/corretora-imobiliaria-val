@@ -20,11 +20,14 @@ describe("email utilities", () => {
 
   describe("sanitizeHeader", () => {
     it("remove quebras de linha CRLF para impedir injeção de cabeçalhos de e-mail", () => {
-      const headerWithCRLF = "Assunto Normal\r\nBcc: hacker@example.com\r\nSubject: Injected";
+      const headerWithCRLF =
+        "Assunto Normal\r\nBcc: hacker@example.com\r\nSubject: Injected";
       const sanitized = sanitizeHeader(headerWithCRLF);
       expect(sanitized).not.toContain("\r");
       expect(sanitized).not.toContain("\n");
-      expect(sanitized).toBe("Assunto Normal Bcc: hacker@example.com Subject: Injected");
+      expect(sanitized).toBe(
+        "Assunto Normal Bcc: hacker@example.com Subject: Injected",
+      );
     });
   });
 });

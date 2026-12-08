@@ -81,10 +81,7 @@ export default async function AdministracaoImoveisPage() {
       {/* Conteúdo Editorial Otimizado para SEO (>300 palavras) */}
       <section className="py-16 md:py-20 bg-white border-b">
         <div className="shell max-w-4xl space-y-8 text-[var(--ink-soft)] leading-relaxed">
-          <SectionTitle
-            eyebrow={c.sectionEyebrow}
-            title={c.sectionTitle}
-          />
+          <SectionTitle eyebrow={c.sectionEyebrow} title={c.sectionTitle} />
 
           <p className="text-base sm:text-lg">{c.intro}</p>
 

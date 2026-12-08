@@ -25,7 +25,15 @@ export async function GET(request: Request) {
 
   try {
     const where = {
-      ...(status ? { status: status as "NOVO" | "EM_ATENDIMENTO" | "CONCLUIDO" | "ARQUIVADO" } : {}),
+      ...(status
+        ? {
+            status: status as
+              | "NOVO"
+              | "EM_ATENDIMENTO"
+              | "CONCLUIDO"
+              | "ARQUIVADO",
+          }
+        : {}),
       ...(emailStatus ? { emailStatus } : {}),
       ...(unreadOnly ? { isRead: false } : {}),
     };
@@ -99,7 +107,9 @@ export async function PATCH(request: Request) {
 
 // DELETE /api/admin/mensagens — exclusão em massa de mensagens
 const bulkDeleteSchema = z.object({
-  ids: z.array(z.string().min(1)).min(1, "Selecione ao menos uma mensagem para excluir."),
+  ids: z
+    .array(z.string().min(1))
+    .min(1, "Selecione ao menos uma mensagem para excluir."),
 });
 
 export async function DELETE(request: Request) {

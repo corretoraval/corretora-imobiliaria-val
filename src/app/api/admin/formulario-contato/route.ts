@@ -32,7 +32,10 @@ const saveFieldSchema = z.object({
     .trim()
     .min(2)
     .max(50)
-    .regex(/^[a-zA-Z0-9_]+$/, "Identificador técnico deve conter apenas letras, números e underline"),
+    .regex(
+      /^[a-zA-Z0-9_]+$/,
+      "Identificador técnico deve conter apenas letras, números e underline",
+    ),
   label: z.string().trim().min(2).max(100),
   type: z.enum(["text", "email", "tel", "textarea", "select"]),
   required: z.boolean(),
@@ -60,13 +63,15 @@ export async function GET() {
 
     const pageContent = (contatoPage?.content ?? {}) as Record<string, unknown>;
     const texts = {
-      formTitle: (pageContent.formTitle as string) || defaultFormTexts.formTitle,
+      formTitle:
+        (pageContent.formTitle as string) || defaultFormTexts.formTitle,
       formSubtitle:
         pageContent.formSubtitle !== undefined
           ? (pageContent.formSubtitle as string)
           : defaultFormTexts.formSubtitle,
       formButtonText:
-        (pageContent.formButtonText as string) || defaultFormTexts.formButtonText,
+        (pageContent.formButtonText as string) ||
+        defaultFormTexts.formButtonText,
       formSuccessMessage:
         (pageContent.formSuccessMessage as string) ||
         defaultFormTexts.formSuccessMessage,
@@ -75,7 +80,10 @@ export async function GET() {
     return NextResponse.json({ fields, texts });
   } catch (error) {
     console.error("GET /api/admin/formulario-contato error:", error);
-    return NextResponse.json({ error: "Erro ao carregar dados do formulário." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Erro ao carregar dados do formulário." },
+      { status: 500 },
+    );
   }
 }
 
@@ -99,7 +107,10 @@ export async function PUT(request: Request) {
         where: { slug: "contato" },
       });
 
-      const currentContent = (existingPage?.content ?? {}) as Record<string, unknown>;
+      const currentContent = (existingPage?.content ?? {}) as Record<
+        string,
+        unknown
+      >;
       const updatedContent = {
         ...currentContent,
         ...parsedTexts,
@@ -126,7 +137,10 @@ export async function PUT(request: Request) {
       const nameField = parsedFields.find((f) => f.name === "name");
       if (!nameField?.isActive || !nameField.required) {
         return NextResponse.json(
-          { error: "O campo 'Nome completo' é obrigatório e não pode ser desativado." },
+          {
+            error:
+              "O campo 'Nome completo' é obrigatório e não pode ser desativado.",
+          },
           { status: 400 },
         );
       }
@@ -160,7 +174,8 @@ export async function PUT(request: Request) {
               options: f.options ?? null,
               order: index,
               isActive: f.isActive,
-              isProtected: f.name === "name" || f.name === "email" || f.name === "phone",
+              isProtected:
+                f.name === "name" || f.name === "email" || f.name === "phone",
             },
             create: {
               name: f.name,
@@ -171,7 +186,8 @@ export async function PUT(request: Request) {
               options: f.options ?? null,
               order: index,
               isActive: f.isActive,
-              isProtected: f.name === "name" || f.name === "email" || f.name === "phone",
+              isProtected:
+                f.name === "name" || f.name === "email" || f.name === "phone",
             },
           }),
         ),
@@ -187,7 +203,10 @@ export async function PUT(request: Request) {
         { status: 400 },
       );
     }
-    return NextResponse.json({ error: "Erro ao salvar formulário." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Erro ao salvar formulário." },
+      { status: 500 },
+    );
   }
 }
 
@@ -206,10 +225,18 @@ export async function DELETE(request: Request) {
 
   const campo = await prisma.campoContato.findUnique({ where: { id } });
   if (!campo) {
-    return NextResponse.json({ error: "Campo não encontrado." }, { status: 404 });
+    return NextResponse.json(
+      { error: "Campo não encontrado." },
+      { status: 404 },
+    );
   }
 
-  if (campo.isProtected || campo.name === "name" || campo.name === "email" || campo.name === "phone") {
+  if (
+    campo.isProtected ||
+    campo.name === "name" ||
+    campo.name === "email" ||
+    campo.name === "phone"
+  ) {
     return NextResponse.json(
       { error: "Campos protegidos não podem ser excluídos." },
       { status: 400 },

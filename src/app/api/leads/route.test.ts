@@ -70,10 +70,34 @@ beforeEach(() => {
   prismaMock.prisma.lead.count.mockResolvedValue(0);
   // Padrão: campos básicos ativos
   prismaMock.prisma.campoContato.findMany.mockResolvedValue([
-    { name: "name", label: "Nome completo", type: "text", required: true, isActive: true },
-    { name: "email", label: "E-mail", type: "email", required: true, isActive: true },
-    { name: "phone", label: "Telefone", type: "tel", required: true, isActive: true },
-    { name: "message", label: "Mensagem", type: "textarea", required: false, isActive: true },
+    {
+      name: "name",
+      label: "Nome completo",
+      type: "text",
+      required: true,
+      isActive: true,
+    },
+    {
+      name: "email",
+      label: "E-mail",
+      type: "email",
+      required: true,
+      isActive: true,
+    },
+    {
+      name: "phone",
+      label: "Telefone",
+      type: "tel",
+      required: true,
+      isActive: true,
+    },
+    {
+      name: "message",
+      label: "Mensagem",
+      type: "textarea",
+      required: false,
+      isActive: true,
+    },
   ]);
   // Padrão: contactEmail configurado
   prismaMock.prisma.configuracaoSite.findUnique.mockResolvedValue({
@@ -92,8 +116,14 @@ describe("POST /api/leads", () => {
       createdAt: new Date(),
     };
     prismaMock.prisma.lead.create.mockResolvedValue(createdLead);
-    mockSendContactNotification.mockResolvedValue({ ok: true, messageId: "msg_abc" });
-    prismaMock.prisma.lead.update.mockResolvedValue({ ...createdLead, emailStatus: "sent" });
+    mockSendContactNotification.mockResolvedValue({
+      ok: true,
+      messageId: "msg_abc",
+    });
+    prismaMock.prisma.lead.update.mockResolvedValue({
+      ...createdLead,
+      emailStatus: "sent",
+    });
 
     const response = await route.POST(
       new Request("http://localhost/api/leads", {
@@ -234,10 +264,34 @@ describe("POST /api/leads", () => {
   it("rejeita com HTTP 400 se campo dinâmico obrigatório não for enviado pela página de contato", async () => {
     // Configura campo dinâmico "cidade" como obrigatório
     prismaMock.prisma.campoContato.findMany.mockResolvedValue([
-      { name: "name", label: "Nome completo", type: "text", required: true, isActive: true },
-      { name: "email", label: "E-mail", type: "email", required: true, isActive: true },
-      { name: "phone", label: "Telefone", type: "tel", required: true, isActive: true },
-      { name: "cidade", label: "Cidade de Interesse", type: "text", required: true, isActive: true },
+      {
+        name: "name",
+        label: "Nome completo",
+        type: "text",
+        required: true,
+        isActive: true,
+      },
+      {
+        name: "email",
+        label: "E-mail",
+        type: "email",
+        required: true,
+        isActive: true,
+      },
+      {
+        name: "phone",
+        label: "Telefone",
+        type: "tel",
+        required: true,
+        isActive: true,
+      },
+      {
+        name: "cidade",
+        label: "Cidade de Interesse",
+        type: "text",
+        required: true,
+        isActive: true,
+      },
     ]);
 
     const response = await route.POST(
@@ -324,10 +378,34 @@ describe("POST /api/leads", () => {
   it("permite envio do property-lead-form (imóvel) sem exigir campos customizados do formulário de contato", async () => {
     // Campo customizado do formulário de contato exigido
     prismaMock.prisma.campoContato.findMany.mockResolvedValue([
-      { name: "name", label: "Nome completo", type: "text", required: true, isActive: true },
-      { name: "email", label: "E-mail", type: "email", required: true, isActive: true },
-      { name: "phone", label: "Telefone", type: "tel", required: true, isActive: true },
-      { name: "como_conheceu", label: "Como nos conheceu?", type: "text", required: true, isActive: true },
+      {
+        name: "name",
+        label: "Nome completo",
+        type: "text",
+        required: true,
+        isActive: true,
+      },
+      {
+        name: "email",
+        label: "E-mail",
+        type: "email",
+        required: true,
+        isActive: true,
+      },
+      {
+        name: "phone",
+        label: "Telefone",
+        type: "tel",
+        required: true,
+        isActive: true,
+      },
+      {
+        name: "como_conheceu",
+        label: "Como nos conheceu?",
+        type: "text",
+        required: true,
+        isActive: true,
+      },
     ]);
 
     const createdLead = {
@@ -338,8 +416,14 @@ describe("POST /api/leads", () => {
       createdAt: new Date(),
     };
     prismaMock.prisma.lead.create.mockResolvedValue(createdLead);
-    mockSendContactNotification.mockResolvedValue({ ok: true, messageId: "msg_prop" });
-    prismaMock.prisma.lead.update.mockResolvedValue({ ...createdLead, emailStatus: "sent" });
+    mockSendContactNotification.mockResolvedValue({
+      ok: true,
+      messageId: "msg_prop",
+    });
+    prismaMock.prisma.lead.update.mockResolvedValue({
+      ...createdLead,
+      emailStatus: "sent",
+    });
 
     // Payload real enviado pelo property-lead-form.tsx (sem source: "contato-page")
     const response = await route.POST(
@@ -377,10 +461,34 @@ describe("POST /api/leads", () => {
 
   it("permite envio do property-owner-form (proprietário/anunciar) sem exigir campos customizados do formulário de contato", async () => {
     prismaMock.prisma.campoContato.findMany.mockResolvedValue([
-      { name: "name", label: "Nome completo", type: "text", required: true, isActive: true },
-      { name: "email", label: "E-mail", type: "email", required: true, isActive: true },
-      { name: "phone", label: "Telefone", type: "tel", required: true, isActive: true },
-      { name: "bairro_preferido", label: "Bairro preferido", type: "text", required: true, isActive: true },
+      {
+        name: "name",
+        label: "Nome completo",
+        type: "text",
+        required: true,
+        isActive: true,
+      },
+      {
+        name: "email",
+        label: "E-mail",
+        type: "email",
+        required: true,
+        isActive: true,
+      },
+      {
+        name: "phone",
+        label: "Telefone",
+        type: "tel",
+        required: true,
+        isActive: true,
+      },
+      {
+        name: "bairro_preferido",
+        label: "Bairro preferido",
+        type: "text",
+        required: true,
+        isActive: true,
+      },
     ]);
 
     const createdLead = {
@@ -391,8 +499,14 @@ describe("POST /api/leads", () => {
       createdAt: new Date(),
     };
     prismaMock.prisma.lead.create.mockResolvedValue(createdLead);
-    mockSendContactNotification.mockResolvedValue({ ok: true, messageId: "msg_owner" });
-    prismaMock.prisma.lead.update.mockResolvedValue({ ...createdLead, emailStatus: "sent" });
+    mockSendContactNotification.mockResolvedValue({
+      ok: true,
+      messageId: "msg_owner",
+    });
+    prismaMock.prisma.lead.update.mockResolvedValue({
+      ...createdLead,
+      emailStatus: "sent",
+    });
 
     // Payload exato enviado pelo property-owner-form.tsx
     const response = await route.POST(
