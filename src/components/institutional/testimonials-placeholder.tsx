@@ -14,12 +14,18 @@ interface TestimonialsPlaceholderProps {
   showTitle?: boolean;
   className?: string;
   testimonials?: TestimonialItem[];
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
 }
 
 export function TestimonialsPlaceholder({
   showTitle = true,
   className = "",
   testimonials = [],
+  eyebrow = "Depoimentos Reais",
+  title = "O que dizem os nossos clientes",
+  subtitle = "Histórias de proprietários, investidores e inquilinos que confiam no nosso trabalho.",
 }: TestimonialsPlaceholderProps) {
   const hasItems = testimonials.length > 0;
 
@@ -27,9 +33,9 @@ export function TestimonialsPlaceholder({
     <div className={`shell max-w-6xl ${className}`}>
       {showTitle && (
         <SectionTitle
-          eyebrow="Depoimentos Reais"
-          title="O que dizem os nossos clientes"
-          subtitle="Histórias de proprietários, investidores e inquilinos que confiam no nosso trabalho."
+          eyebrow={eyebrow || undefined}
+          title={title}
+          subtitle={subtitle || undefined}
           align="center"
         />
       )}

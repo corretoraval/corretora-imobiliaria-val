@@ -85,6 +85,142 @@ const pageSchema = z.object({
 });
 
 // Payload for saving structured Json content of a specific page slug
+const optionalLinkOrEmpty = z
+  .string()
+  .trim()
+  .max(500)
+  .refine(
+    (value) =>
+      value === "" ||
+      value.startsWith("/") ||
+      value.startsWith("https://") ||
+      value.startsWith("http://"),
+    "Informe uma URL válida (http/https) ou um caminho interno iniciando com /.",
+  )
+  .optional();
+
+const optionalEmailOrEmpty = z
+  .string()
+  .trim()
+  .max(160)
+  .refine(
+    (value) => value === "" || z.string().email().safeParse(value).success,
+    "Informe um e-mail válido.",
+  )
+  .optional();
+
+const contatoContentSchema = z
+  .object({
+    heroEyebrow: z.string().trim().max(120).optional(),
+    heroTitle: z
+      .string()
+      .trim()
+      .min(2, "O título principal (H1) é obrigatório.")
+      .max(180),
+    heroSubtitle: z.string().trim().max(500).optional(),
+    introEyebrow: z.string().trim().max(120).optional(),
+    introTitle: z
+      .string()
+      .trim()
+      .min(2, "O título de apresentação é obrigatório.")
+      .max(180),
+    introText: z.string().trim().max(1_000).optional(),
+    introSignature: z.string().trim().max(160).optional(),
+    whatsappLabel: z.string().trim().min(2).max(60).optional(),
+    whatsapp: z
+      .string()
+      .trim()
+      .max(32)
+      .refine(
+        (value) => value === "" || value.replace(/\D/g, "").length >= 10,
+        "Informe um WhatsApp com DDD e número válidos (mínimo 10 dígitos).",
+      )
+      .optional(),
+    phoneLabel: z.string().trim().min(2).max(60).optional(),
+    phone: z.string().trim().max(40).optional(),
+    emailLabel: z.string().trim().min(2).max(60).optional(),
+    email: optionalEmailOrEmpty,
+    instagramLabel: z.string().trim().min(2).max(60).optional(),
+    instagramHandle: z.string().trim().max(80).optional(),
+    instagramUrl: optionalLinkOrEmpty,
+    locationTitle: z.string().trim().min(2).max(60).optional(),
+    address: z.string().trim().max(240).optional(),
+    hoursTitle: z.string().trim().min(2).max(60).optional(),
+    businessHours: z.string().trim().max(240).optional(),
+    ctaTitle: z
+      .string()
+      .trim()
+      .min(2, "O título do CTA é obrigatório.")
+      .max(180),
+    ctaDescription: z.string().trim().max(400).optional(),
+    ctaPrimaryLabel: z.string().trim().min(2).max(80),
+    ctaPrimaryHref: optionalLinkOrEmpty,
+    ctaSecondaryLabel: z.string().trim().max(80).optional(),
+    ctaSecondaryHref: optionalLinkOrEmpty,
+  })
+  .passthrough();
+
+const autoridadeContentSchema = z
+  .object({
+    heroEyebrow: z.string().trim().max(120).optional(),
+    heroTitle: z
+      .string()
+      .trim()
+      .min(2, "O título principal (H1) é obrigatório.")
+      .max(180),
+    heroSubtitle: z.string().trim().max(500).optional(),
+    statsEyebrow: z.string().trim().max(120).optional(),
+    statsTitle: z
+      .string()
+      .trim()
+      .min(2, "O título da seção de números é obrigatório.")
+      .max(180),
+    statsSubtitle: z.string().trim().max(500).optional(),
+    stats: z
+      .array(
+        z.object({
+          value: z.string().trim().min(1).max(60),
+          label: z.string().trim().min(1).max(120),
+        }),
+      )
+      .min(1)
+      .max(6),
+    trustBadge: z.string().trim().max(120).optional(),
+    trustTitle: z
+      .string()
+      .trim()
+      .min(2, "O título de credibilidade é obrigatório.")
+      .max(200),
+    trustDescription: z.string().trim().max(1_200).optional(),
+    differentials: z
+      .array(
+        z.object({
+          title: z.string().trim().min(2).max(120),
+          description: z.string().trim().min(2).max(400),
+        }),
+      )
+      .min(1)
+      .max(6),
+    testimonialsEyebrow: z.string().trim().max(120).optional(),
+    testimonialsTitle: z
+      .string()
+      .trim()
+      .min(2, "O título da seção de depoimentos é obrigatório.")
+      .max(180),
+    testimonialsSubtitle: z.string().trim().max(500).optional(),
+    ctaTitle: z
+      .string()
+      .trim()
+      .min(2, "O título do CTA é obrigatório.")
+      .max(180),
+    ctaDescription: z.string().trim().max(400).optional(),
+    ctaPrimaryLabel: z.string().trim().min(2).max(80),
+    ctaPrimaryHref: optionalLinkOrEmpty,
+    ctaSecondaryLabel: z.string().trim().max(80).optional(),
+    ctaSecondaryHref: optionalLinkOrEmpty,
+  })
+  .passthrough();
+
 const pageContentSchema = z.object({
   slug: z
     .string()
@@ -172,9 +308,15 @@ export async function PUT(request: Request) {
 
     if (payload.type === "page-content") {
       const { slug, content } = payload.pageContent;
+      const validatedContent =
+        slug === "contato"
+          ? contatoContentSchema.parse(content)
+          : slug === "autoridade"
+            ? autoridadeContentSchema.parse(content)
+            : content;
       const page = await prisma.paginaSite.update({
         where: { slug },
-        data: { content: content as Prisma.InputJsonValue },
+        data: { content: validatedContent as Prisma.InputJsonValue },
       });
       try {
         if (slug === "home") {
