@@ -18,6 +18,8 @@ import {
   normalizeContatoPageContent,
 } from "@/lib/site-content";
 
+export const dynamic = "force-dynamic";
+
 function formatWhatsappDisplay(digits: string) {
   const local =
     digits.startsWith("55") && digits.length >= 12 ? digits.slice(2) : digits;
