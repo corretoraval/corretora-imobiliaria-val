@@ -21,7 +21,7 @@ describe("sitemap.ts e robots.ts", () => {
     expect(config.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
     const rules = Array.isArray(config.rules) ? config.rules[0] : config.rules;
     expect(rules.allow).toBe("/");
-    expect(rules.disallow).toContain("/admin");
+    expect(rules.disallow).toEqual(["/admin$", "/admin/", "/api/", "/auth/"]);
   });
 
   it("sitemap inclui páginas fixas e dinâmicas de imóveis e blog", async () => {

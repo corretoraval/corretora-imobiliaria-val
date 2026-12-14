@@ -18,6 +18,7 @@ import { SignOutButton } from "./sign-out-button";
 
 export const metadata = {
   title: "Corretora Val | Admin",
+  robots: { index: false, follow: false },
 };
 
 const navigation = [
