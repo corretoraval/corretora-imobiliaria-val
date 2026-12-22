@@ -453,9 +453,9 @@ export function AdminPropertiesManager() {
     return () => window.clearTimeout(timeout);
   }, [message]);
 
-  function showMessage(text: string, type: "success" | "error") {
+  const showMessage = useCallback((text: string, type: "success" | "error") => {
     setMessage({ text, type });
-  }
+  }, []);
 
   useEffect(() => {
     const existing = getLocalDraft();
@@ -497,7 +497,7 @@ export function AdminPropertiesManager() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [showMessage]);
 
   async function changePropertyStatus(
     property: Property,
