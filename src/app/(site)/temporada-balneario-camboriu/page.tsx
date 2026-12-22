@@ -47,9 +47,12 @@ async function getSeasonProperties() {
       where: {
         purpose: "TEMPORADA",
         archivedAt: null,
-        status: "DISPONIVEL",
       },
-      orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+      orderBy: [
+        { status: "asc" },
+        { isFeatured: "desc" },
+        { createdAt: "desc" },
+      ],
       take: 6,
       include: {
         photos: {
@@ -67,6 +70,7 @@ async function getSeasonProperties() {
       city: r.city,
       neighborhood: r.neighborhood,
       purpose: r.purpose,
+      status: r.status,
       price: r.dailyRate ?? r.salePrice ?? null,
       salePrice: r.salePrice,
       monthlyRent: r.monthlyRent,

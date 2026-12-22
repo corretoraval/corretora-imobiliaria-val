@@ -28,6 +28,10 @@ import { PropertyLeadForm } from "@/components/property-lead-form";
 import { PropertyMap } from "@/components/property-map";
 import { JsonLd, generatePropertySchema } from "@/components/seo/json-ld";
 import { formatPrice } from "@/lib/format-price";
+import {
+  getPropertyStatusClass,
+  getPropertyStatusLabel,
+} from "@/lib/property-status";
 import { prisma } from "@/lib/prisma";
 import {
   DEFAULT_OG_IMAGE,
@@ -67,22 +71,58 @@ async function getRelatedProperties(
   currentId: string,
   purpose: string,
   city: string,
+  neighborhood: string | null,
+  propertyType: string,
 ) {
   try {
-    const properties = await prisma.imovel.findMany({
-      where: {
-        id: { not: currentId },
-        archivedAt: null,
-        OR: [{ purpose: purpose as Finalidade }, { city }],
-      },
-      take: 3,
-      orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
-      include: {
-        photos: {
-          orderBy: [{ isCover: "desc" }, { position: "asc" }],
-        },
-      },
-    });
+    const sharedWhere = {
+      archivedAt: null,
+      status: "DISPONIVEL" as const,
+      purpose: purpose as Finalidade,
+      city,
+      propertyType,
+    };
+    const sameNeighborhood = neighborhood
+      ? await prisma.imovel.findMany({
+          where: {
+            ...sharedWhere,
+            neighborhood,
+            id: { not: currentId },
+          },
+          take: 3,
+          orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+          include: {
+            photos: {
+              orderBy: [{ isCover: "desc" }, { position: "asc" }],
+            },
+          },
+        })
+      : [];
+    const remaining = 3 - sameNeighborhood.length;
+    const properties =
+      remaining > 0
+        ? [
+            ...sameNeighborhood,
+            ...(await prisma.imovel.findMany({
+              where: {
+                ...sharedWhere,
+                id: {
+                  notIn: [
+                    currentId,
+                    ...sameNeighborhood.map((item) => item.id),
+                  ],
+                },
+              },
+              take: remaining,
+              orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+              include: {
+                photos: {
+                  orderBy: [{ isCover: "desc" }, { position: "asc" }],
+                },
+              },
+            })),
+          ]
+        : sameNeighborhood;
 
     return properties.map((r) => ({
       id: r.id,
@@ -93,6 +133,7 @@ async function getRelatedProperties(
       city: r.city,
       neighborhood: r.neighborhood,
       purpose: r.purpose,
+      status: r.status,
       price: r.salePrice ?? r.monthlyRent ?? r.dailyRate ?? null,
       salePrice: r.salePrice,
       monthlyRent: r.monthlyRent,
@@ -107,7 +148,8 @@ async function getRelatedProperties(
       features: r.features,
       photos: r.photos,
     }));
-  } catch {
+  } catch (error) {
+    console.error("Erro ao buscar imóveis semelhantes:", error);
     return [];
   }
 }
@@ -174,7 +216,10 @@ export default async function PropertyDetailPage({
     property.id,
     property.purpose,
     property.city,
+    property.neighborhood,
+    property.propertyType,
   );
+  const isAvailable = property.status === "DISPONIVEL";
 
   // Configuração do Badge e Rótulo de Preço
   const isRent = property.purpose === "LOCACAO_ANUAL";
@@ -233,6 +278,17 @@ export default async function PropertyDetailPage({
   return (
     <main className="shell py-10 sm:py-14">
       <JsonLd data={generatePropertySchema(property)} />
+      {!isAvailable && (
+        <div
+          className={`mb-6 rounded-2xl border px-5 py-4 text-center text-base font-extrabold ${getPropertyStatusClass(property.status)}`}
+          role="status"
+        >
+          {property.status === "INDISPONIVEL" &&
+          property.purpose === "TEMPORADA"
+            ? "Indisponível no momento"
+            : getPropertyStatusLabel(property.status)}
+        </div>
+      )}
       {/* Breadcrumb Navigation */}
       <nav
         aria-label="Navegação estrutural"
@@ -573,6 +629,7 @@ export default async function PropertyDetailPage({
                 : property.city
             }
             propertyType={property.propertyType}
+            isUnavailable={!isAvailable}
           />
         </aside>
       </div>
@@ -584,7 +641,9 @@ export default async function PropertyDetailPage({
             <div>
               <span className="eyebrow text-[var(--gold)]">Veja também</span>
               <h2 className="display mt-1 text-3xl text-[var(--plum)]">
-                Imóveis Semelhantes
+                {isAvailable
+                  ? "Imóveis Semelhantes"
+                  : "Imóveis disponíveis semelhantes"}
               </h2>
             </div>
             <Link

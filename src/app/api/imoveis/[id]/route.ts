@@ -4,11 +4,91 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { PROPERTY_STATUS_OPTIONS } from "@/lib/property-status";
 import { getStorageProvider } from "@/lib/storage";
+import { z } from "zod";
+
+const statusUpdateSchema = z.object({
+  status: z.enum(["DISPONIVEL", "ALUGADO", "VENDIDO", "INDISPONIVEL"]),
+});
 
 async function requireAdmin() {
   const session = await getServerSession(authOptions);
   return session?.user?.role === "admin";
+}
+
+export async function PATCH(
+  req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  if (!(await requireAdmin())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+  }
+
+  const parsed = statusUpdateSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.issues }, { status: 400 });
+  }
+
+  const { id } = await params;
+  const { status } = parsed.data;
+
+  try {
+    const property = await prisma.imovel.findUnique({
+      where: { id },
+      select: { id: true, slug: true, purpose: true },
+    });
+
+    if (!property) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+
+    const options = PROPERTY_STATUS_OPTIONS[property.purpose];
+    if (!options.some((option) => option.value === status)) {
+      return NextResponse.json(
+        { error: "Status indisponível para a finalidade deste imóvel." },
+        { status: 400 },
+      );
+    }
+
+    const updated = await prisma.imovel.update({
+      where: { id },
+      data: {
+        status,
+        statusAtualizadoEm: new Date(),
+        ...(status !== "DISPONIVEL" ? { isFeatured: false } : {}),
+      },
+    });
+
+    try {
+      revalidatePath("/", "layout");
+      revalidatePath("/imoveis");
+      revalidatePath(`/imoveis/${property.slug}`);
+    } catch (error) {
+      console.error("Revalidate after property status update failed:", error);
+    }
+
+    return NextResponse.json(updated);
+  } catch (error) {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2025"
+    ) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+    console.error("API /api/imoveis/[id] PATCH error:", error);
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 },
+    );
+  }
 }
 
 /**

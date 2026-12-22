@@ -70,6 +70,7 @@ async function getFeaturedProperties() {
       where: {
         isFeatured: true,
         archivedAt: null,
+        status: "DISPONIVEL",
       },
       orderBy: [{ createdAt: "desc" }],
       take: 6,
@@ -89,6 +90,7 @@ async function getFeaturedProperties() {
       city: r.city,
       neighborhood: r.neighborhood,
       purpose: r.purpose,
+      status: r.status,
       price: r.salePrice ?? r.monthlyRent ?? r.dailyRate ?? null,
       salePrice: r.salePrice,
       monthlyRent: r.monthlyRent,

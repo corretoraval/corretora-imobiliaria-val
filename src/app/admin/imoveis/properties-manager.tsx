@@ -33,6 +33,13 @@ import {
 import { AdminModal } from "@/components/admin/admin-modal";
 import { toSlug } from "@/lib/identifiers";
 import { formatPrice } from "@/lib/format-price";
+import {
+  PROPERTY_STATUS_OPTIONS,
+  PROPERTY_STATUS_VALUES,
+  type PropertyStatus,
+  getPropertyStatusClass,
+  getPropertyStatusLabel,
+} from "@/lib/property-status";
 import { type UploadProgress, uploadFile } from "@/lib/upload-file";
 
 type Purpose = "VENDA" | "LOCACAO_ANUAL" | "TEMPORADA";
@@ -401,6 +408,12 @@ export function AdminPropertiesManager() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [propertySort, setPropertySort] = useState<PropertySort>("code-asc");
+  const [propertyStatusFilter, setPropertyStatusFilter] = useState<
+    "TODOS" | PropertyStatus
+  >("TODOS");
+  const [updatingStatusIds, setUpdatingStatusIds] = useState<Set<string>>(
+    new Set(),
+  );
 
   const [deleteTarget, setDeleteTarget] = useState<{
     id: string;
@@ -464,6 +477,56 @@ export function AdminPropertiesManager() {
       setLoading(false);
     }
   }, []);
+
+  async function changePropertyStatus(
+    property: Property,
+    status: PropertyStatus,
+  ) {
+    setUpdatingStatusIds((current) => new Set(current).add(property.id));
+    setMessage(null);
+
+    try {
+      const response = await fetch(`/api/imoveis/${property.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
+
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        throw new Error(
+          body.error ?? "Não foi possível atualizar a disponibilidade.",
+        );
+      }
+
+      setProperties((current) =>
+        current.map((item) =>
+          item.id === property.id
+            ? {
+                ...item,
+                status,
+                isFeatured: status === "DISPONIVEL" ? item.isFeatured : false,
+              }
+            : item,
+        ),
+      );
+      setMessage(
+        `Status do imóvel ${property.code} atualizado para ${getPropertyStatusLabel(status)}.`,
+      );
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível atualizar a disponibilidade.",
+      );
+    } finally {
+      setUpdatingStatusIds((current) => {
+        const next = new Set(current);
+        next.delete(property.id);
+        return next;
+      });
+    }
+  }
 
   useEffect(() => {
     loadProperties();
@@ -1015,11 +1078,15 @@ export function AdminPropertiesManager() {
     : null;
   const visibleProperties = useMemo(() => {
     const normalizedSearch = searchTerm.trim().toLocaleLowerCase("pt-BR");
-    const filtered = properties.filter((property) =>
-      [property.title, property.code, property.city].some((value) =>
-        value.toLocaleLowerCase("pt-BR").includes(normalizedSearch),
-      ),
-    );
+    const filtered = properties.filter((property) => {
+      const matchesSearch = [property.title, property.code, property.city].some(
+        (value) => value.toLocaleLowerCase("pt-BR").includes(normalizedSearch),
+      );
+      const matchesStatus =
+        propertyStatusFilter === "TODOS" ||
+        property.status.trim().toUpperCase() === propertyStatusFilter;
+      return matchesSearch && matchesStatus;
+    });
     const [field, direction] = propertySort.split("-") as [
       "code" | "name" | "createdAt" | "updatedAt",
       "asc" | "desc",
@@ -1042,7 +1109,7 @@ export function AdminPropertiesManager() {
         multiplier
       );
     });
-  }, [properties, propertySort, searchTerm]);
+  }, [properties, propertySort, propertyStatusFilter, searchTerm]);
 
   const ADMIN_PAGE_SIZE = 10;
   const totalAdminPages = Math.max(
@@ -1146,6 +1213,26 @@ export function AdminPropertiesManager() {
                 <option value="updatedAt-asc">Modificação: mais antigas</option>
               </select>
             </label>
+            <label className="sm:w-64">
+              <span className="sr-only">Filtrar por status</span>
+              <select
+                value={propertyStatusFilter}
+                onChange={(event) => {
+                  setPropertyStatusFilter(
+                    event.target.value as "TODOS" | PropertyStatus,
+                  );
+                  setAdminPage(1);
+                }}
+                className="w-full rounded-xl border border-[var(--border,#d4cec4)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--ink)] focus:border-[var(--plum)] focus:outline-hidden"
+              >
+                <option value="TODOS">Todos os status</option>
+                {PROPERTY_STATUS_VALUES.map((status) => (
+                  <option key={status} value={status}>
+                    {getPropertyStatusLabel(status)}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
 
           {loading ? (
@@ -1169,7 +1256,7 @@ export function AdminPropertiesManager() {
           ) : visibleProperties.length === 0 ? (
             <div className="py-16 text-center">
               <p className="text-sm text-[var(--ink-soft)]">
-                Nenhum imóvel corresponde à busca informada.
+                Nenhum imóvel corresponde aos filtros informados.
               </p>
             </div>
           ) : (
@@ -1200,6 +1287,11 @@ export function AdminPropertiesManager() {
                               <Sparkles size={10} /> Destaque
                             </span>
                           )}
+                          <span
+                            className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${getPropertyStatusClass(property.status)}`}
+                          >
+                            {getPropertyStatusLabel(property.status)}
+                          </span>
                         </div>
 
                         <h3 className="font-bold text-[var(--ink)] text-base truncate">
@@ -1230,9 +1322,41 @@ export function AdminPropertiesManager() {
                       </div>
 
                       {/* Botões de Ação */}
-                      <div className="flex shrink-0 flex-wrap gap-2 mt-2 sm:mt-0">
+                      <div className="grid w-full grid-cols-1 gap-2 mt-2 sm:mt-0 sm:w-[480px] sm:shrink-0 sm:grid-cols-[160px_96px_104px_96px]">
+                        <label className="block h-9 w-full">
+                          <span className="sr-only">
+                            Alterar disponibilidade de {property.code}
+                          </span>
+                          <select
+                            aria-label={`Alterar disponibilidade de ${property.code}`}
+                            className="interactive h-9 w-full rounded-full border border-[var(--border,#d4cec4)] bg-white px-3 py-2 text-xs font-bold text-[var(--plum)]"
+                            disabled={updatingStatusIds.has(property.id)}
+                            onChange={(event) =>
+                              changePropertyStatus(
+                                property,
+                                event.target.value as PropertyStatus,
+                              )
+                            }
+                            value={property.status}
+                          >
+                            {!PROPERTY_STATUS_OPTIONS[property.purpose].some(
+                              (option) => option.value === property.status,
+                            ) ? (
+                              <option disabled value={property.status}>
+                                {getPropertyStatusLabel(property.status)}
+                              </option>
+                            ) : null}
+                            {PROPERTY_STATUS_OPTIONS[property.purpose].map(
+                              (option) => (
+                                <option key={option.value} value={option.value}>
+                                  {option.label}
+                                </option>
+                              ),
+                            )}
+                          </select>
+                        </label>
                         <button
-                          className="interactive inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--plum)]/25 px-4 py-2 text-xs font-bold text-[var(--plum)] hover:border-[var(--plum)] hover:bg-[var(--plum)]/5 min-h-[36px]"
+                          className="interactive inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-[var(--plum)]/25 px-3 py-2 text-xs font-bold text-[var(--plum)] hover:border-[var(--plum)] hover:bg-[var(--plum)]/5"
                           onClick={() => loadPropertyForEdit(property)}
                           type="button"
                         >
@@ -1240,7 +1364,7 @@ export function AdminPropertiesManager() {
                         </button>
 
                         <button
-                          className="interactive inline-flex items-center justify-center gap-1.5 rounded-full border border-gray-200 px-4 py-2 text-xs font-bold text-[var(--ink-soft)] hover:border-amber-400 hover:text-amber-700 min-h-[36px]"
+                          className="interactive inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-gray-200 px-3 py-2 text-xs font-bold text-[var(--ink-soft)] hover:border-amber-400 hover:text-amber-700"
                           onClick={() => archiveProperty(property.id)}
                           type="button"
                         >
@@ -1248,7 +1372,7 @@ export function AdminPropertiesManager() {
                         </button>
 
                         <button
-                          className="interactive inline-flex items-center justify-center gap-1.5 rounded-full border border-red-200 px-4 py-2 text-xs font-bold text-red-600 hover:border-red-500 hover:bg-red-50 min-h-[36px]"
+                          className="interactive inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-red-200 px-3 py-2 text-xs font-bold text-red-600 hover:border-red-500 hover:bg-red-50"
                           onClick={() =>
                             setDeleteTarget({
                               id: property.id,

@@ -40,7 +40,10 @@ export async function generateMetadata(): Promise<Metadata> {
 const PAGE_SIZE = 12;
 
 interface ImoveisPageProps {
-  searchParams: Promise<{ finalidade?: string; pagina?: string }>;
+  searchParams: Promise<{
+    finalidade?: string;
+    pagina?: string;
+  }>;
 }
 
 async function loadProperties(finalidadeFilter?: string, page = 1) {
@@ -50,7 +53,6 @@ async function loadProperties(finalidadeFilter?: string, page = 1) {
     )
       ? (finalidadeFilter?.toUpperCase() as PropertyPurpose)
       : undefined;
-
     const where = {
       archivedAt: null,
       ...(validPurpose ? { purpose: validPurpose } : {}),
@@ -60,7 +62,11 @@ async function loadProperties(finalidadeFilter?: string, page = 1) {
       prisma.imovel.count({ where }),
       prisma.imovel.findMany({
         where,
-        orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+        orderBy: [
+          { status: "asc" },
+          { isFeatured: "desc" },
+          { createdAt: "desc" },
+        ],
         skip: (page - 1) * PAGE_SIZE,
         take: PAGE_SIZE,
         include: {
@@ -84,6 +90,7 @@ async function loadProperties(finalidadeFilter?: string, page = 1) {
         city: r.city,
         neighborhood: r.neighborhood,
         purpose: r.purpose as PropertyPurpose,
+        status: r.status,
         price: r.salePrice ?? r.monthlyRent ?? r.dailyRate ?? null,
         salePrice: r.salePrice,
         monthlyRent: r.monthlyRent,
