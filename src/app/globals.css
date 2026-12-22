@@ -28,6 +28,10 @@ body {
   font-family: var(--font-manrope), Arial, sans-serif;
 }
 
+html:has([data-admin-layout]) {
+  scrollbar-gutter: stable;
+}
+
 * {
   border-color: var(--line);
 }

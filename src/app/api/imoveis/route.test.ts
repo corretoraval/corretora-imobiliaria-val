@@ -260,6 +260,41 @@ describe("API /api/imoveis handlers", () => {
     });
   });
 
+  it("PUT preserves status and statusUpdatedAt when editing a property", async () => {
+    mockGetServerSession.mockResolvedValue({ user: { role: "admin" } });
+    const statusUpdatedAt = new Date("2026-12-01T00:00:00.000Z");
+    prismaMock.prisma.imovel.update.mockResolvedValue({
+      id: "abc",
+      status: "ALUGADO",
+      statusAtualizadoEm: statusUpdatedAt,
+    });
+
+    for (const body of [
+      { title: "Imóvel editado" },
+      {
+        title: "Imóvel editado",
+        status: "DISPONIVEL",
+        statusAtualizadoEm: "2026-12-22",
+      },
+    ]) {
+      const res = await route.PUT(
+        new Request("http://localhost/api/imoveis?id=abc", {
+          method: "PUT",
+          body: JSON.stringify(body),
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+
+      expect(res.status).toBe(200);
+      const updateData =
+        prismaMock.prisma.imovel.update.mock.calls.at(-1)?.[0].data;
+      expect(updateData).not.toHaveProperty("status");
+      expect(updateData).not.toHaveProperty("statusAtualizadoEm");
+    }
+
+    expect(prismaMock.prisma.imovel.update).toHaveBeenCalledTimes(2);
+  });
+
   it("PUT with mixed photos: keeps existing photo, persists new one, only deletes removed from storage", async () => {
     mockGetServerSession.mockResolvedValue({ user: { role: "admin" } });
     prismaMock.prisma.imovel.update.mockResolvedValue({
