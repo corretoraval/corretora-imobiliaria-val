@@ -95,7 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const imoveis = await prisma.imovel.findMany({
       where: {
         archivedAt: null,
-        status: "DISPONIVEL",
+        status: { in: ["DISPONIVEL", "INDISPONIVEL"] },
       },
       select: {
         slug: true,

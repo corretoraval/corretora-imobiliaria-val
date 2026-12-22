@@ -296,6 +296,13 @@ export async function PUT(req: Request) {
   try {
     const body = await req.json();
     const data = updateSchema.parse(body);
+    const updateData = data.status
+      ? {
+          ...data,
+          statusAtualizadoEm: new Date(),
+          ...(data.status !== "DISPONIVEL" ? { isFeatured: false } : {}),
+        }
+      : data;
     const photos = z.array(propertyPhotoSchema).optional().parse(body.photos);
     // Capture existing photo URLs before the transaction so we can diff later.
     const previousPhotoUrls: string[] =
@@ -308,7 +315,10 @@ export async function PUT(req: Request) {
           )?.photos.map((p) => p.url) ?? [])
         : [];
     const updated = await prisma.$transaction(async (tx) => {
-      const property = await tx.imovel.update({ where: { id }, data });
+      const property = await tx.imovel.update({
+        where: { id },
+        data: updateData,
+      });
 
       if (photos !== undefined) {
         await tx.foto.deleteMany({ where: { imovelId: id } });

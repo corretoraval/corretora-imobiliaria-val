@@ -53,9 +53,12 @@ async function getSaleProperties() {
       where: {
         purpose: "VENDA",
         archivedAt: null,
-        status: "DISPONIVEL",
       },
-      orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+      orderBy: [
+        { status: "asc" },
+        { isFeatured: "desc" },
+        { createdAt: "desc" },
+      ],
       take: 6,
       include: {
         photos: {
@@ -73,6 +76,7 @@ async function getSaleProperties() {
       city: r.city,
       neighborhood: r.neighborhood,
       purpose: r.purpose,
+      status: r.status,
       price: r.salePrice ?? r.monthlyRent ?? null,
       salePrice: r.salePrice,
       monthlyRent: r.monthlyRent,

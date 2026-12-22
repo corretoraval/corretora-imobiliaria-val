@@ -10,6 +10,10 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { formatPrice } from "@/lib/format-price";
+import {
+  getPropertyStatusClass,
+  getPropertyStatusLabel,
+} from "@/lib/property-status";
 import { buildPropertyImageAlt } from "@/lib/seo";
 
 export type PropertyPurpose = "VENDA" | "LOCACAO_ANUAL" | "TEMPORADA";
@@ -24,6 +28,7 @@ export interface PropertyCardProps {
     city?: string;
     neighborhood?: string | null;
     purpose?: PropertyPurpose;
+    status?: string | null;
     price: number | null;
     salePrice?: number | null;
     monthlyRent?: number | null;
@@ -53,6 +58,7 @@ export function PropertyCard({ property, priority }: PropertyCardProps) {
 
   // Determinar preço e label por finalidade
   const purpose = property.purpose ?? "VENDA";
+  const status = property.status ?? "DISPONIVEL";
   let displayPrice = property.price;
   let priceSuffix = "";
   let purposeLabel = "Venda";
@@ -127,6 +133,11 @@ export function PropertyCard({ property, priority }: PropertyCardProps) {
                 className={`rounded-full px-2.5 py-0.5 text-[0.7rem] font-extrabold tracking-wide uppercase shadow-sm ${purposeBadgeClass}`}
               >
                 {purposeLabel}
+              </span>
+              <span
+                className={`rounded-full border px-2.5 py-0.5 text-[0.65rem] font-bold shadow-sm ${getPropertyStatusClass(status)}`}
+              >
+                {getPropertyStatusLabel(status)}
               </span>
 
               {/* Badge de Destaque */}

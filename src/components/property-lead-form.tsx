@@ -9,6 +9,7 @@ interface PropertyLeadFormProps {
   propertyAddress?: string | null;
   propertyType?: string | null;
   whatsappNumber?: string | null;
+  isUnavailable?: boolean;
 }
 
 export function PropertyLeadForm({
@@ -17,12 +18,15 @@ export function PropertyLeadForm({
   propertyAddress,
   propertyType,
   whatsappNumber = "5547974007391",
+  isUnavailable = false,
 }: PropertyLeadFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState(
-    `Olá! Tenho interesse no imóvel ${propertyCode} (${propertyTitle}) e gostaria de mais informações ou agendar uma visita.`,
+    isUnavailable
+      ? `Olá! O imóvel ${propertyCode} (${propertyTitle}) não está disponível. Gostaria de receber opções de imóveis parecidos.`
+      : `Olá! Tenho interesse no imóvel ${propertyCode} (${propertyTitle}) e gostaria de mais informações ou agendar uma visita.`,
   );
   const [securityToken, setSecurityToken] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -32,8 +36,13 @@ export function PropertyLeadForm({
   // Link direto do WhatsApp
   const cleanPhone = (whatsappNumber || "5547974007391").replace(/\D/g, "");
   const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-    `Olá! Tenho interesse no imóvel ${propertyCode} - ${propertyTitle}. Poderia me passar mais detalhes?`,
+    isUnavailable
+      ? `Olá! O imóvel ${propertyCode} - ${propertyTitle} não está disponível. Quero um imóvel parecido.`
+      : `Olá! Tenho interesse no imóvel ${propertyCode} - ${propertyTitle}. Poderia me passar mais detalhes?`,
   )}`;
+  const whatsappCtaLabel = isUnavailable
+    ? "Quero um imóvel parecido"
+    : "Falar no WhatsApp agora";
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -49,7 +58,9 @@ export function PropertyLeadForm({
           email,
           phone,
           type: "CONTATO",
-          subject: `Interesse no imóvel ${propertyCode} - ${propertyTitle}`,
+          subject: isUnavailable
+            ? `Imóveis semelhantes ao ${propertyCode} - ${propertyTitle}`
+            : `Interesse no imóvel ${propertyCode} - ${propertyTitle}`,
           message,
           propertyAddress: propertyAddress || null,
           propertyType: propertyType || null,
@@ -77,7 +88,9 @@ export function PropertyLeadForm({
           Atendimento Exclusivo
         </span>
         <h3 className="display mt-1 text-2xl text-[var(--plum)]">
-          Gostou deste imóvel?
+          {isUnavailable
+            ? "Buscando um imóvel parecido?"
+            : "Gostou deste imóvel?"}
         </h3>
         <p className="mt-1 text-xs text-[var(--ink-soft)]">
           Fale diretamente com a Corretora Val e receba atendimento
@@ -93,7 +106,7 @@ export function PropertyLeadForm({
         className="interactive mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-5 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-[#20bd5a] hover:shadow-lg transition-all"
       >
         <MessageSquare size={18} />
-        <span>Falar no WhatsApp agora</span>
+        <span>{whatsappCtaLabel}</span>
       </a>
 
       <div className="relative my-5 flex items-center justify-center">
@@ -122,7 +135,7 @@ export function PropertyLeadForm({
             className="interactive mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#20bd5a] transition-all"
           >
             <MessageSquare size={16} />
-            <span>Falar no WhatsApp</span>
+            <span>{whatsappCtaLabel}</span>
           </a>
         </div>
       ) : (

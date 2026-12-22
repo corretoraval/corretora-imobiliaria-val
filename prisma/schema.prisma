@@ -58,6 +58,7 @@ model Imovel {
   propertyType          String
   purpose               Finalidade
   status                StatusImovel         @default(DISPONIVEL)
+  statusAtualizadoEm    DateTime?            @map("status_atualizado_em") @db.Date
   documentationStatus   StatusDocumentacao   @default(REGULAR)
   city                  String
   neighborhood          String?

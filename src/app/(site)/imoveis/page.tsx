@@ -5,6 +5,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PropertyCard, type PropertyPurpose } from "@/components/property-card";
 import { prisma } from "@/lib/prisma";
+import {
+  PROPERTY_STATUS_VALUES,
+  type PropertyStatus,
+} from "@/lib/property-status";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,27 +44,46 @@ export async function generateMetadata(): Promise<Metadata> {
 const PAGE_SIZE = 12;
 
 interface ImoveisPageProps {
-  searchParams: Promise<{ finalidade?: string; pagina?: string }>;
+  searchParams: Promise<{
+    finalidade?: string;
+    pagina?: string;
+    status?: string;
+  }>;
 }
 
-async function loadProperties(finalidadeFilter?: string, page = 1) {
+async function loadProperties(
+  finalidadeFilter?: string,
+  statusFilter?: string,
+  page = 1,
+) {
   try {
     const validPurpose = ["VENDA", "LOCACAO_ANUAL", "TEMPORADA"].includes(
       finalidadeFilter?.toUpperCase() || "",
     )
       ? (finalidadeFilter?.toUpperCase() as PropertyPurpose)
       : undefined;
+    const normalizedStatus = statusFilter?.toUpperCase();
+    const validStatus = PROPERTY_STATUS_VALUES.includes(
+      normalizedStatus as PropertyStatus,
+    )
+      ? (normalizedStatus as PropertyStatus)
+      : undefined;
 
     const where = {
       archivedAt: null,
       ...(validPurpose ? { purpose: validPurpose } : {}),
+      ...(validStatus ? { status: validStatus } : {}),
     };
 
     const [totalCount, rows] = await Promise.all([
       prisma.imovel.count({ where }),
       prisma.imovel.findMany({
         where,
-        orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+        orderBy: [
+          { status: "asc" },
+          { isFeatured: "desc" },
+          { createdAt: "desc" },
+        ],
         skip: (page - 1) * PAGE_SIZE,
         take: PAGE_SIZE,
         include: {
@@ -84,6 +107,7 @@ async function loadProperties(finalidadeFilter?: string, page = 1) {
         city: r.city,
         neighborhood: r.neighborhood,
         purpose: r.purpose as PropertyPurpose,
+        status: r.status,
         price: r.salePrice ?? r.monthlyRent ?? r.dailyRate ?? null,
         salePrice: r.salePrice,
         monthlyRent: r.monthlyRent,
@@ -111,18 +135,24 @@ async function loadProperties(finalidadeFilter?: string, page = 1) {
 }
 
 export default async function ImoveisPage({ searchParams }: ImoveisPageProps) {
-  const { finalidade, pagina } = await searchParams;
+  const { finalidade, pagina, status } = await searchParams;
   const currentPage = Math.max(1, Number.parseInt(pagina || "1", 10) || 1);
   const currentFilter = finalidade?.toUpperCase() || "TODOS";
+  const currentStatus = PROPERTY_STATUS_VALUES.includes(
+    status?.toUpperCase() as PropertyStatus,
+  )
+    ? (status?.toUpperCase() as PropertyStatus)
+    : "";
   const {
     items: properties,
     totalCount,
     totalPages,
-  } = await loadProperties(finalidade, currentPage);
+  } = await loadProperties(finalidade, currentStatus, currentPage);
 
   function buildPageHref(pageNumber: number) {
     const params = new URLSearchParams();
     if (finalidade) params.set("finalidade", finalidade.toLowerCase());
+    if (currentStatus) params.set("status", currentStatus.toLowerCase());
     if (pageNumber > 1) params.set("pagina", String(pageNumber));
     const qs = params.toString();
     return `/imoveis${qs ? `?${qs}` : ""}`;
@@ -191,6 +221,36 @@ export default async function ImoveisPage({ searchParams }: ImoveisPageProps) {
           );
         })}
       </div>
+
+      <form method="get" action="/imoveis" className="mt-5 flex max-w-lg gap-2">
+        {finalidade ? (
+          <input
+            type="hidden"
+            name="finalidade"
+            value={finalidade.toLowerCase()}
+          />
+        ) : null}
+        <label className="min-w-0 flex-1">
+          <span className="sr-only">Filtrar por disponibilidade</span>
+          <select
+            name="status"
+            value={currentStatus}
+            className="w-full rounded-xl border border-[var(--border,#d4cec4)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--ink)] focus:border-[var(--plum)] focus:outline-hidden"
+          >
+            <option value="">Todos os status</option>
+            <option value="DISPONIVEL">Disponível</option>
+            <option value="ALUGADO">Alugado</option>
+            <option value="VENDIDO">Vendido</option>
+            <option value="INDISPONIVEL">Indisponível no momento</option>
+          </select>
+        </label>
+        <button
+          type="submit"
+          className="interactive rounded-xl bg-[var(--plum)] px-4 py-2.5 text-sm font-bold text-white hover:bg-[var(--plum-bright)]"
+        >
+          Filtrar
+        </button>
+      </form>
 
       {/* Listagem em Grade */}
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

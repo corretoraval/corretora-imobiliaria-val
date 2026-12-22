@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/seo";
+import { getSchemaAvailability } from "@/lib/property-status";
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
@@ -67,6 +68,7 @@ export interface PropertySchemaInput {
   description?: string | null;
   propertyType?: string | null;
   purpose?: string | null;
+  status?: string | null;
   city: string;
   neighborhood?: string | null;
   address?: string | null;
@@ -136,7 +138,7 @@ export function generatePropertySchema(property: PropertySchemaInput) {
             "@type": "Offer",
             price: price,
             priceCurrency: "BRL",
-            availability: "https://schema.org/InStock",
+            availability: getSchemaAvailability(property.status),
             url: `${SITE_URL}/imoveis/${encodeURIComponent(property.slug)}`,
           },
         }
