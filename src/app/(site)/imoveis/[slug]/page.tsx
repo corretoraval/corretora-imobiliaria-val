@@ -283,7 +283,10 @@ export default async function PropertyDetailPage({
           className={`mb-6 rounded-2xl border px-5 py-4 text-center text-base font-extrabold ${getPropertyStatusClass(property.status)}`}
           role="status"
         >
-          {getPropertyStatusLabel(property.status)}
+          {property.status === "INDISPONIVEL" &&
+          property.purpose === "TEMPORADA"
+            ? "Indisponível no momento"
+            : getPropertyStatusLabel(property.status)}
         </div>
       )}
       {/* Breadcrumb Navigation */}

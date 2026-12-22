@@ -1084,7 +1084,7 @@ export function AdminPropertiesManager() {
       );
       const matchesStatus =
         propertyStatusFilter === "TODOS" ||
-        property.status === propertyStatusFilter;
+        property.status.trim().toUpperCase() === propertyStatusFilter;
       return matchesSearch && matchesStatus;
     });
     const [field, direction] = propertySort.split("-") as [
@@ -1256,7 +1256,7 @@ export function AdminPropertiesManager() {
           ) : visibleProperties.length === 0 ? (
             <div className="py-16 text-center">
               <p className="text-sm text-[var(--ink-soft)]">
-                Nenhum imóvel corresponde à busca informada.
+                Nenhum imóvel corresponde aos filtros informados.
               </p>
             </div>
           ) : (
@@ -1322,14 +1322,14 @@ export function AdminPropertiesManager() {
                       </div>
 
                       {/* Botões de Ação */}
-                      <div className="flex shrink-0 flex-wrap gap-2 mt-2 sm:mt-0">
-                        <label>
+                      <div className="grid w-full grid-cols-1 gap-2 mt-2 sm:mt-0 sm:w-[480px] sm:shrink-0 sm:grid-cols-[160px_96px_104px_96px]">
+                        <label className="block h-9 w-full">
                           <span className="sr-only">
                             Alterar disponibilidade de {property.code}
                           </span>
                           <select
                             aria-label={`Alterar disponibilidade de ${property.code}`}
-                            className="interactive min-h-[36px] rounded-full border border-[var(--border,#d4cec4)] bg-white px-3 py-2 text-xs font-bold text-[var(--plum)]"
+                            className="interactive h-9 w-full rounded-full border border-[var(--border,#d4cec4)] bg-white px-3 py-2 text-xs font-bold text-[var(--plum)]"
                             disabled={updatingStatusIds.has(property.id)}
                             onChange={(event) =>
                               changePropertyStatus(
@@ -1356,7 +1356,7 @@ export function AdminPropertiesManager() {
                           </select>
                         </label>
                         <button
-                          className="interactive inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--plum)]/25 px-4 py-2 text-xs font-bold text-[var(--plum)] hover:border-[var(--plum)] hover:bg-[var(--plum)]/5 min-h-[36px]"
+                          className="interactive inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-[var(--plum)]/25 px-3 py-2 text-xs font-bold text-[var(--plum)] hover:border-[var(--plum)] hover:bg-[var(--plum)]/5"
                           onClick={() => loadPropertyForEdit(property)}
                           type="button"
                         >
@@ -1364,7 +1364,7 @@ export function AdminPropertiesManager() {
                         </button>
 
                         <button
-                          className="interactive inline-flex items-center justify-center gap-1.5 rounded-full border border-gray-200 px-4 py-2 text-xs font-bold text-[var(--ink-soft)] hover:border-amber-400 hover:text-amber-700 min-h-[36px]"
+                          className="interactive inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-gray-200 px-3 py-2 text-xs font-bold text-[var(--ink-soft)] hover:border-amber-400 hover:text-amber-700"
                           onClick={() => archiveProperty(property.id)}
                           type="button"
                         >
@@ -1372,7 +1372,7 @@ export function AdminPropertiesManager() {
                         </button>
 
                         <button
-                          className="interactive inline-flex items-center justify-center gap-1.5 rounded-full border border-red-200 px-4 py-2 text-xs font-bold text-red-600 hover:border-red-500 hover:bg-red-50 min-h-[36px]"
+                          className="interactive inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full border border-red-200 px-3 py-2 text-xs font-bold text-red-600 hover:border-red-500 hover:bg-red-50"
                           onClick={() =>
                             setDeleteTarget({
                               id: property.id,

@@ -27,7 +27,7 @@ export const PROPERTY_STATUS_OPTIONS: Record<
   ],
   TEMPORADA: [
     { value: "DISPONIVEL", label: "Disponível" },
-    { value: "INDISPONIVEL", label: "Indisponível no momento" },
+    { value: "INDISPONIVEL", label: "Indisponível" },
   ],
 };
 
@@ -35,7 +35,7 @@ const STATUS_LABELS: Record<string, string> = {
   DISPONIVEL: "Disponível",
   ALUGADO: "Alugado",
   VENDIDO: "Vendido",
-  INDISPONIVEL: "Indisponível no momento",
+  INDISPONIVEL: "Indisponível",
   RESERVADO: "Reservado",
   EM_NEGOCIACAO: "Em negociação",
   ARQUIVADO: "Arquivado",
