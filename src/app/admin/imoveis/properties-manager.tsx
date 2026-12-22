@@ -1219,8 +1219,8 @@ export function AdminPropertiesManager() {
             </span>
           </div>
 
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <label className="min-w-0 flex-1">
+          <div className="mt-5 flex flex-col gap-3 min-[1100px]:flex-row">
+            <label className="w-full min-w-[180px] flex-1 min-[1100px]:w-auto">
               <span className="sr-only">Buscar imóvel</span>
               <input
                 type="search"
@@ -1233,7 +1233,7 @@ export function AdminPropertiesManager() {
                 className="w-full rounded-xl border border-[var(--border,#d4cec4)] bg-[var(--surface-muted,#faf8f5)] px-4 py-2.5 text-sm focus:border-[var(--plum)] focus:outline-hidden"
               />
             </label>
-            <label className="sm:w-72">
+            <label className="w-full min-[1100px]:w-56">
               <span className="sr-only">Ordenar imóveis</span>
               <select
                 value={propertySort}
@@ -1255,7 +1255,7 @@ export function AdminPropertiesManager() {
                 <option value="updatedAt-asc">Modificação: mais antigas</option>
               </select>
             </label>
-            <label className="sm:w-64">
+            <label className="w-full min-[1100px]:w-52">
               <span className="sr-only">Filtrar por status</span>
               <select
                 value={propertyStatusFilter}
@@ -1346,7 +1346,7 @@ export function AdminPropertiesManager() {
                         </div>
 
                         <h3
-                          className="min-w-0 truncate whitespace-nowrap text-base font-bold text-[var(--ink)]"
+                          className="min-w-0 line-clamp-2 text-base font-bold text-[var(--ink)] min-[1100px]:line-clamp-1"
                           title={property.title}
                         >
                           {property.title}
