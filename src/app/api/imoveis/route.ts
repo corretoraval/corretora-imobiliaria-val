@@ -132,6 +132,7 @@ const propertySchema = propertyFields.superRefine((data, ctx) => {
 });
 
 const updateSchema = propertyFields
+  .omit({ status: true })
   .partial()
   .refine((data) => Object.keys(data).length > 0, {
     message: "Informe ao menos um campo para atualizar",
@@ -296,13 +297,6 @@ export async function PUT(req: Request) {
   try {
     const body = await req.json();
     const data = updateSchema.parse(body);
-    const updateData = data.status
-      ? {
-          ...data,
-          statusAtualizadoEm: new Date(),
-          ...(data.status !== "DISPONIVEL" ? { isFeatured: false } : {}),
-        }
-      : data;
     const photos = z.array(propertyPhotoSchema).optional().parse(body.photos);
     // Capture existing photo URLs before the transaction so we can diff later.
     const previousPhotoUrls: string[] =
@@ -317,7 +311,7 @@ export async function PUT(req: Request) {
     const updated = await prisma.$transaction(async (tx) => {
       const property = await tx.imovel.update({
         where: { id },
-        data: updateData,
+        data,
       });
 
       if (photos !== undefined) {
