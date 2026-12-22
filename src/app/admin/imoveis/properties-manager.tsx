@@ -20,6 +20,7 @@ import {
   Search,
   Sparkles,
   Trash2,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import {
@@ -398,7 +399,10 @@ export function AdminPropertiesManager() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState<{
+    text: string;
+    type: "success" | "error";
+  } | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [adminPage, setAdminPage] = useState(1);
@@ -440,6 +444,20 @@ export function AdminPropertiesManager() {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
+    if (message?.type !== "success") return;
+
+    const timeout = window.setTimeout(() => {
+      setMessage((current) => (current === message ? null : current));
+    }, 4000);
+
+    return () => window.clearTimeout(timeout);
+  }, [message]);
+
+  function showMessage(text: string, type: "success" | "error") {
+    setMessage({ text, type });
+  }
+
+  useEffect(() => {
     const existing = getLocalDraft();
     if (existing) {
       setSavedDraftAvailable(existing);
@@ -472,7 +490,10 @@ export function AdminPropertiesManager() {
         throw new Error("Não foi possível carregar os imóveis.");
       setProperties(await response.json());
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Ocorreu um erro.");
+      showMessage(
+        error instanceof Error ? error.message : "Ocorreu um erro.",
+        "error",
+      );
     } finally {
       setLoading(false);
     }
@@ -510,14 +531,16 @@ export function AdminPropertiesManager() {
             : item,
         ),
       );
-      setMessage(
+      showMessage(
         `Status do imóvel ${property.code} atualizado para ${getPropertyStatusLabel(status)}.`,
+        "success",
       );
     } catch (error) {
-      setMessage(
+      showMessage(
         error instanceof Error
           ? error.message
           : "Não foi possível atualizar a disponibilidade.",
+        "error",
       );
     } finally {
       setUpdatingStatusIds((current) => {
@@ -749,8 +772,9 @@ export function AdminPropertiesManager() {
       setEditingId(property.id);
       setIsModalOpen(true);
     } catch (error) {
-      setMessage(
+      showMessage(
         error instanceof Error ? error.message : "Erro ao carregar imóvel.",
+        "error",
       );
     }
   }
@@ -886,14 +910,14 @@ export function AdminPropertiesManager() {
       setFormError(null);
       setFieldErrors({});
       setIsModalOpen(false);
-      setMessage("Imóvel cadastrado com sucesso.");
+      showMessage("Imóvel cadastrado com sucesso.", "success");
       await loadProperties();
     } catch (error) {
       const errMsg =
         error instanceof Error
           ? error.message
           : "Ocorreu um erro ao cadastrar o imóvel.";
-      setMessage(errMsg);
+      showMessage(errMsg, "error");
       setFormError((prev) => prev || errMsg);
     } finally {
       setSubmitting(false);
@@ -1010,7 +1034,7 @@ export function AdminPropertiesManager() {
       clearLocalDraft();
       setSessionExpired(false);
       setSavedDraftAvailable(null);
-      setMessage(`Imóvel ${draft.code} atualizado com sucesso.`);
+      showMessage(`Imóvel ${draft.code} atualizado com sucesso.`, "success");
       setEditingId(null);
       setDraft(initialDraft);
       setPhotos([]);
@@ -1023,7 +1047,7 @@ export function AdminPropertiesManager() {
         error instanceof Error
           ? error.message
           : "Ocorreu um erro ao atualizar o imóvel.";
-      setMessage(errMsg);
+      showMessage(errMsg, "error");
       setFormError((prev) => prev || errMsg);
     } finally {
       setSubmitting(false);
@@ -1042,11 +1066,11 @@ export function AdminPropertiesManager() {
     setMessage(null);
     const response = await fetch(`/api/imoveis?id=${id}`, { method: "DELETE" });
     if (!response.ok) {
-      setMessage("Não foi possível arquivar o imóvel.");
+      showMessage("Não foi possível arquivar o imóvel.", "error");
       return;
     }
 
-    setMessage("Imóvel arquivado.");
+    showMessage("Imóvel arquivado.", "success");
     await loadProperties();
   }
 
@@ -1061,11 +1085,17 @@ export function AdminPropertiesManager() {
         const body = await response.json().catch(() => ({}));
         throw new Error(body.error ?? "Não foi possível excluir o imóvel.");
       }
-      setMessage(`Imóvel ${deleteTarget.code} excluído permanentemente.`);
+      showMessage(
+        `Imóvel ${deleteTarget.code} excluído permanentemente.`,
+        "success",
+      );
       setDeleteTarget(null);
       await loadProperties();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Ocorreu um erro.");
+      showMessage(
+        error instanceof Error ? error.message : "Ocorreu um erro.",
+        "error",
+      );
       setDeleteTarget(null);
     } finally {
       setDeleting(false);
@@ -1136,7 +1166,7 @@ export function AdminPropertiesManager() {
             catálogo atualizado.
           </p>
         </div>
-        <div className="flex flex-row items-center gap-3 shrink-0">
+        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:shrink-0">
           <button
             className="interactive inline-flex items-center justify-center gap-2 rounded-full border bg-[var(--surface)] px-4 py-3 text-sm font-bold text-[var(--plum)] hover:border-[var(--gold)] whitespace-nowrap"
             disabled={loading}
@@ -1157,10 +1187,22 @@ export function AdminPropertiesManager() {
 
       {message && (
         <div
-          className="mt-6 rounded-2xl border border-[var(--border,#e8e3d9)] bg-[var(--surface,#ffffff)] p-4 text-sm font-semibold text-[var(--plum)] shadow-xs"
-          role="status"
+          className={`fixed right-4 top-4 z-[100] flex w-[calc(100vw-2rem)] max-w-lg items-start gap-3 rounded-2xl border p-4 text-sm font-semibold shadow-lg ${
+            message.type === "error"
+              ? "border-red-300 bg-red-50 text-red-800"
+              : "border-[var(--border,#e8e3d9)] bg-[var(--surface,#ffffff)] text-[var(--plum)]"
+          }`}
+          role={message.type === "error" ? "alert" : "status"}
         >
-          {message}
+          <span className="min-w-0 flex-1">{message.text}</span>
+          <button
+            aria-label="Fechar aviso"
+            className="interactive -mr-1 -mt-1 shrink-0 rounded-full p-1"
+            onClick={() => setMessage(null)}
+            type="button"
+          >
+            <X aria-hidden="true" size={18} />
+          </button>
         </div>
       )}
 
@@ -1268,10 +1310,19 @@ export function AdminPropertiesManager() {
                     property.monthlyRent ??
                     property.dailyRate ??
                     null;
+                  const summary = [
+                    property.city,
+                    property.neighborhood,
+                    price != null ? formatPrice(price) : null,
+                    property.bedrooms ? `${property.bedrooms} dorms` : null,
+                    property.privateArea ? `${property.privateArea} m²` : null,
+                  ]
+                    .filter((part): part is string => part !== null)
+                    .join(" · ");
 
                   return (
                     <li
-                      className="flex flex-col justify-between gap-4 py-4 sm:flex-row sm:items-center hover:bg-[var(--surface-muted,#faf8f5)]/50 rounded-2xl px-3 transition-colors"
+                      className="flex min-w-0 flex-col justify-between gap-4 py-4 sm:flex-row sm:items-center hover:bg-[var(--surface-muted,#faf8f5)]/50 rounded-2xl px-3 transition-colors"
                       key={property.id}
                     >
                       <div className="min-w-0 flex-1 space-y-1">
@@ -1294,35 +1345,24 @@ export function AdminPropertiesManager() {
                           </span>
                         </div>
 
-                        <h3 className="font-bold text-[var(--ink)] text-base truncate">
+                        <h3
+                          className="min-w-0 truncate whitespace-nowrap text-base font-bold text-[var(--ink)]"
+                          title={property.title}
+                        >
                           {property.title}
                         </h3>
 
-                        <p className="text-xs text-[var(--ink-soft)] flex items-center gap-1.5 flex-wrap">
+                        <p className="flex min-w-0 items-center gap-1.5 overflow-hidden whitespace-nowrap text-xs text-[var(--ink-soft)]">
                           <MapPin
                             size={12}
                             className="text-[var(--gold)] shrink-0"
                           />
-                          <span>{property.city}</span>
-                          {property.neighborhood ? (
-                            <span>· {property.neighborhood}</span>
-                          ) : null}
-                          {price != null ? (
-                            <span className="font-bold text-[var(--plum)]">
-                              · {formatPrice(price)}
-                            </span>
-                          ) : null}
-                          {property.bedrooms ? (
-                            <span>· {property.bedrooms} dorms</span>
-                          ) : null}
-                          {property.privateArea ? (
-                            <span>· {property.privateArea} m²</span>
-                          ) : null}
+                          <span className="min-w-0 truncate">{summary}</span>
                         </p>
                       </div>
 
                       {/* Botões de Ação */}
-                      <div className="grid w-full grid-cols-1 gap-2 mt-2 sm:mt-0 sm:w-[480px] sm:shrink-0 sm:grid-cols-[160px_96px_104px_96px]">
+                      <div className="mt-2 grid w-full shrink-0 grid-cols-1 gap-2 sm:mt-0 sm:w-[480px] sm:grid-cols-[160px_96px_104px_96px]">
                         <label className="block h-9 w-full">
                           <span className="sr-only">
                             Alterar disponibilidade de {property.code}
