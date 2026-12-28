@@ -97,7 +97,7 @@ export function SupabaseStorageProvider(): StorageProvider {
       };
     },
 
-    async uploadFile(buffer, destPath) {
+    async uploadFile(buffer, destPath, contentType) {
       const path = objectPath(destPath);
       const response = await fetch(
         `${baseUrl}/object/${SUPABASE_STORAGE_BUCKET}/${path}`,
@@ -105,7 +105,7 @@ export function SupabaseStorageProvider(): StorageProvider {
           method: "POST",
           headers: {
             ...headers,
-            "Content-Type": "application/octet-stream",
+            "Content-Type": contentType || "application/octet-stream",
             "x-upsert": "false",
           },
           body: new Uint8Array(buffer),

@@ -141,4 +141,48 @@ describe("uploadFile helper", () => {
       'Erro ao enviar a foto "erro.png" para o storage',
     );
   });
+
+  it("envia o tamanho do arquivo na solicitação de URL assinada e propaga erro 401 sem fallback multipart", async () => {
+    const mockFile = new File(["bytes"], "capa.webp", { type: "image/webp" });
+
+    const fetchMock = vi.fn().mockImplementation((url, init) => {
+      if (url === "/api/uploads/signed-url") {
+        const parsed = JSON.parse(String(init?.body)) as {
+          filename: string;
+          contentType: string;
+          size: number;
+        };
+        expect(parsed).toEqual({
+          filename: "capa.webp",
+          contentType: "image/webp",
+          size: mockFile.size,
+        });
+        return Promise.resolve({
+          ok: false,
+          status: 401,
+          json: () => Promise.resolve({ error: "Unauthorized" }),
+        });
+      }
+      return Promise.reject(new Error(`Unexpected fetch call to ${url}`));
+    });
+
+    global.fetch = fetchMock;
+
+    await expect(uploadFile(mockFile)).rejects.toThrow("Unauthorized");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejeita localmente formatos diferentes de JPG, PNG e WebP", async () => {
+    const svgFile = new File(["<svg></svg>"], "vetor.svg", {
+      type: "image/svg+xml",
+    });
+
+    const fetchMock = vi.fn();
+    global.fetch = fetchMock;
+
+    await expect(uploadFile(svgFile)).rejects.toThrow(
+      "Envie apenas imagens JPG, PNG ou WebP",
+    );
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
 });

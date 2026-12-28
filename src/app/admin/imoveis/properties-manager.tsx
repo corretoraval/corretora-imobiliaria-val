@@ -2275,7 +2275,7 @@ export function AdminPropertiesManager() {
               <input
                 id="property-photos-input"
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp"
                 multiple
                 disabled={uploadingPhotos}
                 className="block w-full text-xs text-[var(--ink-soft)] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-extrabold file:bg-[var(--plum)] file:text-white hover:file:bg-[var(--plum-bright)] file:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"

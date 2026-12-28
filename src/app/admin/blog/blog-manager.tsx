@@ -220,7 +220,8 @@ export function AdminBlogManager() {
     } catch (err) {
       console.error(err);
       setMessage({
-        text: "Erro ao enviar imagem de capa.",
+        text:
+          err instanceof Error ? err.message : "Erro ao enviar imagem de capa.",
         type: "error",
       });
     } finally {
@@ -945,7 +946,7 @@ export function AdminBlogManager() {
                     )}
                     <input
                       type="file"
-                      accept="image/*"
+                      accept="image/jpeg,image/png,image/webp"
                       disabled={uploadingCover}
                       onChange={handleCoverUpload}
                       className="hidden"

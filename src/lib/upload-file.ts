@@ -1,3 +1,9 @@
+import {
+  isAllowedImageMimeType,
+  MAX_UPLOAD_SIZE_BYTES,
+  normalizeMimeType,
+} from "@/lib/storage/upload-constants";
+
 export interface UploadProgress {
   loaded: number;
   total: number;
@@ -274,6 +280,23 @@ export async function uploadFile(
   options?: UploadFileOptions,
 ): Promise<UploadFileResult> {
   const timeoutMs = options?.timeoutMs ?? 60000;
+  const contentType = normalizeMimeType(file.type || "");
+
+  if (!isAllowedImageMimeType(contentType)) {
+    throw new Error(
+      `Formato inválido para "${file.name}". Envie apenas imagens JPG, PNG ou WebP.`,
+    );
+  }
+
+  if (file.size <= 0) {
+    throw new Error(`O arquivo "${file.name}" está vazio.`);
+  }
+
+  if (file.size > MAX_UPLOAD_SIZE_BYTES) {
+    throw new Error(
+      `A imagem "${file.name}" excede o tamanho máximo permitido de 10 MB.`,
+    );
+  }
 
   // 1. Tenta obter uma Signed Upload URL do Supabase Storage
   let prepared: {
@@ -286,35 +309,39 @@ export async function uploadFile(
   } = {};
 
   try {
-    const prepareResponse = await fetch("/api/uploads/signed-url", {
+    const preparePayload = JSON.stringify({
+      filename: file.name,
+      contentType,
+      size: file.size,
+    });
+    let prepareResponse = await fetch("/api/uploads/signed-url", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        filename: file.name,
-        contentType: file.type || "application/octet-stream",
-      }),
+      body: preparePayload,
     });
+
+    if (prepareResponse.status === 404) {
+      // Fallback para /api/uploads se /api/uploads/signed-url não estiver disponível
+      prepareResponse = await fetch("/api/uploads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: preparePayload,
+      });
+    }
 
     if (prepareResponse.ok) {
       prepared = (await prepareResponse.json()) as typeof prepared;
-    } else if (prepareResponse.status === 404) {
-      // Fallback para /api/uploads se /api/uploads/signed-url não estiver disponível
-      const fallbackPrepare = await fetch("/api/uploads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          filename: file.name,
-          contentType: file.type || "application/octet-stream",
-        }),
-      });
-      if (fallbackPrepare.ok) {
-        prepared = (await fallbackPrepare.json()) as typeof prepared;
-      }
-    } else {
+    } else if (prepareResponse.status !== 404) {
       const errJson = (await prepareResponse.json().catch(() => ({}))) as {
         error?: string;
       };
-      if (prepareResponse.status >= 500) {
+      if (
+        prepareResponse.status === 400 ||
+        prepareResponse.status === 401 ||
+        prepareResponse.status === 403 ||
+        prepareResponse.status === 413 ||
+        prepareResponse.status >= 500
+      ) {
         throw new Error(
           errJson.error ||
             `Erro no servidor ao preparar o envio da foto "${file.name}".`,
@@ -322,10 +349,14 @@ export async function uploadFile(
       }
     }
   } catch (err) {
-    if (err instanceof Error && err.message.startsWith("Erro no servidor")) {
+    if (
+      err instanceof Error &&
+      !(err instanceof TypeError) &&
+      err.name !== "AbortError"
+    ) {
       throw err;
     }
-    // Falha silenciosa de preparação direciona para o fallback de multipart upload
+    // Falha transitória de rede na preparação direciona para o fallback de multipart upload
   }
 
   // 2. Se a signed upload URL foi gerada, executa o upload DIRETO para o Supabase Storage (sem passar pela Vercel)

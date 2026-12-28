@@ -109,4 +109,34 @@ describe("SupabaseStorageProvider", () => {
       provider.createSignedUploadUrl("foto.jpg", "image/jpeg"),
     ).rejects.toThrow("Supabase signed upload failed (401)");
   });
+
+  it("envia o Content-Type real ao fazer uploadFile para o Supabase Storage", async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: () => Promise.resolve(""),
+    });
+
+    const { SupabaseStorageProvider } = await import("./supabase");
+    const provider = SupabaseStorageProvider();
+
+    const result = await provider.uploadFile(
+      Buffer.from([0xff, 0xd8, 0xff, 0xe0]),
+      "123-foto.jpg",
+      "image/jpeg",
+    );
+
+    expect(result.url).toBe(
+      "https://example.supabase.co/storage/v1/object/public/property-photos/123-foto.jpg",
+    );
+    expect(global.fetch).toHaveBeenCalledWith(
+      "https://example.supabase.co/storage/v1/object/property-photos/123-foto.jpg",
+      expect.objectContaining({
+        method: "POST",
+        headers: expect.objectContaining({
+          "Content-Type": "image/jpeg",
+        }),
+      }),
+    );
+  });
 });

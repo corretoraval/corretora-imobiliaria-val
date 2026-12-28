@@ -1556,8 +1556,12 @@ export function ContentManager() {
     try {
       const uploaded = await uploadFile(file);
       onSuccess(uploaded.url);
-    } catch (_err) {
-      alert("Erro ao enviar imagem. Verifique o formato e tente novamente.");
+    } catch (err) {
+      alert(
+        err instanceof Error
+          ? err.message
+          : "Erro ao enviar imagem. Verifique o formato e tente novamente.",
+      );
     } finally {
       setUploading(false);
     }
@@ -4719,7 +4723,7 @@ export function ContentManager() {
                 <span>{uploadingAvatar ? "Enviando…" : "Enviar Imagem"}</span>
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp"
                   className="hidden"
                   disabled={uploadingAvatar}
                   onChange={(e) => {
@@ -4911,7 +4915,7 @@ export function ContentManager() {
                 <span>{uploadingPhoto ? "Enviando…" : "Enviar Foto"}</span>
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp"
                   className="hidden"
                   disabled={uploadingPhoto}
                   onChange={(e) => {
