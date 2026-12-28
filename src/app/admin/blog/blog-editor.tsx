@@ -114,7 +114,11 @@ export function BlogEditor({ value, onChange }: BlogEditorProps) {
         .run();
     } catch (err) {
       console.error("Erro no upload de imagem:", err);
-      alert("Erro na conexão durante upload da imagem.");
+      alert(
+        err instanceof Error
+          ? err.message
+          : "Erro na conexão durante upload da imagem.",
+      );
     } finally {
       setUploadingImage(false);
       e.target.value = "";
@@ -135,7 +139,7 @@ export function BlogEditor({ value, onChange }: BlogEditorProps) {
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/*"
+        accept="image/jpeg,image/png,image/webp"
         disabled={uploadingImage}
         onChange={handleImageUpload}
         className="hidden"
